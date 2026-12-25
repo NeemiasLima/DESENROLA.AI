@@ -91,7 +91,6 @@ export const FOTOS = {
   // Artilharia e estaduais
   artilharia_budimir: { titulo: "Ante Budimir", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg" },
   artilharia_fermin: { titulo: "Fermín López", autor: "Biso", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez_%28cropped%29.jpg" },
-  artilharia_samuellino: { titulo: "Samuel Lino", autor: "Werner100359", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Samuel_Lino%2C_FC_Salzburg_vs._Atletico_Madrid_%282025-01-29_UEFA_Championsleague%29_83_%28cropped%29.jpg" },
   artilharia_douvikas: { titulo: "Anastasios Douvikas", autor: "Niels98", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Anastasios_Douvikas_2_%2806-09-2022%29_%28cropped%29.jpg" },
   artilharia_suarez: { titulo: "Luis Suárez", autor: "Fotografía oficial de la Presidencia de Colombia", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Luis_Javier_Su%C3%A1rez%2C_Colombia_NT_presidential_send-off%2C_Jun_2026.jpg" },
   artilharia_giannis: { titulo: "Giannis Antetokounmpo", autor: "Erik Drost", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg" },
@@ -110,8 +109,6 @@ export const FOTOS = {
   artilharia_popp: { titulo: "Alexandra Popp", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023_Alexandra_Popp_%28cropped%29.jpg" },
   artilharia_ilestedt: { titulo: "Amanda Ilestedt", autor: "Mikael Hervestad", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sweden_-_Serbia_25_%28cropped2%29.jpg" },
   artilharia_jackson: { titulo: "Nicolas Jackson", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg" },
-  artilharia_carlosvinicius: { titulo: "Carlos Vinícius", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Carlos_Vin%C3%ADcius_06042025_%281%29.jpg" },
-  artilharia_matheuspereira: { titulo: "Matheus Pereira", autor: "Mohammad Amin Ansari", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Matheus_Pereira_Al-Hilal_2022_%28cropped%29.jpg" },
   artilharia_douglas: { titulo: "Douglas Souza", autor: "Fernando Frazão/Agência Brasil", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Douglas_Souza_Rio_2016.jpg" },
   artilharia_brunolima: { titulo: "Bruno Lima", autor: "Secretaría de Deportes", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Bruno_Lima_-_Volleyball_at_the_2020_Summer_Olympics_-_Argentine_men_%28cropped%29.jpg" },
   artilharia_vina: { titulo: "Vina", autor: "Copa do Nordeste", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Jogador_Vin%C3%ADcius_%28Cear%C3%A1%29.jpg" },
@@ -161,6 +158,9 @@ export const FOTOS = {
   artilharia_viveros: { titulo: "Kevin Viveros, no Athletico-PR", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/viveros-2026.webp" },
   artilharia_rene: { titulo: "Renê, no Vitória", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/rene-2026.webp" },
   artilharia_kaiojorge: { titulo: "Kaio Jorge, no Cruzeiro", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/kaiojorge-2026.webp" },
+  artilharia_samuellino: { titulo: "Samuel Lino, no Flamengo", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/samuellino-2026.webp" },
+  artilharia_matheuspereira: { titulo: "Matheus Pereira, no Cruzeiro", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/matheuspereira-2026.webp" },
+  artilharia_carlosvinicius: { titulo: "Carlos Vinícius, no Grêmio", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/carlosvinicius-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

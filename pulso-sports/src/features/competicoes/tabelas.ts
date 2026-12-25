@@ -234,11 +234,11 @@ Pedro | Flamengo | 21 | pedro-2026.webp
 Kevin Viveros | Athletico-PR | 21 | viveros-2026.webp
 Gabriel Barbosa | Santos | 16 | gabigol-2026.webp
 Kaio Jorge | Cruzeiro | 16 | kaiojorge-2026.webp
-Samuel Lino | Flamengo | 14 | samuellino-rosto.webp
+Samuel Lino | Flamengo | 14 | samuellino-2026.webp
 Renê | Vitória | 13 | rene-2026.webp
 Jonathan Calleri | São Paulo | 12 | calleri-2026.webp
-Matheus Pereira | Cruzeiro | 11 | matheuspereira-rosto.webp
-Carlos Vinícius | Grêmio | 11 | carlosvinicius.webp
+Matheus Pereira | Cruzeiro | 11 | matheuspereira-2026.webp
+Carlos Vinícius | Grêmio | 11 | carlosvinicius-2026.webp
 Luciano Juba | Bahia | 11 | juba-2026.webp`;
 
 export const GOLS_CHAMPIONS = `
