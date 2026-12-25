@@ -91,9 +91,6 @@ export const FOTOS = {
   // Artilharia e estaduais
   artilharia_mcburnie: { titulo: "Oli McBurnie", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Oli_McBurnie_17102026_%283%29.jpg" },
   artilharia_antonelli: { titulo: "Kimi Antonelli", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg" },
-  artilharia_russell: { titulo: "George Russell", autor: "Raph_PH", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:KingsLeonSilverstne040724_%2828_of_112%29_%2853838006028%29_%28cropped%29.jpg" },
-  artilharia_norris: { titulo: "Lando Norris", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_%28cropped2%29.jpg" },
-  artilharia_verstappen: { titulo: "Max Verstappen", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg" },
   artilharia_miyazawa: { titulo: "Hinata Miyazawa", autor: "James Boyes", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:BHA_Women_2_MUFC_Women_3_02_11_2025-220_%28cropped%29.jpg" },
   artilharia_diani: { titulo: "Kadidiatou Diani", autor: "Katie Chan", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:20260904-Kadidiatou_Diani.jpg" },
   artilharia_roord: { titulo: "Jill Roord", autor: "Hans Reefman", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Jill_Roord_in_2025_%28cropped%29.JPG" },
@@ -110,7 +107,6 @@ export const FOTOS = {
   artilharia_flaco: { titulo: "Flaco López", autor: "NullReason", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Flaco-lopez-palmeiras-internacional-sep2025.jpg" },
   artilharia_e_goiano: { titulo: "Serra Dourada, 2022", autor: "Boaventuravinicius", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Serra_Dourada_no_jogo_da_final_da_Copa_Verde_2022.jpg" },
   artilharia_barnes: { titulo: "Harvey Barnes, no Newcastle, 2026", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_24052026_%281%29.jpg" },
-  artilharia_doncic: { titulo: "Luka Dončić, nos Lakers, 2026", autor: "Erik Drost", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Luka_Doncic_%2855095317361%29_%28cropped%29.jpg" },
   artilharia_evanilson: { titulo: "Evanilson, no Bournemouth, 2024", autor: "AFC Bournemouth", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Evanilson_2024.jpg" },
   artilharia_kane: { titulo: "Harry Kane, no Bayern, 2025", autor: "Werner100359", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_%282025-01-06_Testspiel%29_16_%28cropped%29.jpg" },
   artilharia_leclerc: { titulo: "Charles Leclerc, na Ferrari, 2026", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2026-08-22_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_2392.jpg" },
@@ -181,6 +177,10 @@ export const FOTOS = {
   artilharia_reaves: { titulo: "Austin Reaves, nos Lakers", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/reaves-2026.webp" },
   artilharia_tatum: { titulo: "Jayson Tatum, nos Celtics", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/tatum-2026.webp" },
   artilharia_flagg: { titulo: "Cooper Flagg, na universidade de Duke", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/flagg-2026.webp" },
+  artilharia_verstappen: { titulo: "Max Verstappen, na Red Bull", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/verstappen-2026.webp" },
+  artilharia_russell: { titulo: "George Russell, na Mercedes", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/russell-2026.webp" },
+  artilharia_norris: { titulo: "Lando Norris, na McLaren", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/norris-2026.webp" },
+  artilharia_doncic: { titulo: "Luka Dončić, nos Lakers", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/doncic-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

@@ -254,7 +254,7 @@ Ousmane Dembélé | PSG | 4 | dembele-franca.webp
 Harry Kane | Bayern | 4 | kane-clube.webp`;
 
 export const CESTINHAS_NBA = `
-Luka Dončić | Lakers | 36.0 | doncic-clube.webp
+Luka Dončić | Lakers | 36.0 | doncic-2026.webp
 Victor Wembanyama | Spurs | 31.6 | wembanyama.webp
 Shai Gilgeous-Alexander | Thunder | 30.5 | sga-2026.webp
 Jayson Tatum | Celtics | 27.7 | tatum-2026.webp
@@ -267,9 +267,9 @@ Austin Reaves | Lakers | 25.1 | reaves-2026.webp`;
 
 export const VITORIAS_F1 = `
 Kimi Antonelli | Mercedes | 10 | antonelli.webp
-Max Verstappen | Red Bull | 5 | verstappen.webp
-George Russell | Mercedes | 3 | russell.webp
-Lando Norris | McLaren | 3 | norris.webp
+Max Verstappen | Red Bull | 5 | verstappen-2026.webp
+George Russell | Mercedes | 3 | russell-2026.webp
+Lando Norris | McLaren | 3 | norris-2026.webp
 Lewis Hamilton | Ferrari | 1 | hamilton-clube.webp
 Charles Leclerc | Ferrari | 1 | leclerc-clube.webp`;
 
