@@ -28,7 +28,7 @@ export function ChamadaCopa() {
 
   return (
     <section aria-labelledby="titulo-chamada" className="chamada emenda bg-amarelo text-preto">
-      <div className="relative isolate overflow-hidden">
+      <div className="relative isolate overflow-clip">
         <div aria-hidden className="painel-do-rio absolute inset-x-0 bottom-0 -z-10 h-[27rem] sm:h-[39rem] lg:inset-y-0 lg:left-[41%] lg:h-auto">
           <div>
             <Image src="/imagens/selecao/rio.webp" alt="" fill sizes="(min-width: 1024px) 70vw, 130vw" className="arte-do-rio object-cover" />

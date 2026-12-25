@@ -98,10 +98,11 @@
     background: var(--color-preto);
     clip-path: polygon(0 3.5rem, 100% 0, 100% 100%, 0 100%);
   }
+  /* clip, e não hidden: hidden viraria o eixo de rolagem da animação. */
   .painel-do-rio > div {
     position: absolute;
     inset: 0;
-    overflow: hidden;
+    overflow: clip;
     clip-path: polygon(0 4.1rem, 100% 0.6rem, 100% 100%, 0 100%);
   }
   /* Escurece embaixo, onde ficam os corpos, e deixa os marcos do alto à vista. */
