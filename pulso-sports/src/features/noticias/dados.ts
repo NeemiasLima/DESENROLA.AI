@@ -1,6 +1,8 @@
 import type { Noticia } from "./tipos";
 import { creditoDe, FOTOS } from "@/config/fotos";
 
+export const categorias = ["Futebol", "Basquete", "Fórmula 1", "Tênis", "Vôlei"];
+
 /**
  * Notícias reais, apuradas em 25/12/2026 nos veículos listados em `fontes`.
  * O texto é próprio: fatos podem ser noticiados, a redação dos outros não.
@@ -9,6 +11,7 @@ export const noticias: Noticia[] = [
   {
     slug: "boxing-day-premier-league",
     categoria: "Futebol",
+    competicao: "premier-league",
     titulo: "Boxing Day tem sete jogos, e Arsenal lidera com folga de seis pontos",
     linhaFina: "Rodada começa sábado, às 9h30, com Aston Villa x Leeds, e termina com Newcastle x Manchester City.",
     data: "2026-12-25",
@@ -31,6 +34,7 @@ export const noticias: Noticia[] = [
   {
     slug: "nba-natal-knicks-spurs",
     categoria: "Basquete",
+    competicao: "nba",
     titulo: "Knicks e Spurs repetem a final na rodada de Natal da NBA",
     linhaFina: "Jogo em Nova York, às 14h, abre a série de cinco partidas desta sexta.",
     data: "2026-12-25",
@@ -52,6 +56,7 @@ export const noticias: Noticia[] = [
   {
     slug: "lebron-volta-a-los-angeles",
     categoria: "Basquete",
+    competicao: "nba",
     titulo: "LeBron volta a Los Angeles e enfrenta os Lakers pela primeira vez",
     linhaFina: "Ele deixou o time no meio do ano, após oito temporadas. O jogo é às 19h.",
     data: "2026-12-25",
@@ -94,6 +99,7 @@ export const noticias: Noticia[] = [
   {
     slug: "palmeiras-lucas-barbosa",
     categoria: "Futebol",
+    competicao: "brasileirao",
     titulo: "Lucas Barbosa faz exames e fica perto do Palmeiras",
     linhaFina: "Atacante do Bragantino deve assinar por cinco temporadas. O clube ainda não anunciou.",
     data: "2026-12-24",
@@ -114,6 +120,7 @@ export const noticias: Noticia[] = [
   {
     slug: "sesi-bauru-lider-superliga",
     categoria: "Vôlei",
+    competicao: "superliga-masculina",
     titulo: "Sesi Bauru vence em Guarulhos e vira o ano na liderança",
     linhaFina: "Time fecha o turno da Superliga Masculina com 26 pontos, um a mais que o Vôlei Renata.",
     data: "2026-12-23",
@@ -134,6 +141,7 @@ export const noticias: Noticia[] = [
   {
     slug: "flamengo-joaquin-papa",
     categoria: "Futebol",
+    competicao: "brasileirao",
     titulo: "Flamengo terá Joaquín Papa no comando até 2028",
     linhaFina: "Uruguaio de 40 anos deixa o Independiente del Valle e substitui Leonardo Jardim.",
     data: "2026-12-11",
@@ -154,6 +162,7 @@ export const noticias: Noticia[] = [
   {
     slug: "copa-feminina-grupo-do-brasil",
     categoria: "Futebol",
+    competicao: "copa-feminina-2027",
     titulo: "Brasil abre a Copa de 2027 contra a Nova Zelândia no Maracanã",
     linhaFina: "Sorteio no Rio também colocou a Coreia do Norte no grupo. A quarta vaga sai da repescagem.",
     data: "2026-12-11",
@@ -174,6 +183,7 @@ export const noticias: Noticia[] = [
   {
     slug: "antonelli-campeao-mais-jovem",
     categoria: "Fórmula 1",
+    competicao: "formula-1",
     titulo: "Antonelli recebe a taça como o campeão mais jovem da Fórmula 1",
     linhaFina: "Italiano da Mercedes fechou o ano com 442 pontos, 101 à frente de Verstappen.",
     data: "2026-12-12",

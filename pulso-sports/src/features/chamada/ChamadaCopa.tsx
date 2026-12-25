@@ -1,6 +1,6 @@
 "use client";
 
-import { usePainel } from "@/components/layout/Painel";
+import { Elo } from "@/components/ui/Elo";
 import { useAgora } from "@/lib/agora";
 import { diasAte } from "@/lib/tempo";
 
@@ -13,25 +13,20 @@ const JOGOS_DO_BRASIL = [
 
 /** Contagem para a Copa Feminina e os três jogos já marcados do Brasil. */
 export function ChamadaCopa() {
-  const { abrir } = usePainel();
   const agora = useAgora();
   const dias = agora === null ? null : diasAte(ABERTURA_DA_COPA, agora);
 
   return (
-    <section aria-labelledby="titulo-chamada" className="chamada bg-amarelo text-preto">
+    <section aria-labelledby="titulo-chamada" className="chamada emenda bg-amarelo text-preto">
       <div className="secao conteiner grid items-center gap-x-16 gap-y-9 lg:grid-cols-2">
         <div>
           <h2 id="titulo-chamada" className="titulo-secao">Copa Feminina no Brasil</h2>
           <p className="mt-2 text-xl">
             {dias === null ? "\u00a0" : dias === 0 ? "O torneio já começou." : `Faltam ${dias} dias para a abertura, em 24 de junho de 2027.`}
           </p>
-          <button
-            type="button"
-            onClick={() => abrir({ tipo: "noticia", id: "copa-feminina-grupo-do-brasil" })}
-            className="botao botao-preto mt-6"
-          >
-            Saiba sobre o grupo do Brasil
-          </button>
+          <Elo href="/competicoes/copa-feminina-2027" className="botao botao-preto mt-6">
+            Tudo sobre a Copa
+          </Elo>
         </div>
         <table className="w-full text-left">
           <caption className="rotulo pb-2 text-left">Jogos do Brasil na primeira fase</caption>

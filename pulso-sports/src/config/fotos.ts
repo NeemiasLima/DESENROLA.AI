@@ -60,6 +60,8 @@ export const FOTOS = {
   curry: { titulo: "Stephen Curry", autor: "The White House", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Steph_Curry_P20230117AS-1347_%28cropped%29.jpg" },
   saka: { titulo: "Bukayo Saka", autor: "Chensiyuan", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:1_bukayo_saka_arsenal_2025_%28cropped%29.jpg" },
   aspas: { titulo: "Iago Aspas", autor: "Harpagornis", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Iago_Aspas_-_Celta_de_Vigo_-_WMES_05.jpg" },
+  calvertlewin: { titulo: "Dominic Calvert-Lewin", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Dominic_Calvert-Lewin_Leeds_v_Sunderland_30_July_2026-072.jpg" },
+  barnes: { titulo: "Harvey Barnes", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_07112026_%281%29.jpg" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

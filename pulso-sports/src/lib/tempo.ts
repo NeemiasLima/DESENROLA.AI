@@ -79,3 +79,6 @@ export function diasAte(iso: string, agora: number) {
   const alvo = Date.parse(`${iso}T00:00:00Z`) / DIA;
   return Math.max(0, alvo - emBrasilia(agora).dia);
 }
+
+/** Data de hoje em Brasília, como "2026-12-25". */
+export const hojeEmBrasilia = () => new Date(Date.now() + DESLOCAMENTO_MIN * MINUTO).toISOString().slice(0, 10);

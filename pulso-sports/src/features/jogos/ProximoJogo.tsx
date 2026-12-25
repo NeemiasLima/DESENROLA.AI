@@ -3,7 +3,7 @@
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, horaEmBrasilia, rotuloDoDia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
-import { proximoJogo } from "./servico";
+import { proximoJogo } from "./regras";
 import type { Jogo } from "./tipos";
 
 /** Cartão da abertura com o próximo jogo em destaque. */

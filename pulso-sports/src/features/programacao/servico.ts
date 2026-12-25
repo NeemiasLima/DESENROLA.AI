@@ -1,16 +1,14 @@
+import "server-only";
+import { sql } from "@/lib/banco";
 import { grade } from "./dados";
 import type { Grade, Programa } from "./tipos";
-import { paraMinutos } from "@/lib/tempo";
 
 export async function obterGrade(): Promise<Grade> {
-  return grade;
+  if (!sql) return grade;
+  const registros = await sql<(Programa & { dias: string })[]>`
+    select nome, descricao, dias, inicio, fim, apresentador, tipo from programas order by inicio`;
+  return {
+    semana: registros.filter((r) => r.dias === "semana"),
+    fimDeSemana: registros.filter((r) => r.dias === "fim de semana"),
+  };
 }
-
-/** Programas de um dia da semana (0 = domingo). */
-export const programasDoDia = (g: Grade, diaDaSemana: number): Programa[] =>
-  diaDaSemana === 0 || diaDaSemana === 6 ? g.fimDeSemana : g.semana;
-
-export const indiceNoAr = (programas: Programa[], minutos: number) =>
-  programas.findIndex(
-    (p) => minutos >= paraMinutos(p.inicio) && minutos < paraMinutos(p.fim),
-  );

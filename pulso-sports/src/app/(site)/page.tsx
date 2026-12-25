@@ -1,0 +1,79 @@
+import { Elo } from "@/components/ui/Elo";
+import { site } from "@/config/site";
+import { Abertura } from "@/features/abertura/Abertura";
+import { Cortina } from "@/features/abertura/Cortina";
+import { Artilheiros } from "@/features/artilharia/Artilheiros";
+import { ChamadaCopa } from "@/features/chamada/ChamadaCopa";
+import { Competicoes } from "@/features/competicoes/Competicoes";
+import { listarCompeticoes } from "@/features/competicoes/servico";
+import { Equipe } from "@/features/equipe/Equipe";
+import { listarEquipe } from "@/features/equipe/servico";
+import { FaixaDePlacar } from "@/features/jogos/FaixaDePlacar";
+import { Jogos } from "@/features/jogos/Jogos";
+import { listarJogos } from "@/features/jogos/servico";
+import { Noticias } from "@/features/noticias/Noticias";
+import { listarNoticias } from "@/features/noticias/servico";
+import { Programacao } from "@/features/programacao/Programacao";
+import { obterGrade } from "@/features/programacao/servico";
+import { ListaDeVideos } from "@/features/videos/ListaDeVideos";
+import { listarVideos } from "@/features/videos/servico";
+
+export default async function PaginaInicial() {
+  const [noticias, jogos, competicoes, grade, equipe, videos] = await Promise.all([
+    listarNoticias(),
+    listarJogos(),
+    listarCompeticoes(),
+    obterGrade(),
+    listarEquipe(),
+    listarVideos(),
+  ]);
+  const comGols = competicoes.find((c) => c.artilharia.length > 1);
+
+  const dadosEstruturados = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.nome,
+    description: site.descricao,
+    url: site.url,
+    inLanguage: "pt-BR",
+  };
+
+  return (
+    <>
+      <Cortina />
+      <Abertura equipe={equipe} jogos={jogos} />
+      <FaixaDePlacar jogos={jogos} />
+      <Noticias noticias={noticias} />
+      <Jogos jogos={jogos} />
+      {comGols && (
+        <section aria-labelledby="titulo-artilheiros" className="textura">
+          <div className="secao conteiner">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="titulo-artilheiros" className="titulo-secao">Artilheiros</h2>
+              <Elo href={`/competicoes/${comGols.id}`} className="botao botao-escuro mb-2">{comGols.nome}</Elo>
+            </div>
+            <div className="mt-7">
+              <Artilheiros competicao={comGols} />
+            </div>
+          </div>
+        </section>
+      )}
+      <Competicoes competicoes={competicoes} />
+      <ChamadaCopa />
+      {videos.length > 0 && (
+        <section aria-labelledby="titulo-videos" className="textura">
+          <div className="secao conteiner">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="titulo-videos" className="titulo-secao">Vídeos</h2>
+              <Elo href="/videos" className="botao botao-escuro mb-2">Todos os vídeos</Elo>
+            </div>
+            <ListaDeVideos videos={videos.slice(0, 4)} />
+          </div>
+        </section>
+      )}
+      <Programacao grade={grade} equipe={equipe} />
+      <Equipe equipe={equipe} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
+    </>
+  );
+}

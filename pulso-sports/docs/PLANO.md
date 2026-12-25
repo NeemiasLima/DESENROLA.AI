@@ -7,10 +7,10 @@
 | 1. Análise da referência | Concluída |
 | 2. Identidade visual | Concluída |
 | 3. Arquitetura | Concluída |
-| 4. Homepage | **Aguardando aprovação** |
-| 5. Páginas internas | Depois da aprovação |
-| 6. Funcionalidades, Supabase e painel | Depois da etapa 5 |
-| 7. Revisão completa | Depois da etapa 6 |
+| 4. Homepage | Aprovada, com reforço esportivo no visual |
+| 5. Páginas internas | Concluída |
+| 6. Banco, contato e painel | Concluída, falta ligar o banco definitivo |
+| 7. Revisão completa | Concluída |
 
 ## 1. Análise
 
@@ -29,8 +29,8 @@ Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a seri
 ## 2. Identidade
 
 - **Logo:** paralelogramo amarelo com a batida, "PULSO" em Anton e "SPORTS" em Barlow Condensed. O símbolo sozinho serve de favicon.
-- **Diagonal de 10 graus:** a mesma inclinação está no logo e nas faixas de jogos.
-- **Botões:** retângulos de cor chapada, com texto direto. Sem seta, brilho ou inclinação. A lista de jogos usa cantos arredondados.
+- **Diagonal:** a inclinação do logo aparece nos títulos em itálico, nas três barras amarelas, nas tarjas de categoria, na emenda entre seções e atrás dos retratos.
+- **Botões:** retângulos de cor chapada, com texto direto. Sem seta nem brilho. A lista de jogos usa cantos arredondados.
 - **Linha do pulso:** aparece na abertura, atrás da equipe e no rodapé. Não deve virar enfeite de toda seção.
 
 | Token | Cor | Uso |
@@ -58,33 +58,30 @@ Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a seri
 src/
   app/          rotas, metadados, robots, sitemap, erro e 404
   config/       marca, navegação, endereço e crédito da Publikkar
-  components/   ui (genéricos), marca (logo e linha), layout (cabeçalho, busca, painel, rodapé)
-  features/     abertura, noticias, jogos, competicoes, programacao, equipe, chamada
-  lib/          horário de Brasília, relógio, calendário, texto
+  components/   ui (genéricos), marca (logo e linha), layout (cabeçalho, busca, rodapé)
+  features/     abertura, noticias, jogos, competicoes, programacao, equipe, videos, artilharia, chamada, contato, admin
+  lib/          banco, sessão, senha, horário de Brasília, relógio, calendário, texto
 ```
 
-Cada pasta de `features` tem tipos, dados, `servico.ts` e os componentes. **Os componentes nunca importam os dados:** recebem tudo do serviço. Na etapa 6 só os serviços mudam.
+Cada pasta de `features` tem tipos, dados de lançamento, `servico.ts` (só no servidor), regras puras quando precisa e os componentes. **Os componentes nunca importam os dados:** recebem tudo do serviço, que lê o Postgres quando existe `DATABASE_URL` e os arquivos quando não existe.
 
-### Rotas da etapa 5
+### Rotas
 
-`/noticias`, `/noticias/[slug]`, `/jogos`, `/competicoes`, `/competicoes/[id]`, `/programacao`, `/equipe`, `/videos`, `/sobre`, `/contato` e `/admin`.
+`/`, `/noticias`, `/noticias/[slug]`, `/categorias/[categoria]`, `/jogos`, `/competicoes`, `/competicoes/[id]`, `/programacao`, `/equipe`, `/videos`, `/sobre`, `/contato`, `/creditos`, `/admin`, `/api/contato` e `/midia/[id]`.
 
-### Banco de dados da etapa 6 (Supabase)
+As páginas públicas são estáticas, refeitas a cada 5 minutos e sempre que o painel salva.
 
-| Tabela | Campos principais |
-|---|---|
-| `perfis` | `id` (auth.users), `nome`, `papel` (`admin`, `editor`) |
-| `categorias` | `id`, `nome`, `slug`, `ordem` |
-| `profissionais` | `id`, `nome`, `cargo`, `area`, `especialidade`, `bio`, `imagem`, `redes` |
-| `noticias` | `slug`, `titulo`, `linha_fina`, `corpo`, `imagem`, `categoria_id`, `autor_id`, `status`, `publicado_em`, `destaque` |
-| `competicoes` | `slug`, `nome`, `modalidade`, `abrangencia`, `resumo`, `imagem` |
-| `times` | `id`, `nome`, `sigla`, `cor`, `brasao` |
-| `jogos` | `competicao_id`, `casa_id`, `fora_id`, `inicio`, `local`, `status`, `placar_casa`, `placar_fora`, `demonstracao` |
-| `programas` | `nome`, `descricao`, `apresentador_id`, `tipo`, `dia_semana`, `inicio`, `fim` |
-| `videos` | `titulo`, `tipo`, `sinopse`, `imagem`, `provedor`, `video_id`, `publicado` |
-| `mensagens` | `nome`, `email`, `assunto`, `mensagem`, `criado_em` |
+### Banco
 
-Segurança: RLS em todas as tabelas, leitura pública só do que está publicado e escrita só para `admin` e `editor`. `mensagens` aceita inserção pelo servidor, com validação e limite de envios. As chaves ficam em variáveis de ambiente.
+As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/features/admin/recursos.ts`: uma definição por tabela gera a lista, o formulário, a validação e o SQL.
+
+### Segurança
+
+- Senha com scrypt e sal próprio. Sessão de 7 dias em cookie `httpOnly`; o banco guarda só o resumo do token.
+- Toda página e toda ação do painel conferem a sessão no servidor. Excluir exige papel `admin`.
+- Limite de tentativas no login e de envios no contato, campo-armadilha para robôs.
+- RLS ligado em todas as tabelas, sem políticas: a API pública do Supabase não lê nada. Só o servidor do site acessa.
+- Imagens enviadas são regravadas em WebP, com limite de 4 MB. `/admin` fica fora dos buscadores.
 
 ## Conteúdo: o que é real e o que é fictício
 
@@ -105,5 +102,5 @@ Segurança: RLS em todas as tabelas, leitura pública só do que está publicado
 - **Transfermarkt:** o site declara os dados protegidos por direito autoral, então nada é copiado. Cada jogo de futebol tem links para as páginas de lá.
 - **Escudos:** são os oficiais, usados só para identificar cada time. São marcas registradas dos clubes: antes de usar o site com fins comerciais, confirme se precisa de autorização.
 - **Jogadores nos cartões:** fotos reais de atletas que estavam no elenco em dezembro de 2026, sem montagem, só recorte. Ficam em `src/features/jogos/times.ts`. **Revise a cada janela de transferências.** Time sem foto livre mostra o escudo.
-- **Vídeos:** a seção saiu da homepage até existirem vídeos de verdade para mostrar.
+- **Vídeos:** são de quem tem os direitos. YouTube e Vimeo tocam no site; os outros abrem na página de origem. Não há player de mentira.
 - **Redes sociais da Pulso:** não existem. Basta preencher `redes` em `src/config/site.ts`.

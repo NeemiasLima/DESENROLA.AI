@@ -1,43 +1,25 @@
 "use client";
 
 import { Menu, Search, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/marca/Logo";
-import { navegacao, site } from "@/config/site";
-import type { Competicao } from "@/features/competicoes/tipos";
-import type { Profissional } from "@/features/equipe/tipos";
-import type { Noticia } from "@/features/noticias/tipos";
-import { Busca } from "./Busca";
+import { Elo, endereco } from "@/components/ui/Elo";
+import { navegacao, navegacaoInstitucional } from "@/config/navegacao";
+import { site } from "@/config/site";
+import { Busca, type ItemDeBusca } from "./Busca";
 
-type Props = { noticias: Noticia[]; equipe: Profissional[]; competicoes: Competicao[] };
-
-export function Cabecalho(dados: Props) {
+export function Cabecalho({ indice }: { indice: ItemDeBusca[] }) {
+  const caminho = usePathname();
   const [rolou, setRolou] = useState(false);
   const [menu, setMenu] = useState(false);
   const [busca, setBusca] = useState(false);
-  const [secao, setSecao] = useState("");
 
   useEffect(() => {
     const aoRolar = () => setRolou(window.scrollY > 40);
     aoRolar();
     window.addEventListener("scroll", aoRolar, { passive: true });
-
-    const observador = new IntersectionObserver(
-      (entradas) =>
-        entradas.forEach((e) => {
-          if (e.isIntersecting) setSecao(e.target.id);
-          else setSecao((atual) => (atual === e.target.id ? "" : atual));
-        }),
-      { rootMargin: "-45% 0px -54% 0px" },
-    );
-    navegacao.forEach(({ ancora }) => {
-      const alvo = document.getElementById(ancora);
-      if (alvo) observador.observe(alvo);
-    });
-    return () => {
-      window.removeEventListener("scroll", aoRolar);
-      observador.disconnect();
-    };
+    return () => window.removeEventListener("scroll", aoRolar);
   }, []);
 
   useEffect(() => {
@@ -60,6 +42,9 @@ export function Cabecalho(dados: Props) {
     };
   }, [menu]);
 
+  const atual = (href: string) =>
+    caminho === href || caminho.startsWith(`${href}/`) || caminho.endsWith(endereco(href)) ? "page" : undefined;
+
   return (
     <>
       <a href="#conteudo" className="rotulo fixed left-4 top-3 z-[60] -translate-y-20 bg-amarelo px-4 py-3 text-preto focus:translate-y-0">
@@ -67,25 +52,25 @@ export function Cabecalho(dados: Props) {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          rolou || menu ? "bg-preto" : "bg-linear-to-b from-preto/80 to-transparent"
+          rolou || menu ? "bg-preto" : "bg-linear-to-b from-preto/85 to-transparent"
         }`}
       >
         <div className="conteiner flex h-[4.5rem] items-center justify-between gap-6">
-          <a href="#topo" onClick={() => setMenu(false)}>
+          <Elo href="/" onClick={() => setMenu(false)}>
             <Logo />
-            <span className="sr-only">Voltar ao início</span>
-          </a>
+            <span className="sr-only">Página inicial</span>
+          </Elo>
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex">
-              {navegacao.map(({ rotulo, ancora }) => (
-                <li key={ancora}>
-                  <a
-                    href={`#${ancora}`}
-                    aria-current={secao === ancora ? "true" : undefined}
-                    className="rotulo relative flex h-11 items-center px-3.5 text-branco/85 transition-colors after:absolute after:inset-x-3.5 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amarelo after:transition-transform after:duration-300 hover:text-branco hover:after:scale-x-100 aria-[current]:text-branco aria-[current]:after:scale-x-100"
+              {navegacao.map(({ rotulo, href }) => (
+                <li key={href}>
+                  <Elo
+                    href={href}
+                    aria-current={atual(href)}
+                    className="group flex h-[4.5rem] items-center border-b-4 border-transparent px-4 font-interface text-[0.8125rem] font-extrabold uppercase tracking-wide transition-colors hover:border-branco/40 aria-[current]:border-amarelo"
                   >
                     {rotulo}
-                  </a>
+                  </Elo>
                 </li>
               ))}
             </ul>
@@ -116,29 +101,39 @@ export function Cabecalho(dados: Props) {
       <div
         id="menu-movel"
         inert={!menu}
-        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-preto px-5 pb-10 pt-24 transition-[transform,visibility] duration-500 ease-corte lg:hidden ${
+        className={`textura fixed inset-0 z-40 flex flex-col overflow-y-auto bg-preto px-5 pb-10 pt-24 transition-[transform,visibility] duration-500 ease-corte lg:hidden ${
           menu ? "visible" : "invisible -translate-y-full"
         }`}
       >
         <nav aria-label="Menu">
           <ul>
-            {navegacao.map(({ rotulo, ancora }) => (
-              <li key={ancora} className="border-b border-branco/12">
-                <a
-                  href={`#${ancora}`}
+            {navegacao.map(({ rotulo, href }) => (
+              <li key={href} className="border-b border-branco/12">
+                <Elo
+                  href={href}
+                  aria-current={atual(href)}
                   onClick={() => setMenu(false)}
-                  className="block py-2.5 font-impacto text-[clamp(2.2rem,11vw,3.4rem)] uppercase leading-[1.15] active:text-amarelo"
+                  className="inclinado block py-2 font-impacto text-[clamp(2rem,10vw,3.1rem)] uppercase leading-[1.18] active:text-amarelo aria-[current]:text-amarelo"
                 >
                   {rotulo}
-                </a>
+                </Elo>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 flex gap-6">
+            {navegacaoInstitucional.map(({ rotulo, href }) => (
+              <li key={href}>
+                <Elo href={href} onClick={() => setMenu(false)} className="rotulo flex min-h-11 items-center">
+                  {rotulo}
+                </Elo>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="mt-auto pt-10 text-cinza">{site.assinatura}</p>
+        <p className="mt-auto pt-8 text-cinza">{site.assinatura}</p>
       </div>
 
-      <Busca aberta={busca} aoFechar={() => setBusca(false)} {...dados} />
+      <Busca aberta={busca} aoFechar={() => setBusca(false)} indice={indice} />
     </>
   );
 }

@@ -2,45 +2,44 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { usePainel } from "@/components/layout/Painel";
+import { Elo } from "@/components/ui/Elo";
 import type { Profissional } from "@/features/equipe/tipos";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, paraMinutos, rotuloDoDia } from "@/lib/tempo";
-import { indiceNoAr, programasDoDia } from "./servico";
+import { indiceNoAr, programasDoDia } from "./regras";
 import type { Grade } from "./tipos";
 
-export function Programacao({ grade, equipe }: { grade: Grade; equipe: Profissional[] }) {
-  const { abrir } = usePainel();
+export function Programacao({ grade, equipe, semTitulo = false }: { grade: Grade; equipe: Profissional[]; semTitulo?: boolean }) {
   const agora = useAgora();
   const tempo = agora === null ? null : emBrasilia(agora);
   const [emDias, setEmDias] = useState(0);
 
-  const quem = (id?: string) => equipe.find((p) => p.id === id);
+  const quem = (id?: string | null) => equipe.find((p) => p.id === id);
   const programasHoje = tempo ? programasDoDia(grade, tempo.diaDaSemana) : grade.semana;
   const noAr = tempo ? programasHoje[indiceNoAr(programasHoje, tempo.minutos)] : undefined;
   // De madrugada o ar é de reprises: a foto fica com quem abre o próximo programa.
   const proximo = noAr && programasHoje[programasHoje.indexOf(noAr) + 1];
-  const rosto = quem(noAr?.apresentador ?? proximo?.apresentador) ?? equipe[3];
+  const rosto = quem(noAr?.apresentador ?? proximo?.apresentador) ?? equipe[0];
 
   const diaExibido = tempo ? tempo.dia + emDias : null;
   const programas =
     diaExibido === null ? grade.semana : programasDoDia(grade, (((diaExibido + 4) % 7) + 7) % 7);
 
   return (
-    <section id="programacao" aria-labelledby="titulo-programacao" className="bg-grafite">
+    <section aria-label="Programação" className={semTitulo ? "" : "textura bg-grafite"}>
       <div className="secao conteiner">
-        <h2 id="titulo-programacao" className="titulo-secao">Programação</h2>
+        <h2 className={semTitulo ? "sr-only" : "titulo-secao"}>{semTitulo ? "Grade do dia" : "Programação"}</h2>
 
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <button
-              type="button"
-              onClick={() => abrir({ tipo: "profissional", id: rosto.id })}
+            <Elo
+              href={`/equipe#${rosto.id}`}
               aria-label={`Ver o perfil de ${rosto.nome}`}
               className="relative block aspect-[5/4.4] w-full overflow-hidden bg-[#2b2b2b]"
             >
+              <span aria-hidden className="absolute -inset-y-4 left-[38%] w-[34%] -skew-x-[10deg] bg-amarelo" />
               <Image key={rosto.id} src={rosto.imagem} alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-contain object-bottom" />
-            </button>
+            </Elo>
             <div className="mt-5" aria-live="polite">
               <p className="text-sm text-cinza">Neste horário</p>
               <p className="mt-1 min-h-[1.1em] font-impacto text-[clamp(2.2rem,3.4vw,3rem)] uppercase leading-[1.15]">

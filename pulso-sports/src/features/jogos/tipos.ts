@@ -12,21 +12,22 @@ export type Time = {
 /** Registro bruto, como vem da base aberta ou do cadastro manual. */
 export type RegistroDeJogo = {
   competicao: string;
-  rodada?: number;
+  rodada?: number | null;
   inicio: string;
   casa: string;
   fora: string;
   placar?: number[];
-  transmissao?: string;
-  local?: string;
-  destaque?: string;
+  transmissao?: string | null;
+  local?: string | null;
+  destaque?: string | null;
   /** Etiqueta curta ao lado do canal, como "Dérbi". */
-  selo?: string;
+  selo?: string | null;
 };
 
 export type Jogo = {
   id: string;
   competicao: string;
+  modalidade: string;
   rodada?: number;
   /** Instante do início, em UTC. */
   inicio: number;

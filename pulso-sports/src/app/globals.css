@@ -70,12 +70,59 @@
   .secao {
     padding-block: clamp(3.25rem, 6vw, 5.5rem);
   }
+  /* Título inclinado com as três barras da marca. */
   .titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 0.28em;
     font-family: var(--font-impacto);
-    font-size: clamp(2.6rem, 5vw, 4.75rem);
+    font-size: clamp(2.6rem, 5.4vw, 5.25rem);
     line-height: 1.16;
     text-transform: uppercase;
+    font-style: italic;
     text-wrap-style: balance;
+  }
+  .titulo-secao::before {
+    content: "";
+    flex: none;
+    width: 0.52em;
+    height: 0.8em;
+    background: repeating-linear-gradient(90deg, var(--barras, var(--color-amarelo)) 0 0.12em, transparent 0.12em 0.2em);
+    transform: skewX(-14deg);
+  }
+  .chamada .titulo-secao {
+    --barras: var(--color-preto);
+  }
+  .inclinado {
+    font-style: italic;
+  }
+
+  /* Etiqueta de categoria: bloco amarelo, como tarja de transmissão. */
+  .tarja {
+    display: inline-block;
+    background: var(--color-amarelo);
+    color: var(--color-preto);
+    padding: 0.2rem 0.65rem;
+    font-family: var(--font-interface);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-transform: uppercase;
+    transform: skewX(-12deg);
+  }
+
+  /* Riscos diagonais discretos, no ângulo do clarão dos jogos. */
+  .textura {
+    background-image: repeating-linear-gradient(112.8deg, rgb(255 255 255 / 0.028) 0 2px, transparent 2px 15px);
+  }
+  /* Emenda em diagonal com a seção de cima. */
+  .emenda {
+    --corte: clamp(1.5rem, 4vw, 4rem);
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--corte) * -1);
+    padding-top: var(--corte);
+    clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
   }
   .manchete {
     font-family: var(--font-manchete);

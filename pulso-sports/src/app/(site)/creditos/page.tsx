@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Logo } from "@/components/marca/Logo";
 import { FOTOS } from "@/config/fotos";
 
 export const metadata: Metadata = {
@@ -11,12 +9,8 @@ export const metadata: Metadata = {
 
 export default function PaginaDeCreditos() {
   return (
-    <main className="conteiner pb-20 pt-6">
-      <Link href="/" className="inline-block">
-        <Logo />
-        <span className="sr-only">Voltar ao início</span>
-      </Link>
-      <h1 className="titulo-secao mt-12">Créditos das fotos</h1>
+    <div className="conteiner pb-20 pt-28">
+      <h1 className="titulo-secao">Créditos das fotos</h1>
       <p className="mt-3 max-w-[64ch] text-cinza">
         Fotos do Wikimedia Commons, recortadas e redimensionadas para o site. Cada uma mantém a licença original.
       </p>
@@ -32,6 +26,6 @@ export default function PaginaDeCreditos() {
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }

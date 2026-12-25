@@ -39,3 +39,28 @@ export const complementos: Record<string, Pick<RegistroDeJogo, "transmissao" | "
 
 /** Quem detém os direitos no Brasil quando o canal do jogo não foi divulgado. */
 export const DIREITOS: Record<string, string> = { "Premier League": "ESPN e Disney+" };
+
+/**
+ * Resultados da última rodada de cada liga, conferidos em 25/12/2026.
+ * O horário não foi divulgado pelas fontes, então a tela mostra só a data.
+ */
+const r = (competicao: string, rodada: number, dia: string, casa: string, g1: number, g2: number, fora: string): RegistroDeJogo => ({
+  competicao, rodada, inicio: `${dia}T15:00:00Z`, casa, fora, placar: [g1, g2],
+});
+export const resultados: RegistroDeJogo[] = [
+  r("Premier League", 16, "2026-12-19", "Leeds United FC", 3, 0, "Fulham FC"),
+  r("Premier League", 16, "2026-12-19", "Brentford FC", 1, 4, "Newcastle United FC"),
+  r("Premier League", 16, "2026-12-19", "AFC Bournemouth", 1, 1, "Coventry City FC"),
+  r("Premier League", 16, "2026-12-19", "Manchester City FC", 2, 1, "Hull City AFC"),
+  r("Premier League", 16, "2026-12-19", "Liverpool FC", 2, 1, "Tottenham Hotspur FC"),
+  r("Premier League", 16, "2026-12-20", "Brighton & Hove Albion FC", 4, 0, "Ipswich Town FC"),
+  r("Premier League", 16, "2026-12-20", "Nottingham Forest FC", 2, 1, "Everton FC"),
+  r("Premier League", 16, "2026-12-20", "Sunderland AFC", 2, 2, "Crystal Palace FC"),
+  r("Premier League", 16, "2026-12-20", "Arsenal FC", 3, 2, "Manchester United FC"),
+  r("Premier League", 16, "2026-12-21", "Chelsea FC", 0, 2, "Aston Villa FC"),
+  r("LaLiga", 17, "2026-12-19", "FC Barcelona", 3, 0, "Real Sociedad de Fútbol"),
+  r("LaLiga", 17, "2026-12-19", "Valencia CF", 0, 2, "RCD Espanyol de Barcelona"),
+  r("LaLiga", 17, "2026-12-20", "RC Deportivo La Coruña", 0, 3, "Real Madrid CF"),
+  r("LaLiga", 17, "2026-12-20", "RC Celta de Vigo", 0, 2, "Club Atlético de Madrid"),
+  r("LaLiga", 17, "2026-12-21", "Athletic Club", 2, 1, "Real Betis Balompié"),
+];

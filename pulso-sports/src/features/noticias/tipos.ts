@@ -1,9 +1,8 @@
-export const CATEGORIAS = ["Futebol", "Basquete", "Fórmula 1", "Tênis", "Vôlei"] as const;
-export type Categoria = (typeof CATEGORIAS)[number];
-
 export type Noticia = {
   slug: string;
-  categoria: Categoria;
+  categoria: string;
+  /** Competição ligada à notícia (id). */
+  competicao?: string;
   titulo: string;
   linhaFina: string;
   /** Data do fato ou da última atualização. */

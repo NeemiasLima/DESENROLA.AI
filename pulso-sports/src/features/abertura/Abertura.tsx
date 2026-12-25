@@ -4,9 +4,10 @@ import { useReducedMotion, useScroll, useSpring, useTransform } from "framer-mot
 import * as m from "framer-motion/m";
 import Image from "next/image";
 import { useRef } from "react";
-import { usePainel } from "@/components/layout/Painel";
+import { Elo } from "@/components/ui/Elo";
 import { LinhaPulso } from "@/components/marca/LinhaPulso";
 import { site } from "@/config/site";
+import { lugaresNaFoto } from "@/features/equipe/dados";
 import type { Profissional } from "@/features/equipe/tipos";
 import { ProximoJogo } from "@/features/jogos/ProximoJogo";
 import type { Jogo } from "@/features/jogos/tipos";
@@ -14,7 +15,6 @@ import type { Jogo } from "@/features/jogos/tipos";
 const MOLA = { stiffness: 60, damping: 20, mass: 0.6 };
 
 export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jogo[] }) {
-  const { abrir } = usePainel();
   const ref = useRef<HTMLElement>(null);
   const semMovimento = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -82,21 +82,25 @@ export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jog
               sizes="(min-width: 1024px) 88vw, (min-width: 640px) 112vw, 155vw"
               className="object-contain object-bottom"
             />
-            {equipe.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => abrir({ tipo: "profissional", id: p.id })}
-                aria-label={`Ver o perfil de ${p.nome}, ${p.cargo}`}
-                style={{ left: `${p.noGrupo.x - p.noGrupo.largura / 2}%`, width: `${p.noGrupo.largura}%`, top: `${p.noGrupo.topo}%` }}
-                className="group absolute h-[62%] focus-visible:outline-none"
-              >
-                <span className="pointer-events-none absolute left-1/2 top-[56%] flex -translate-x-1/2 translate-y-2 flex-col whitespace-nowrap rounded-[3px] bg-branco px-4 py-2 text-left text-preto opacity-0 transition duration-300 ease-suave group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                  <span className="manchete text-xl uppercase">{p.nome}</span>
-                  <span className="rotulo text-xs">{p.cargo}</span>
-                </span>
-              </button>
-            ))}
+            {lugaresNaFoto.map((lugar) => {
+              const p = equipe.find((e) => e.id === lugar.id);
+              return (
+                p && (
+                  <Elo
+                    key={p.id}
+                    href={`/equipe#${p.id}`}
+                    aria-label={`Ver o perfil de ${p.nome}, ${p.cargo}`}
+                    style={{ left: `${lugar.x - lugar.largura / 2}%`, width: `${lugar.largura}%`, top: `${lugar.topo}%` }}
+                    className="group absolute h-[62%] focus-visible:outline-none"
+                  >
+                    <span className="pointer-events-none absolute left-1/2 top-[56%] flex -translate-x-1/2 translate-y-2 flex-col whitespace-nowrap bg-amarelo px-4 py-2 text-left text-preto opacity-0 transition duration-300 ease-suave group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                      <span className="manchete text-xl uppercase">{p.nome}</span>
+                      <span className="rotulo text-xs">{p.cargo}</span>
+                    </span>
+                  </Elo>
+                )
+              );
+            })}
           </div>
         </m.div>
       </div>
@@ -105,13 +109,13 @@ export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jog
 
       <div className="conteiner pointer-events-none relative mt-auto grid items-end gap-x-10 gap-y-6 pb-7 lg:grid-cols-[1fr_20rem] lg:pb-11">
         <div className="entra" style={{ "--atraso": "0.35s" } as React.CSSProperties}>
-          <h1 className="font-impacto text-[clamp(2.7rem,12.4vw,4.4rem)] uppercase leading-[1.06] lg:text-[clamp(4rem,6.4vw,7rem)]">
+          <h1 className="inclinado font-impacto text-[clamp(2.7rem,12.4vw,4.4rem)] uppercase leading-[1.06] lg:text-[clamp(4rem,6.4vw,7rem)]">
             <span className="sr-only">{site.nome}: </span>O esporte tem <br />
             um <span className="text-amarelo">pulso.</span>
           </h1>
           <div className="pointer-events-auto mt-5 flex flex-wrap gap-2.5">
             <a href="#jogos" className="botao">Ver os jogos</a>
-            <a href="#noticias" className="botao botao-escuro">Notícias</a>
+            <Elo href="/noticias" className="botao botao-escuro">Notícias</Elo>
           </div>
         </div>
         <div className="entra pointer-events-auto" style={{ "--atraso": "0.5s" } as React.CSSProperties}>

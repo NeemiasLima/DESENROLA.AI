@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { relogioEmBrasilia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
-import { situacaoDe } from "./servico";
+import { situacaoDe } from "./regras";
 import type { Jogo, Situacao, Time } from "./tipos";
 
 const COR_DA_LIGA: Record<string, string> = {
@@ -30,7 +30,7 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
 
           <span className="flex items-center gap-3 max-lg:col-start-1 lg:contents">
             <span className="numeros font-interface text-xl font-extrabold tracking-tight lg:text-[1.7rem]">
-              {relogioEmBrasilia(jogo.inicio)}
+              {jogo.placar ? "Fim" : relogioEmBrasilia(jogo.inicio)}
             </span>
             <span className="flex items-center gap-2 whitespace-nowrap font-interface text-[0.6875rem] font-bold uppercase tracking-wide lg:text-[0.8125rem]">
               <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: COR_DA_LIGA[jogo.competicao] ?? "#a0a0a0" }} />
@@ -44,14 +44,20 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
                 <Escudo time={casa} className="size-7 sm:size-9 lg:size-12" />
                 {casa.nome}
               </span>
-              <span aria-hidden className="font-normal text-branco/60 max-sm:hidden">x</span>
+              {jogo.placar ? (
+                <span className="numeros inclinado w-fit bg-branco px-3 font-impacto text-2xl leading-[1.35] text-preto max-sm:hidden lg:text-3xl">
+                  {jogo.placar.join(" - ")}
+                </span>
+              ) : (
+                <span aria-hidden className="font-normal text-branco/60 max-sm:hidden">x</span>
+              )}
               <span className="flex items-center gap-2.5 sm:flex-row-reverse sm:gap-3">
                 <Escudo time={fora} className="size-7 sm:size-9 lg:size-12" />
                 {fora.nome}
               </span>
             </span>
             <span className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] text-branco/85 sm:text-sm">
-              {jogo.transmissao ?? "Canal não divulgado"}
+              {jogo.placar ? (jogo.rodada ? `Rodada ${jogo.rodada}` : "Encerrado") : (jogo.transmissao ?? "Canal não divulgado")}
               {jogo.selo && (
                 <span className="rounded bg-amarelo px-2 py-0.5 font-interface text-[0.6875rem] font-extrabold uppercase text-preto">{jogo.selo}</span>
               )}
@@ -103,7 +109,7 @@ function Miniatura({ jogo, situacao }: { jogo: Jogo; situacao: Situacao }) {
       <Retrato time={jogo.fora} lado="fora" />
       <span aria-hidden className="absolute -inset-y-2 left-1/2 w-[3px] -translate-x-1/2 rotate-[10deg] bg-branco" />
       {jogo.placar && (
-        <span className="numeros absolute inset-x-0 bottom-1.5 mx-auto w-fit rounded bg-preto px-2.5 font-impacto text-xl leading-[1.4]">
+        <span className="numeros absolute inset-x-0 bottom-1.5 mx-auto w-fit rounded bg-preto px-2.5 font-impacto text-xl leading-[1.4] sm:hidden">
           {jogo.placar.join(" - ")}
         </span>
       )}

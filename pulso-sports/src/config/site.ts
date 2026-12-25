@@ -25,17 +25,6 @@ export const site = {
   redes: [] as { nome: string; url: string }[],
 };
 
-export type ItemNavegacao = { rotulo: string; ancora: string };
-
-/** Na etapa da homepage a navegação é por âncora; as rotas entram na etapa 5. */
-export const navegacao: ItemNavegacao[] = [
-  { rotulo: "Jogos", ancora: "jogos" },
-  { rotulo: "Notícias", ancora: "noticias" },
-  { rotulo: "Classificação", ancora: "competicoes" },
-  { rotulo: "Programação", ancora: "programacao" },
-  { rotulo: "Equipe", ancora: "equipe" },
-];
-
 /** Dados públicos conferidos em agenciapublikkar.com.br em dezembro de 2026. */
 export const publikkar = {
   nome: "Agência Publikkar",
