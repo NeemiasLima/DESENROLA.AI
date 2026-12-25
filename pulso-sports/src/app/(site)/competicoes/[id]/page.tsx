@@ -5,6 +5,7 @@ import { Artilheiros } from "@/features/artilharia/Artilheiros";
 import { listarCompeticoes } from "@/features/competicoes/servico";
 import { CaminhoDaSelecao } from "@/features/copa/CaminhoDaSelecao";
 import { ComoFunciona } from "@/features/copa/ComoFunciona";
+import { HistoriaDaCopa } from "@/features/copa/HistoriaDaCopa";
 import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
 import { AGENDA } from "@/features/competicoes/datas";
@@ -82,6 +83,7 @@ export default async function PaginaDaCompeticao({ params }: Props) {
           <ComoFunciona />
           <CopaInterativa />
           <CaminhoDaSelecao />
+          <HistoriaDaCopa />
         </>
       )}
       {!ehCopa && daCompeticao.length > 0 && (

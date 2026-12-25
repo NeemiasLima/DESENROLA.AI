@@ -69,6 +69,26 @@ export const FOTOS = {
   geyse: { titulo: "Geyse, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0172_by_Stepro.jpg" },
   adriana: { titulo: "Adriana, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0181_by_Stepro.jpg" },
   ary: { titulo: "Ary Borges, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0105_by_Stepro.jpg" },
+
+  // História da Copa Feminina
+  historia1991: { titulo: "Estádio Tianhe, 2010", autor: "Alexchen4836", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Tianhe_Stadium.jpg" },
+  historia1995: { titulo: "Estádio Råsunda, 2007", autor: "Micke 91", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:R%C3%A5sunda_Stadium.jpg" },
+  historia1999: { titulo: "Campeãs de 1999 na Casa Branca", autor: "Casa Branca", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Bill_Clinton_with_1999_USWNT.jpg" },
+  historia2003: { titulo: "Alemanha x Suécia, final de 2003", autor: "Curt Gibbs", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:FIFA_Women%27s_World_Cup_2003_-_Germany_vs_Sweden.jpg" },
+  historia2007: { titulo: "Recepção às campeãs em Frankfurt, 2007", autor: "dontworry", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Roemerbalkon-weltmeisterinnen-empfang2007-001.jpg" },
+  historia2011: { titulo: "Japão campeão, 2011", autor: "Flight abilita", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Japan_team_wins_the_2011_FIFA_Women%27s_World_Cup_and_receives_an_award.jpg" },
+  historia2015: { titulo: "Final da Copa de 2015", autor: "Nicki Dugan Pogue", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Off_to_a_good_start_%2819781364556%29_%282%29.jpg" },
+  historia2019: { titulo: "Estados Unidos campeões, 2019", autor: "Holly Cheng", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:FIFA_Women%27s_World_Cup_2019_Final_-_US_team_on_podium_%284%29.jpg" },
+  historia2023: { titulo: "Espanha campeã, 2023", autor: "Storm machine", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023FWWC_Final_%28celebration%29.jpg" },
+  akers: { titulo: "Michelle Akers, 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Michelle_Akers_USWNT_v_Colombia_Mar_7_2026-54.jpg" },
+  riise: { titulo: "Hege Riise, 2017", autor: "LSK Kvinner", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Hege_Riise_%282017%29.jpg" },
+  chastain: { titulo: "Brandi Chastain, 2023", autor: "US Embassy Australia", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Brandi_Chastain_2023.jpg" },
+  prinz: { titulo: "Birgit Prinz, 2008", autor: "AdGOstara", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Birgit_Prinz_3.jpg" },
+  angerer: { titulo: "Nadine Angerer, 2024", autor: "Frank Schwichtenberg", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Nadine_Angerer_-_UEFA_EURO_2024_Fan_Zone_Hamburg_04.jpg" },
+  sawa: { titulo: "Homare Sawa, 2011", autor: "Thewomensgame", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Homare_Sawa_in_2011.JPG" },
+  lloyd: { titulo: "Carli Lloyd, 2012", autor: "Christopher Johnson", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Carli_Lloyd_celebrates.jpg" },
+  rapinoe: { titulo: "Megan Rapinoe, 2019", autor: "Jamie Smed", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Megan_Rapinoe_%28May_2019%29.jpg" },
+  carmona: { titulo: "Olga Carmona, 2024", autor: "Naranjito98", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Olga_Carmona_2024-25.jpg" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

@@ -47,6 +47,9 @@ export function ChamadaCopa() {
             <Elo href="/competicoes/copa-feminina-2027" className="botao botao-preto mt-6">
               Grupos e mata-mata em 3D
             </Elo>
+            <Elo href="/competicoes/copa-feminina-2027#historia" className="mt-5 block w-fit font-bold underline underline-offset-4">
+              Ver a história das Copas
+            </Elo>
           </div>
           <div className="relative h-[25rem] self-end sm:h-[36rem] lg:h-[27rem] xl:h-[34rem]">
             <div className="absolute inset-x-0 bottom-0 mx-auto h-[19rem] max-w-[25rem] sm:h-[30rem] sm:max-w-[38rem] lg:h-full lg:max-w-none">
