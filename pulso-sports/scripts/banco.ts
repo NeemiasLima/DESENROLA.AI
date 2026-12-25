@@ -57,19 +57,33 @@ async function principal() {
       await tx`insert into videos ${tx(videos.map((v) => ({ titulo: v.titulo, tipo: v.tipo, sinopse: v.sinopse, imagem: v.imagem, alt: v.alt, url: v.url, data: v.data, publicado: true })))}`;
     }
 
-    // Jogos novos entram. Nos que já existem, só o placar que falta é preenchido.
+    // Antes, os jogos da NBA eram identificados por mandante e dia.
+    const numerados = jogosDeLancamento().filter((j) => j.numero && j.competicao === "NBA");
+    await tx`
+      update jogos set chave = novas.chave from (values ${tx(
+        numerados.map((j) => [`${j.competicao}|${j.casa}|${j.inicio.slice(0, 10)}`, j.fora, chaveDoJogo(j)]),
+      )}) as novas (antiga, fora, chave)
+      where jogos.chave = novas.antiga and jogos.fora = novas.fora`;
+
+    // Jogos novos entram. Nos que já existem, entra o placar que falta e a data que estava por definir.
     const jogos = jogosDeLancamento().map((j) => ({
       chave: chaveDoJogo(j), competicao: j.competicao, rodada: j.rodada ?? null, inicio: j.inicio, casa: j.casa, fora: j.fora,
       local: j.local ?? null, transmissao: j.transmissao ?? null, destaque: j.destaque ?? null, selo: j.selo ?? null,
       placar_casa: j.placar?.[0] ?? null, placar_fora: j.placar?.[1] ?? null,
+      a_definir: j.a_definir ?? false, ate: j.ate ?? null,
     }));
     const lidos = await tx<{ novo: boolean }[]>`
       insert into jogos ${tx(jogos)} on conflict (chave) do update
-      set placar_casa = excluded.placar_casa, placar_fora = excluded.placar_fora
-      where jogos.placar_casa is null and excluded.placar_casa is not null
+      set placar_casa = coalesce(jogos.placar_casa, excluded.placar_casa),
+          placar_fora = coalesce(jogos.placar_fora, excluded.placar_fora),
+          inicio = case when jogos.a_definir then excluded.inicio else jogos.inicio end,
+          ate = case when jogos.a_definir then excluded.ate else jogos.ate end,
+          a_definir = jogos.a_definir and excluded.a_definir
+      where (jogos.placar_casa is null and excluded.placar_casa is not null)
+         or (jogos.a_definir and (not excluded.a_definir or excluded.inicio <> jogos.inicio))
       returning (xmax = 0) as novo`;
     const novos = lidos.filter((j) => j.novo).length;
-    console.log(`Banco pronto. Jogos novos: ${novos}. Placares preenchidos: ${lidos.length - novos}.`);
+    console.log(`Banco pronto. Jogos novos: ${novos}. Jogos atualizados: ${lidos.length - novos}.`);
   });
 }
 

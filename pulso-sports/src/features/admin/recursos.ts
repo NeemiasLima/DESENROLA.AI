@@ -83,6 +83,8 @@ export const RECURSOS: Recurso[] = [
       { nome: "competicao", rotulo: "Competição", tipo: "selecao", origem: "nomesDeCompeticoes" },
       { nome: "rodada", rotulo: "Rodada", tipo: "numero", opcional: true },
       { nome: "inicio", rotulo: "Data e hora (Brasília)", tipo: "instante" },
+      { nome: "a_definir", rotulo: "Dia e hora ainda não confirmados", tipo: "booleano" },
+      { nome: "ate", rotulo: "Último dia possível", tipo: "data", opcional: true, ajuda: "Use quando a tabela dá um intervalo, como 27 ou 28 de janeiro." },
       { nome: "casa", rotulo: "Mandante", tipo: "texto", sugerirTimes: true, ajuda: "Escolha da lista para aparecer o escudo." },
       { nome: "fora", rotulo: "Visitante", tipo: "texto", sugerirTimes: true },
       { nome: "placar_casa", rotulo: "Placar do mandante", tipo: "numero", opcional: true, ajuda: "Preencha os dois placares para encerrar o jogo." },

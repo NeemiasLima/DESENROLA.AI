@@ -4,17 +4,19 @@ import { Elo } from "@/components/ui/Elo";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, relogioEmBrasilia, rotuloDoDia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
+import { abrir, type Pacote } from "./pacote";
 import { situacaoDe } from "./regras";
 import type { Jogo } from "./tipos";
 
 /** Placar corrido: últimos resultados e próximos jogos, como na TV. */
-export function FaixaDePlacar({ jogos }: { jogos: Jogo[] }) {
+export function FaixaDePlacar({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
   if (agora === null) return <div className="h-[6.5rem] bg-preto-2" />;
 
   const hoje = emBrasilia(agora).dia;
+  const jogos = abrir(pacote);
   const encerrados = jogos.filter((j) => j.placar).slice(-4);
-  const proximos = jogos.filter((j) => situacaoDe(j, agora) !== "encerrado").slice(0, 12);
+  const proximos = jogos.filter((j) => !j.aDefinir && situacaoDe(j, agora) !== "encerrado").slice(0, 12);
 
   return (
     <section aria-label="Placar" className="flex h-[6.5rem] border-y border-branco/12 bg-preto-2">

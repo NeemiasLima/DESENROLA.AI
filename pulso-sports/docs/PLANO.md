@@ -89,7 +89,9 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 
 **Real, conferido em 25/12/2026**
 
-- **Jogos:** Premier League vem de [openfootball](https://github.com/openfootball/football.json), base aberta em domínio público. `npm run jogos` atualiza a tabela e os placares publicados lá. NBA, LaLiga e Copinha estão em `src/features/jogos/cadastro.ts`, com a conferência manual anotada.
+- **Jogos:** mais de 2.500, da temporada inteira. Premier League, LaLiga, Champions League e NBA vêm de [fixturedownload.com](https://fixturedownload.com), com placares; `npm run jogos` atualiza. O Brasileirão 2027 vem da [tabela básica da CBF](https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/cbf-divulga-tabela-do-campeonato-brasileiro-serie-a-2027), em `src/features/jogos/brasileirao-2027.json`: por enquanto a CBF só informa os dias possíveis de cada rodada. O jogo 330 está no PDF como rodada 34, por erro de digitação; aqui ele fica na 33. Superliga, Copinha, selos e textos estão em `src/features/jogos/cadastro.ts`.
+- **Data prevista:** jogo sem dia e hora confirmados aparece como "A definir". Isso vale para rodadas que a liga ainda não detalhou.
+- **Próxima temporada:** a Premier League 2027/28 vai de 13/08/2027 a 21/05/2028, sem jogos sorteados. As tabelas costumam sair em junho. Aí basta trocar os códigos no começo de `scripts/sincronizar-jogos.mjs`.
 - **Classificações:** completas, em `src/features/competicoes/tabelas.ts`, no mesmo formato de texto usado no painel.
 - **Copa Feminina de 2027:** grupos, 64 jogos e chave oficial em `src/features/copa/dados.ts`. O palpite de cada pessoa fica só no navegador dela.
 - **Notícias e classificações:** texto próprio, com link para as fontes. **Não se atualizam sozinhas.** Antes de publicar o site, revise.

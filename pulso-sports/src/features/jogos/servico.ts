@@ -1,35 +1,34 @@
 import "server-only";
 import { competicoes } from "@/features/competicoes/dados";
+import { SELECOES } from "@/features/copa/dados";
 import { sql } from "@/lib/banco";
 import { DIREITOS } from "./cadastro";
 import { FOTOS_DE_ESTADIO } from "./fotos";
+import { COR_DA_SELECAO } from "./selecoes";
 import { chaveDoJogo, jogosDeLancamento } from "./lancamento";
 import { TIMES } from "./times";
 import type { Jogo, RegistroDeJogo, Time } from "./tipos";
 
 const MODALIDADE: Record<string, string> = Object.fromEntries(competicoes.map((c) => [c.nome, c.modalidade]));
 
+/** Seleção aparece com a bandeira; vaga em disputa, só com a inicial. */
+const SELECOES_POR_NOME: Record<string, Time> = Object.fromEntries(
+  Object.values(SELECOES).map((s) => [
+    s.nome,
+    {
+      nome: s.nome,
+      cor: COR_DA_SELECAO[s.bandeiras[0]] ?? "#1f3a5f",
+      escudo: s.bandeiras.length === 1 ? `/imagens/bandeiras/${s.bandeiras[0]}.webp` : undefined,
+    },
+  ]),
+);
+
 /** Time fora do cadastro ainda aparece, com a inicial no lugar do escudo. */
-const timeDe = (nome: string): Time => TIMES[nome] ?? { nome, cor: "#3a3a3a" };
-
-const COMPETICOES_NO_TRANSFERMARKT: Record<string, string> = {
-  "Premier League": "https://www.transfermarkt.com.br/premier-league/startseite/wettbewerb/GB1",
-  LaLiga: "https://www.transfermarkt.com.br/laliga/startseite/wettbewerb/ES1",
-};
-
-const noTransfermarkt = (nome: string) =>
-  `https://www.transfermarkt.com.br/schnellsuche/ergebnis/schnellsuche?query=${encodeURIComponent(nome)}`;
-
-function linksDe(registro: RegistroDeJogo) {
-  if (registro.competicao === "NBA") return [{ nome: "Estatísticas em nba.com", url: "https://www.nba.com/stats" }];
-  const liga = COMPETICOES_NO_TRANSFERMARKT[registro.competicao];
-  if (!liga) return [];
-  return [
-    { nome: `${timeDe(registro.casa).nome} no Transfermarkt`, url: noTransfermarkt(registro.casa) },
-    { nome: `${timeDe(registro.fora).nome} no Transfermarkt`, url: noTransfermarkt(registro.fora) },
-    { nome: `${registro.competicao} no Transfermarkt`, url: liga },
-  ];
-}
+const timeDe = (nome: string): Time => ({
+  ...(TIMES[nome] ?? SELECOES_POR_NOME[nome] ?? { nome, cor: "#3a3a3a" }),
+  oficial: nome,
+  foto: FOTOS_DE_ESTADIO[nome],
+});
 
 const paraTela = (j: RegistroDeJogo, id: string, modalidade = MODALIDADE[j.competicao] ?? "Futebol"): Jogo => ({
   id,
@@ -37,30 +36,29 @@ const paraTela = (j: RegistroDeJogo, id: string, modalidade = MODALIDADE[j.compe
   modalidade,
   rodada: j.rodada ?? undefined,
   inicio: Date.parse(j.inicio),
+  aDefinir: j.a_definir || undefined,
+  ate: j.ate ?? undefined,
   casa: timeDe(j.casa),
   fora: timeDe(j.fora),
-  local: j.local ?? TIMES[j.casa]?.estadio,
+  local: j.local ?? undefined,
   transmissao: j.transmissao ?? DIREITOS[j.competicao],
   destaque: j.destaque ?? undefined,
   selo: j.selo ?? undefined,
   placar: j.placar,
-  fotoCasa: FOTOS_DE_ESTADIO[j.casa],
-  fotoFora: FOTOS_DE_ESTADIO[j.fora],
-  links: linksDe(j),
 });
 
 type Registro = Omit<RegistroDeJogo, "inicio" | "placar"> & {
   id: number; inicio: Date; modalidade: string | null; placar_casa: number | null; placar_fora: number | null;
 };
 
-/** Do mais antigo ao mais distante: últimos 30 dias e os próximos 60. */
+/** Do mais antigo ao mais distante: a temporada que está em jogo e o ano seguinte. */
 export async function listarJogos(): Promise<Jogo[]> {
   if (!sql) return jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j)));
   const registros = await sql<Registro[]>`
     select j.id, j.competicao, c.modalidade, j.rodada, j.inicio, j.casa, j.fora, j.local, j.transmissao, j.destaque, j.selo,
-           j.placar_casa, j.placar_fora
+           j.placar_casa, j.placar_fora, j.a_definir, j.ate::text as ate
     from jogos j left join competicoes c on c.nome = j.competicao
-    where j.inicio between now() - interval '30 days' and now() + interval '60 days' order by j.inicio, j.id`;
+    where j.inicio between now() - interval '200 days' and now() + interval '400 days' order by j.inicio, j.id`;
   return registros.map(({ id, inicio, modalidade, placar_casa, placar_fora, ...j }) =>
     paraTela(
       {
@@ -72,4 +70,10 @@ export async function listarJogos(): Promise<Jogo[]> {
       modalidade ?? undefined,
     ),
   );
+}
+
+/** Recorte em dias em volta de agora, para páginas que não mostram a temporada toda. */
+export function janela(jogos: Jogo[], antes: number, depois: number): Jogo[] {
+  const agora = Date.now();
+  return jogos.filter((j) => j.inicio > agora - antes * 86_400_000 && j.inicio < agora + depois * 86_400_000);
 }

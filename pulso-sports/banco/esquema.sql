@@ -99,6 +99,8 @@ create table if not exists jogos (
   placar_casa int check (placar_casa >= 0),
   placar_fora int check (placar_fora >= 0)
 );
+alter table jogos add column if not exists a_definir boolean not null default false;
+alter table jogos add column if not exists ate date;
 create index if not exists jogos_inicio on jogos (inicio);
 
 create table if not exists programas (

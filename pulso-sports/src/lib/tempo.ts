@@ -82,3 +82,24 @@ export function diasAte(iso: string, agora: number) {
 
 /** Data de hoje em Brasília, como "2026-12-25". */
 export const hojeEmBrasilia = () => new Date(Date.now() + DESLOCAMENTO_MIN * MINUTO).toISOString().slice(0, 10);
+
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+/** Mês de um dia corrido, como "2027-01". */
+export const mesDoDia = (dia: number) => new Date(dia * DIA).toISOString().slice(0, 7);
+
+/** "Janeiro", ou "Janeiro 2027" quando o ano não é o de hoje. */
+export function nomeDoMes(mes: string, hoje: number) {
+  const [ano, m] = mes.split("-");
+  const nome = MESES[Number(m) - 1];
+  return mesDoDia(hoje).startsWith(ano) ? nome : `${nome} ${ano}`;
+}
+
+/** "27 ou 28 de janeiro", "3 a 5 de abril". */
+export function intervaloDeDias(de: number, ate: number) {
+  const [a, b] = [de, ate].map((d) => new Date(d * DIA));
+  const mes = (d: Date) => MESES[d.getUTCMonth()];
+  if (de === ate) return `${a.getUTCDate()} de ${mes(a)}`;
+  const inicio = a.getUTCMonth() === b.getUTCMonth() ? a.getUTCDate() : `${a.getUTCDate()} de ${mes(a)}`;
+  return `${inicio} ${ate - de > 1 ? "a" : "ou"} ${b.getUTCDate()} de ${mes(b)}`;
+}

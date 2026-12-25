@@ -1,58 +1,61 @@
 /**
- * Atualiza a tabela real de jogos.
+ * Atualiza o calendário da temporada, com jogos e placares.
  *
  *   npm run jogos
  *
- * Fonte: openfootball/football.json, base aberta em domínio público (CC0).
- * Só entram partidas com horário confirmado; os horários locais viram UTC.
+ * Fonte: fixturedownload.com, que publica as tabelas das ligas em JSON e em UTC.
+ * O Brasileirão vem da tabela da CBF e fica em brasileirao-2027.json.
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
-const TEMPORADA = "2026-27";
 const LIGAS = [
-  { arquivo: "en.1", competicao: "Premier League", fuso: "Europe/London" },
-  { arquivo: "es.1", competicao: "LaLiga", fuso: "Europe/Madrid" },
+  { feed: "epl-2026", competicao: "Premier League" },
+  { feed: "la-liga-2026", competicao: "LaLiga" },
+  { feed: "champions-league-2026", competicao: "Champions League" },
+  { feed: "nba-2026", competicao: "NBA", semRodada: true },
 ];
-const BASE = "https://raw.githubusercontent.com/openfootball/football.json/master";
 const SAIDA = new URL("../src/features/jogos/calendario.json", import.meta.url);
 
-/** Converte data e hora locais de um fuso para ISO em UTC. */
-function paraUTC(data, hora, fuso) {
-  const palpite = Date.parse(`${data}T${hora}:00Z`);
-  const partes = Object.fromEntries(
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: fuso, year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-    }).formatToParts(palpite).map((p) => [p.type, p.value]),
-  );
-  const local = Date.parse(`${partes.year}-${partes.month}-${partes.day}T${partes.hour}:${partes.minute}:00Z`);
-  return new Date(palpite - (local - palpite)).toISOString();
-}
+/** Nome no feed → chave do cadastro em src/features/jogos/times.ts. */
+const NOMES = JSON.parse(await readFile(new URL("./nomes-dos-times.json", import.meta.url), "utf8"));
 
 const jogos = [];
 for (const liga of LIGAS) {
-  const resposta = await fetch(`${BASE}/${TEMPORADA}/${liga.arquivo}.json`);
-  if (!resposta.ok) throw new Error(`${liga.arquivo}: HTTP ${resposta.status}`);
-  const { matches } = await resposta.json();
-  for (const m of matches) {
-    if (!m.time) continue;
-    const placar = m.score?.ft;
+  const resposta = await fetch(`https://fixturedownload.com/feed/json/${liga.feed}`);
+  if (!resposta.ok) throw new Error(`${liga.feed}: HTTP ${resposta.status}`);
+  const partidas = await resposta.json();
+
+  // Rodada inteira no mesmo horário, meses antes, é data provisória da tabela:
+  // as emissoras ainda vão espalhar os jogos. A última rodada é simultânea mesmo.
+  const horarios = new Map();
+  for (const p of partidas) {
+    const daRodada = horarios.get(p.RoundNumber) ?? new Set();
+    horarios.set(p.RoundNumber, daRodada.add(p.DateUtc));
+  }
+  const ultima = Math.max(...horarios.keys());
+  const provisoria = (p) =>
+    p.DateUtc.includes(" 00:00") && !liga.semRodada
+      ? true
+      : liga.feed.startsWith("epl") && p.HomeTeamScore === null && p.RoundNumber !== ultima && horarios.get(p.RoundNumber).size === 1;
+
+  for (const p of partidas) {
+    const aDefinir = provisoria(p);
+    const placar = p.HomeTeamScore === null || p.AwayTeamScore === null ? null : [p.HomeTeamScore, p.AwayTeamScore];
     jogos.push({
       competicao: liga.competicao,
-      rodada: Number(m.round.replace(/\D/g, "")),
-      inicio: paraUTC(m.date, m.time, liga.fuso),
-      casa: m.team1,
-      fora: m.team2,
+      ...(liga.semRodada ? { numero: p.MatchNumber } : { rodada: p.RoundNumber }),
+      // Sem hora marcada, meio-dia em UTC mantém o dia certo em Brasília.
+      inicio: aDefinir ? `${p.DateUtc.slice(0, 10)}T12:00:00Z` : p.DateUtc.replace(" ", "T"),
+      casa: NOMES[p.HomeTeam] ?? p.HomeTeam,
+      fora: NOMES[p.AwayTeam] ?? p.AwayTeam,
+      ...(liga.competicao === "Champions League" && { local: p.Location }),
+      ...(aDefinir && { a_definir: true }),
       ...(placar && { placar }),
     });
   }
 }
 
-// O site mostra a semana corrente; guardar a temporada passada só pesaria.
-const corte = Date.now() - 3 * 86_400_000;
-const proximos = jogos
-  .filter((j) => Date.parse(j.inicio) > corte)
-  .sort((a, b) => a.inicio.localeCompare(b.inicio));
-
-await writeFile(SAIDA, `${JSON.stringify({ atualizadoEm: new Date().toISOString(), jogos: proximos }, null, 1)}\n`);
-console.log(`${proximos.length} jogos gravados, de ${proximos[0]?.inicio} a ${proximos.at(-1)?.inicio}`);
+jogos.sort((a, b) => a.inicio.localeCompare(b.inicio));
+const linhas = jogos.map((j) => ` ${JSON.stringify(j)}`).join(",\n");
+await writeFile(SAIDA, `{"atualizadoEm":"${new Date().toISOString()}","jogos":[\n${linhas}\n]}\n`);
+console.log(`${jogos.length} jogos gravados, de ${jogos[0].inicio} a ${jogos.at(-1).inicio}. ${jogos.filter((j) => j.placar).length} com placar.`);

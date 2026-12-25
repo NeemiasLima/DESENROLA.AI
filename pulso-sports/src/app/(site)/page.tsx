@@ -10,7 +10,8 @@ import { Equipe } from "@/features/equipe/Equipe";
 import { listarEquipe } from "@/features/equipe/servico";
 import { FaixaDePlacar } from "@/features/jogos/FaixaDePlacar";
 import { Jogos } from "@/features/jogos/Jogos";
-import { listarJogos } from "@/features/jogos/servico";
+import { empacotar } from "@/features/jogos/pacote";
+import { janela, listarJogos } from "@/features/jogos/servico";
 import { Noticias } from "@/features/noticias/Noticias";
 import { listarNoticias } from "@/features/noticias/servico";
 import { Programacao } from "@/features/programacao/Programacao";
@@ -27,6 +28,8 @@ export default async function PaginaInicial() {
     listarEquipe(),
     listarVideos(),
   ]);
+  // A página inicial leva só os últimos resultados e os próximos dois meses.
+  const pacote = empacotar(janela(jogos, 4, 60));
   const comGols = competicoes.find((c) => c.artilharia.length > 1);
 
   const dadosEstruturados = {
@@ -41,10 +44,10 @@ export default async function PaginaInicial() {
   return (
     <>
       <Cortina />
-      <Abertura equipe={equipe} jogos={jogos} />
-      <FaixaDePlacar jogos={jogos} />
+      <Abertura equipe={equipe} pacote={pacote} />
+      <FaixaDePlacar pacote={pacote} />
       <Noticias noticias={noticias} />
-      <Jogos jogos={jogos} />
+      <Jogos pacote={pacote} />
       {comGols && (
         <section aria-labelledby="titulo-artilheiros" className="textura">
           <div className="secao conteiner">

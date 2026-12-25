@@ -1,6 +1,7 @@
 import type { RegistroDeCompeticao } from "./tipos";
 import {
   BRASILEIRAO,
+  CHAMPIONS,
   FORMULA_1,
   GOLS_BRASILEIRAO,
   GOLS_LALIGA,
@@ -20,7 +21,7 @@ export const competicoes: RegistroDeCompeticao[] = [
     abrangencia: "Internacional",
     resumo: "17ª rodada neste fim de semana.",
     sobre:
-      "Vinte clubes jogam todos contra todos, em turno e returno. São 38 rodadas, de agosto a maio. Os três últimos caem para a segunda divisão.",
+      "Vinte clubes jogam todos contra todos, em turno e returno. São 38 rodadas, de agosto a maio. Os três últimos caem para a segunda divisão. A próxima temporada já tem datas: vai de 13 de agosto de 2027 a 21 de maio de 2028. A tabela de jogos ainda não saiu.",
     imagem: "/imagens/competicoes/premier.webp",
     alt: "St James' Park lotado em Newcastle x Manchester United",
     tabela_titulo: "Classificação após a 16ª rodada",
@@ -38,7 +39,7 @@ export const competicoes: RegistroDeCompeticao[] = [
     abrangencia: "Internacional",
     resumo: "Volta em 2 de janeiro, com três dérbis.",
     sobre:
-      "A primeira divisão da Espanha tem 20 clubes e 38 rodadas. Os três últimos são rebaixados.",
+      "A primeira divisão da Espanha tem 20 clubes e 38 rodadas. Os três últimos são rebaixados. A última rodada está prevista para 30 de maio de 2027. O calendário de 2027/28 ainda não foi divulgado.",
     imagem: "/imagens/competicoes/laliga.webp",
     alt: "Interior do estádio Santiago Bernabéu, em Madri",
     tabela_titulo: "Classificação após a 17ª rodada, com quatro times já com 18 jogos",
@@ -50,13 +51,30 @@ export const competicoes: RegistroDeCompeticao[] = [
     fonte_url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
   },
   {
+    id: "champions-league",
+    nome: "Champions League",
+    modalidade: "Futebol",
+    abrangencia: "Internacional",
+    resumo: "Real Madrid lidera com 100% de aproveitamento. A fase de liga acaba em 27 de janeiro.",
+    sobre:
+      "Trinta e seis clubes jogam oito rodadas em uma tabela única. Os oito primeiros vão direto às oitavas, e os times do 9º ao 24º disputam os playoffs em fevereiro. A final é em 5 de junho de 2027, no Metropolitano, em Madri.",
+    imagem: "/imagens/estadios/villa.webp",
+    alt: "Villa Park, casa do Aston Villa, visto de cima",
+    tabela_titulo: "Classificação após a 6ª rodada",
+    linhas: CHAMPIONS,
+    zonas: "1-8 Oitavas de final\n9-24 Playoffs",
+    atualizada: "2026-12-10",
+    fonte_nome: "Resultados em fixturedownload.com",
+    fonte_url: "https://fixturedownload.com/results/champions-league-2026",
+  },
+  {
     id: "brasileirao",
     nome: "Brasileirão",
     modalidade: "Futebol",
     abrangencia: "Nacional",
-    resumo: "Flamengo campeão de 2026. Caíram Botafogo, Internacional, Remo e Chapecoense.",
+    resumo: "A edição de 2027 começa em 27 de janeiro. O Flamengo defende o título.",
     sobre:
-      "Desde 2003, o Brasileirão é disputado em pontos corridos. São 20 clubes e 38 rodadas, com quatro rebaixados.",
+      "Desde 2003, o Brasileirão é disputado em pontos corridos. São 20 clubes e 38 rodadas, com quatro rebaixados. Em 2026, caíram Botafogo, Internacional, Remo e Chapecoense. Fortaleza, Juventude, Novorizontino e Vila Nova jogam a edição de 2027, que para de 17 de junho a 28 de julho por causa da Copa Feminina e termina em 1º de dezembro.",
     imagem: "/imagens/competicoes/brasileirao.webp",
     alt: "Torcedores do Flamengo no Maracanã",
     tabela_titulo: "Classificação final de 2026",

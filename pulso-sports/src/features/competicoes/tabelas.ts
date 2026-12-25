@@ -25,6 +25,47 @@ Crystal Palace | 12 | 16 | 3 | 3 | 10 | 22 | 38 | -16
 Ipswich | 12 | 16 | 3 | 3 | 10 | 18 | 35 | -17
 Manchester United | 11 | 16 | 2 | 5 | 9 | 21 | 35 | -14`;
 
+/** Calculada a partir dos 108 jogos das seis primeiras rodadas. */
+export const CHAMPIONS = `
+# Time | Pts | J | V | E | D | GP | GC | SG
+Real Madrid | 18 | 6 | 6 | 0 | 0 | 22 | 10 | 12
+Barcelona | 15 | 6 | 5 | 0 | 1 | 20 | 8 | 12
+PSG | 14 | 6 | 4 | 2 | 0 | 23 | 8 | 15
+Como | 13 | 6 | 4 | 1 | 1 | 20 | 6 | 14
+Betis | 13 | 6 | 4 | 1 | 1 | 10 | 6 | 4
+Dortmund | 13 | 6 | 4 | 1 | 1 | 10 | 7 | 3
+Liverpool | 12 | 6 | 4 | 0 | 2 | 18 | 12 | 6
+Sporting | 11 | 6 | 3 | 2 | 1 | 10 | 6 | 4
+Arsenal | 11 | 6 | 3 | 2 | 1 | 11 | 8 | 3
+Aston Villa | 10 | 6 | 3 | 1 | 2 | 13 | 8 | 5
+Man. City | 10 | 6 | 3 | 1 | 2 | 15 | 11 | 4
+Galatasaray | 10 | 6 | 3 | 1 | 2 | 12 | 12 | 0
+Inter de Milão | 9 | 6 | 3 | 0 | 3 | 11 | 8 | 3
+Porto | 9 | 6 | 3 | 0 | 3 | 9 | 8 | 1
+Club Brugge | 9 | 6 | 3 | 0 | 3 | 12 | 12 | 0
+Villarreal | 9 | 6 | 3 | 0 | 3 | 13 | 16 | -3
+Fenerbahçe | 9 | 6 | 2 | 3 | 1 | 9 | 13 | -4
+Bayern | 8 | 6 | 2 | 2 | 2 | 16 | 12 | 4
+Atlético de Madrid | 8 | 6 | 2 | 2 | 2 | 7 | 6 | 1
+Man. United | 8 | 6 | 2 | 2 | 2 | 11 | 11 | 0
+Shakhtar | 7 | 6 | 2 | 1 | 3 | 7 | 5 | 2
+LASK | 7 | 6 | 2 | 1 | 3 | 12 | 12 | 0
+Stuttgart | 7 | 6 | 2 | 1 | 3 | 7 | 7 | 0
+Viking | 7 | 6 | 2 | 1 | 3 | 12 | 14 | -2
+Napoli | 7 | 6 | 2 | 1 | 3 | 10 | 14 | -4
+RB Leipzig | 7 | 6 | 2 | 1 | 3 | 9 | 13 | -4
+Lille | 7 | 6 | 2 | 1 | 3 | 7 | 11 | -4
+Bodø/Glimt | 7 | 6 | 2 | 1 | 3 | 5 | 13 | -8
+Roma | 6 | 6 | 1 | 3 | 2 | 12 | 10 | 2
+Lens | 6 | 6 | 2 | 0 | 4 | 9 | 19 | -10
+PSV | 5 | 6 | 1 | 2 | 3 | 5 | 10 | -5
+Slavia Praga | 4 | 6 | 1 | 1 | 4 | 10 | 13 | -3
+AEK Atenas | 4 | 6 | 1 | 1 | 4 | 8 | 15 | -7
+Feyenoord | 3 | 6 | 1 | 0 | 5 | 6 | 15 | -9
+Sabah | 3 | 6 | 1 | 0 | 5 | 7 | 18 | -11
+Slovan Bratislava | 0 | 6 | 0 | 0 | 6 | 1 | 22 | -21
+`;
+
 export const LALIGA = `
 # Time | Pts | J | V | E | D | GP | GC | SG
 Barcelona | 51 | 18 | 17 | 0 | 1 | 71 | 18 | 53

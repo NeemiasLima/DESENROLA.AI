@@ -10,11 +10,11 @@ import { site } from "@/config/site";
 import { lugaresNaFoto } from "@/features/equipe/dados";
 import type { Profissional } from "@/features/equipe/tipos";
 import { ProximoJogo } from "@/features/jogos/ProximoJogo";
-import type { Jogo } from "@/features/jogos/tipos";
+import type { Pacote } from "@/features/jogos/pacote";
 
 const MOLA = { stiffness: 60, damping: 20, mass: 0.6 };
 
-export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jogo[] }) {
+export function Abertura({ equipe, pacote }: { equipe: Profissional[]; pacote: Pacote }) {
   const ref = useRef<HTMLElement>(null);
   const semMovimento = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -119,7 +119,7 @@ export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jog
           </div>
         </div>
         <div className="entra pointer-events-auto" style={{ "--atraso": "0.5s" } as React.CSSProperties}>
-          <ProximoJogo jogos={jogos} />
+          <ProximoJogo pacote={pacote} />
         </div>
       </div>
     </section>

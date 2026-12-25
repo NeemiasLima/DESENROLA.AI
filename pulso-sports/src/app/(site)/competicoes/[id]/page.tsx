@@ -9,6 +9,7 @@ import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
 import { Tabela } from "@/features/competicoes/Tabela";
 import { JogosDaCompeticao } from "@/features/jogos/JogosDaCompeticao";
+import { empacotar } from "@/features/jogos/pacote";
 import { listarJogos } from "@/features/jogos/servico";
 import { CartaoDeNoticia } from "@/features/noticias/CartaoDeNoticia";
 import { listarNoticias } from "@/features/noticias/servico";
@@ -76,10 +77,10 @@ export default async function PaginaDaCompeticao({ params }: Props) {
           <CaminhoDaSelecao />
         </>
       )}
-      {daCompeticao.length > 0 && (
+      {!ehCopa && daCompeticao.length > 0 && (
         <div className="claro emenda bg-branco text-preto">
           <div className="conteiner py-14">
-            <JogosDaCompeticao jogos={daCompeticao} />
+            <JogosDaCompeticao pacote={empacotar(daCompeticao)} />
           </div>
         </div>
       )}

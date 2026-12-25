@@ -2,9 +2,13 @@ export type Time = {
   nome: string;
   /** Cor de fundo do time na faixa do jogo. */
   cor: string;
-  /** Arquivo em /imagens/escudos. */
+  /** Arquivo em /imagens/escudos, ou caminho completo começando com barra. */
   escudo?: string;
   estadio?: string;
+  /** Foto do estádio, para o fundo do cartão. */
+  foto?: string;
+  /** Nome completo, para buscas em outros sites. */
+  oficial?: string;
   /** Atleta do elenco atual; a foto sem fundo fica em /imagens/recortes. */
   jogador?: { nome: string; foto: string };
 };
@@ -13,7 +17,13 @@ export type Time = {
 export type RegistroDeJogo = {
   competicao: string;
   rodada?: number | null;
+  /** Número oficial do jogo, em ligas sem rodada. */
+  numero?: number;
   inicio: string;
+  /** A data é a prevista na tabela e a hora ainda não saiu. */
+  a_definir?: boolean;
+  /** Último dia possível, quando a tabela dá um intervalo: 2027-01-28. */
+  ate?: string | null;
   casa: string;
   fora: string;
   placar?: number[];
@@ -31,6 +41,8 @@ export type Jogo = {
   rodada?: number;
   /** Instante do início, em UTC. */
   inicio: number;
+  aDefinir?: boolean;
+  ate?: string;
   casa: Time;
   fora: Time;
   local?: string;
@@ -38,10 +50,6 @@ export type Jogo = {
   destaque?: string;
   selo?: string;
   placar?: number[];
-  /** Fotos dos estádios de cada lado, quando existem. */
-  fotoCasa?: string;
-  fotoFora?: string;
-  links: { nome: string; url: string }[];
 };
 
 export type Situacao = "agendado" | "em andamento" | "encerrado";

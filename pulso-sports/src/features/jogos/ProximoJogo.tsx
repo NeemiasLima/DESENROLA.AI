@@ -3,13 +3,13 @@
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, horaEmBrasilia, rotuloDoDia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
+import { abrir, type Pacote } from "./pacote";
 import { proximoJogo } from "./regras";
-import type { Jogo } from "./tipos";
 
 /** Cartão da abertura com o próximo jogo em destaque. */
-export function ProximoJogo({ jogos }: { jogos: Jogo[] }) {
+export function ProximoJogo({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
-  const jogo = agora === null ? undefined : proximoJogo(jogos, agora);
+  const jogo = agora === null ? undefined : proximoJogo(abrir(pacote), agora);
   if (agora === null || !jogo) return <div className="min-h-[9.5rem]" />;
 
   const dia = rotuloDoDia(emBrasilia(jogo.inicio).dia, emBrasilia(agora).dia);

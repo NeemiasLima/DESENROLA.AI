@@ -1,10 +1,15 @@
 import Image from "next/image";
 import { relogioEmBrasilia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
-import { situacaoDe } from "./regras";
+import { linksDe } from "./links";
+import { quandoAcontece, situacaoDe } from "./regras";
 import type { Jogo, Time } from "./tipos";
 
 const COR_DA_LIGA: Record<string, string> = {
+  "Brasileirão": "#16a34a",
+  "Champions League": "#38bdf8",
+  "Copa Feminina 2027": "#f5d400",
+  Superliga: "#f97316",
   "Premier League": "#8b5cf6",
   LaLiga: "#ef4444",
   NBA: "#3b82f6",
@@ -27,7 +32,7 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
 
           <span className="flex items-center gap-3 max-lg:col-start-1 lg:contents">
             <span className="numeros font-interface text-xl font-extrabold tracking-tight lg:text-[1.7rem]">
-              {jogo.placar ? "Fim" : relogioEmBrasilia(jogo.inicio)}
+              {jogo.placar ? "Fim" : jogo.aDefinir ? <span className="block text-sm uppercase leading-tight tracking-normal lg:w-min lg:text-base">A definir</span> : relogioEmBrasilia(jogo.inicio)}
             </span>
             <span className="flex items-center gap-2 whitespace-nowrap font-interface text-[0.6875rem] font-bold uppercase sm:tracking-wide lg:text-[0.8125rem]">
               <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] max-sm:hidden" style={{ background: COR_DA_LIGA[jogo.competicao] ?? "#a0a0a0" }} />
@@ -51,7 +56,7 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
               {situacao === "em andamento" && (
                 <span className="rounded bg-amarelo px-2 py-0.5 font-interface text-[0.6875rem] font-extrabold uppercase text-preto">Em andamento</span>
               )}
-              {jogo.placar ? (jogo.rodada ? `Rodada ${jogo.rodada}` : "Encerrado") : (jogo.transmissao ?? "Canal não divulgado")}
+              {legenda(jogo)}
               {jogo.selo && (
                 <span className="rounded bg-amarelo px-2 py-0.5 font-interface text-[0.6875rem] font-extrabold uppercase text-preto">{jogo.selo}</span>
               )}
@@ -69,6 +74,12 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
   );
 }
 
+function legenda(jogo: Jogo) {
+  if (jogo.placar) return jogo.rodada ? `Rodada ${jogo.rodada}` : "Encerrado";
+  if (jogo.aDefinir) return `Rodada ${jogo.rodada}. ${quandoAcontece(jogo)}`;
+  return jogo.transmissao ?? (jogo.rodada ? `Rodada ${jogo.rodada}` : (jogo.local ?? "Canal não divulgado"));
+}
+
 function Lado({ time, gols, invertido = false }: { time: Time; gols?: number; invertido?: boolean }) {
   return (
     <span className={`flex items-center gap-2.5 lg:gap-3 ${invertido ? "lg:flex-row-reverse" : ""}`}>
@@ -81,11 +92,11 @@ function Lado({ time, gols, invertido = false }: { time: Time; gols?: number; in
 
 /** Estádio do mandante à esquerda; atrás dos jogadores, só a cor de cada time. */
 function Fundo({ jogo }: { jogo: Jogo }) {
-  const { casa, fora, fotoCasa } = jogo;
+  const { casa, fora } = jogo;
   return (
     <span aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-xl bg-preto group-open:rounded-b-none sm:rounded-2xl">
       <span className="absolute inset-y-0 left-0 w-[calc(var(--divisa)+4rem)]" style={{ background: casa.cor }}>
-        {fotoCasa && <Image key={fotoCasa} src={fotoCasa} alt="" fill sizes="45rem" className="object-cover opacity-55 mix-blend-luminosity" />}
+        {casa.foto && <Image key={casa.foto} src={casa.foto} alt="" fill sizes="45rem" className="object-cover opacity-55 mix-blend-luminosity" />}
         <span className="absolute inset-0" style={{ background: `linear-gradient(90deg, transparent 40%, ${casa.cor} 78%)` }} />
         <span className="absolute inset-0 bg-linear-to-r from-preto from-18% via-preto/60 via-55% to-transparent to-85%" />
       </span>
@@ -123,6 +134,7 @@ function Jogador({ time, lado }: { time: Time; lado: "casa" | "fora" }) {
 }
 
 function Detalhes({ jogo }: { jogo: Jogo }) {
+  const links = linksDe(jogo);
   const nomes = [jogo.casa.jogador?.nome, jogo.fora.jogador?.nome].filter(Boolean).join(" e ");
   return (
     <div className="grid items-end gap-x-12 gap-y-4 px-4 py-5 sm:grid-cols-[auto_1fr] sm:px-6">
@@ -132,9 +144,9 @@ function Detalhes({ jogo }: { jogo: Jogo }) {
         {jogo.rodada && <p className="text-cinza">Rodada {jogo.rodada}</p>}
         {nomes && <p className="text-cinza">Nas fotos: {nomes}</p>}
       </div>
-      {jogo.links.length > 0 && (
+      {links.length > 0 && (
         <ul className="flex flex-wrap gap-x-5 text-sm sm:justify-end">
-          {jogo.links.map((l) => (
+          {links.map((l) => (
             <li key={l.url}>
               <a href={l.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center underline decoration-branco/40 underline-offset-4 hover:decoration-branco">
                 {l.nome}
