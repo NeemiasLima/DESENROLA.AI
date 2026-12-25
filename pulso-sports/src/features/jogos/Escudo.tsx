@@ -3,6 +3,8 @@ import type { Time } from "./tipos";
 
 /** O azul do Tottenham some no fundo escuro: ali vale a versão branca oficial. */
 const EM_BRANCO = new Set(["tottenham-hotspur.webp"]);
+/** Letras escuras que somem no fundo preto: ganham um contorno claro. */
+const COM_CONTORNO = new Set(["meia-noite.webp", "volei-praia.webp", "volei-sao-jose.webp"]);
 
 export function Escudo({ time, className = "", emFundoClaro = false }: { time: Time; className?: string; emFundoClaro?: boolean }) {
   if (!time.escudo) {
@@ -12,6 +14,8 @@ export function Escudo({ time, className = "", emFundoClaro = false }: { time: T
       </span>
     );
   }
+  const contorno = COM_CONTORNO.has(time.escudo) ? "[filter:drop-shadow(0_0_1px_white)_drop-shadow(0_0_1px_white)]" : "drop-shadow-[0_1px_2px_rgb(0_0_0/.6)]";
+  const sombra = emFundoClaro ? "" : contorno;
   return (
     <span className={`relative block shrink-0 ${className}`}>
       <Image
@@ -20,7 +24,7 @@ export function Escudo({ time, className = "", emFundoClaro = false }: { time: T
         alt=""
         fill
         unoptimized
-        className={`object-contain ${emFundoClaro ? "" : "drop-shadow-[0_1px_2px_rgb(0_0_0/.6)]"} ${EM_BRANCO.has(time.escudo) && !emFundoClaro ? "brightness-0 invert" : ""}`}
+        className={`object-contain ${sombra} ${EM_BRANCO.has(time.escudo) && !emFundoClaro ? "brightness-0 invert" : ""}`}
       />
     </span>
   );

@@ -203,7 +203,7 @@ Monte Carmelo | 13 | 4 | 7
 Montes Claros | 10 | 2 | 9
 Guarulhos | 9 | 3 | 8
 Norde | 8 | 2 | 9
-Goiás | 4 | 1 | 10`;
+Goiás Vôlei | 4 | 1 | 10`;
 
 export const GOLS_PREMIER_LEAGUE = `
 Erling Haaland | Manchester City | 15 | haaland.webp
