@@ -2,6 +2,7 @@ import "server-only";
 import { competicoes } from "@/features/competicoes/dados";
 import { SELECOES } from "@/features/copa/dados";
 import { sql } from "@/lib/banco";
+import { completarComResultados } from "./automatico";
 import { DIREITOS } from "./cadastro";
 import { FOTOS_DE_ESTADIO } from "./fotos";
 import { COR_DA_SELECAO } from "./selecoes";
@@ -53,13 +54,13 @@ type Registro = Omit<RegistroDeJogo, "inicio" | "placar"> & {
 
 /** Do mais antigo ao mais distante: a temporada que está em jogo e o ano seguinte. */
 export async function listarJogos(): Promise<Jogo[]> {
-  if (!sql) return jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j)));
+  if (!sql) return completarComResultados(jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j))));
   const registros = await sql<Registro[]>`
     select j.id, j.competicao, c.modalidade, j.rodada, j.inicio, j.casa, j.fora, j.local, j.transmissao, j.destaque, j.selo,
            j.placar_casa, j.placar_fora, j.a_definir, j.ate::text as ate
     from jogos j left join competicoes c on c.nome = j.competicao
     where j.inicio between now() - interval '400 days' and now() + interval '400 days' order by j.inicio, j.id`;
-  return registros.map(({ id, inicio, modalidade, placar_casa, placar_fora, ...j }) =>
+  return completarComResultados(registros.map(({ id, inicio, modalidade, placar_casa, placar_fora, ...j }) =>
     paraTela(
       {
         ...j,
@@ -69,7 +70,7 @@ export async function listarJogos(): Promise<Jogo[]> {
       String(id),
       modalidade ?? undefined,
     ),
-  );
+  ));
 }
 
 /** Recorte em dias em volta de agora, para páginas que não mostram a temporada toda. */

@@ -830,3 +830,23 @@ dialog[open] {
     }
   }
 }
+
+@layer components {
+  .ponto-vivo {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pisca-vivo 1.4s ease-in-out infinite;
+  }
+  @keyframes pisca-vivo {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ponto-vivo {
+      animation: none;
+    }
+  }
+}

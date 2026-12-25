@@ -5,9 +5,13 @@ import { timePorNome } from "@/features/jogos/escudos";
 import { Camisa } from "./Camisa";
 
 /** Líderes com foto aberta, para o quadro grande: haaland.webp vira haaland-largo.webp. */
-const COM_FOTO_LARGA = new Set(["haaland", "raphinha", "pedro", "mbappe", "doncic", "antonelli", "douglas", "miyazawa", "vina"]);
+const COM_FOTO_LARGA = new Set(["haaland", "raphinha-clube", "pedro", "mbappe", "doncic-clube", "dellatorre-clube", "antonelli", "douglas", "miyazawa", "vina"]);
+
+/** Aceita o nome do arquivo ou o endereço de uma imagem enviada pelo painel. */
+const endereco = (foto: string) => (foto.startsWith("/") ? foto : `/imagens/jogadores/${foto}`);
 
 const larga = (foto: string) => {
+  if (foto.startsWith("/")) return foto;
   const nome = foto.replace(".webp", "");
   return `/imagens/jogadores/${nome}${COM_FOTO_LARGA.has(nome) ? "-largo" : ""}.webp`;
 };
@@ -59,7 +63,7 @@ export function Artilheiros({ competicao }: { competicao: Competicao }) {
                 <span className="numeros w-5 font-impacto text-xl text-cinza">{lugar || i + 2}</span>
                 <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-grafite">
                   {a.foto ? (
-                    <Image src={`/imagens/jogadores/${a.foto}`} alt="" fill sizes="4rem" className="object-cover object-top" />
+                    <Image src={endereco(a.foto)} alt="" fill sizes="4rem" className="object-cover object-top" />
                   ) : (
                     <Camisa time={time} className="absolute! inset-2" />
                   )}

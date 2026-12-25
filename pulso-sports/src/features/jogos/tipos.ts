@@ -50,6 +50,8 @@ export type Jogo = {
   destaque?: string;
   selo?: string;
   placar?: number[];
+  /** Só durante o jogo: placar do momento e minuto. */
+  vivo?: { placar: number[]; tempo: string };
 };
 
 export type Situacao = "agendado" | "em andamento" | "encerrado";

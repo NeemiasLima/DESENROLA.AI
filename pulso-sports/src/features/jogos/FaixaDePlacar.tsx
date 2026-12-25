@@ -4,17 +4,18 @@ import { Elo } from "@/components/ui/Elo";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, relogioEmBrasilia, rotuloDoDia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
-import { abrir, type Pacote } from "./pacote";
+import { useJogos } from "./aoVivo";
+import type { Pacote } from "./pacote";
 import { situacaoDe } from "./regras";
 import type { Jogo } from "./tipos";
 
 /** Placar corrido: últimos resultados e próximos jogos, como na TV. */
 export function FaixaDePlacar({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
+  const jogos = useJogos(pacote);
   if (agora === null) return <div className="h-[6.5rem] bg-preto-2" />;
 
   const hoje = emBrasilia(agora).dia;
-  const jogos = abrir(pacote);
   const encerrados = jogos.filter((j) => j.placar).slice(-4);
   const proximos = jogos.filter((j) => !j.aDefinir && situacaoDe(j, agora) !== "encerrado").slice(0, 12);
 
@@ -35,8 +36,8 @@ export function FaixaDePlacar({ pacote }: { pacote: Pacote }) {
                 <span key={time.nome} className="flex items-center gap-2 font-interface text-sm font-bold leading-snug">
                   <Escudo time={time} className="size-5 text-[0.7rem]" />
                   <span className="truncate">{time.nome}</span>
-                  {j.placar && (
-                    <span className={`numeros ml-auto ${j.placar[i] < j.placar[1 - i] ? "text-cinza" : ""}`}>{j.placar[i]}</span>
+                  {(j.placar ?? j.vivo?.placar) && (
+                    <span className={`numeros ml-auto ${j.placar && j.placar[i] < j.placar[1 - i] ? "text-cinza" : ""}`}>{(j.placar ?? j.vivo!.placar)[i]}</span>
                   )}
                 </span>
               ))}
@@ -50,6 +51,7 @@ export function FaixaDePlacar({ pacote }: { pacote: Pacote }) {
 
 function Quando({ jogo, agora, hoje }: { jogo: Jogo; agora: number; hoje: number }) {
   if (jogo.placar) return <span>Encerrado</span>;
+  if (jogo.vivo) return <span className="numeros flex items-center gap-1.5 font-bold text-amarelo"><span aria-hidden className="ponto-vivo" />{jogo.vivo.tempo}</span>;
   if (situacaoDe(jogo, agora) === "em andamento") return <span className="font-bold text-amarelo">Em andamento</span>;
   const dia = rotuloDoDia(emBrasilia(jogo.inicio).dia, hoje);
   return (

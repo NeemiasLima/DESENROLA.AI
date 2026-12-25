@@ -210,29 +210,29 @@ Erling Haaland | Manchester City | 15 | haaland.webp
 Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
 Nicolas Jackson | Aston Villa | 9 | jackson.webp
 Alysson | Aston Villa | 8
-Harvey Barnes | Newcastle | 8 | barnes.webp
+Harvey Barnes | Newcastle | 8 | barnes-clube.webp
 Thierno Barry | Everton | 7
 Bruno Fernandes | Manchester United | 7 | bruno.webp
-Alexander Isak | Liverpool | 7 | isak.webp
+Alexander Isak | Liverpool | 7 | isak-clube.webp
 Oli McBurnie | Hull City | 7 | mcburnie.webp
-Evanilson | Bournemouth | 6`;
+Evanilson | Bournemouth | 6 | evanilson-clube.webp`;
 
 export const GOLS_LALIGA = `
-Raphinha | Barcelona | 24 | raphinha.webp
+Raphinha | Barcelona | 24 | raphinha-clube.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe.webp
 Yassir Zabiri | Racing | 13 | zabiri.webp
-Lamine Yamal | Barcelona | 12 | yamal.webp
+Lamine Yamal | Barcelona | 12 | yamal-clube.webp
 Ante Budimir | Osasuna | 10 | budimir.webp
 Fermín López | Barcelona | 10 | fermin.webp
 Roberto Fernández | Espanyol | 9
 Adrián Niño | Málaga | 9
-Lucas Boyé | Alavés | 8 | boye.webp
-Álex Grimaldo | Atlético de Madrid | 8 | grimaldo.webp`;
+Lucas Boyé | Alavés | 8 | boye-clube.webp
+Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-clube.webp`;
 
 export const GOLS_BRASILEIRAO = `
 Pedro | Flamengo | 21 | pedro.webp
 Kevin Viveros | Athletico-PR | 21 | viveros.webp
-Gabriel Barbosa | Santos | 16 | gabigol.webp
+Gabriel Barbosa | Santos | 16 | gabigol-clube.webp
 Kaio Jorge | Cruzeiro | 16
 Samuel Lino | Flamengo | 14 | samuellino.webp
 Renê | Vitória | 13 | rene.webp
@@ -247,20 +247,20 @@ Anastasios Douvikas | Como | 6 | douvikas.webp
 Erling Haaland | Manchester City | 6 | haaland.webp
 Luis Suárez | Sporting | 6 | suarez.webp
 Nicolò Tresoldi | Club Brugge | 6
-Raphinha | Barcelona | 5 | raphinha.webp
-Serhou Guirassy | Borussia Dortmund | 5 | guirassy.webp
-Donyell Malen | Roma | 5 | malen.webp
-Ousmane Dembélé | PSG | 4 | dembele.webp
-Harry Kane | Bayern | 4 | kane.webp`;
+Raphinha | Barcelona | 5 | raphinha-clube.webp
+Serhou Guirassy | Borussia Dortmund | 5 | guirassy-clube.webp
+Donyell Malen | Roma | 5 | malen-clube.webp
+Ousmane Dembélé | PSG | 4 | dembele-clube.webp
+Harry Kane | Bayern | 4 | kane-clube.webp`;
 
 export const CESTINHAS_NBA = `
-Luka Dončić | Lakers | 36.0 | doncic.webp
+Luka Dončić | Lakers | 36.0 | doncic-clube.webp
 Victor Wembanyama | Spurs | 31.6 | wembanyama.webp
-Shai Gilgeous-Alexander | Thunder | 30.5 | sga.webp
+Shai Gilgeous-Alexander | Thunder | 30.5 | sga-clube.webp
 Jayson Tatum | Celtics | 27.7 | tatum.webp
 Giannis Antetokounmpo | Heat | 27.4 | giannis.webp
 Cooper Flagg | Mavericks | 27.1 | flagg.webp
-Devin Booker | Suns | 26.5 | booker.webp
+Devin Booker | Suns | 26.5 | booker-clube.webp
 Jamal Murray | Nuggets | 26.1 | murray.webp
 Jalen Brunson | Knicks | 25.5 | brunson.webp
 Austin Reaves | Lakers | 25.1 | reaves.webp`;
@@ -270,8 +270,8 @@ Kimi Antonelli | Mercedes | 10 | antonelli.webp
 Max Verstappen | Red Bull | 5 | verstappen.webp
 George Russell | Mercedes | 3 | russell.webp
 Lando Norris | McLaren | 3 | norris.webp
-Lewis Hamilton | Ferrari | 1 | hamilton.webp
-Charles Leclerc | Ferrari | 1 | leclerc.webp`;
+Lewis Hamilton | Ferrari | 1 | hamilton-clube.webp
+Charles Leclerc | Ferrari | 1 | leclerc-clube.webp`;
 
 export const PONTOS_SUPERLIGA = `
 Douglas Souza | Vôlei Renata | 149 | douglas.webp
@@ -295,7 +295,7 @@ Flaco López | Palmeiras | 6 | flaco.webp
 Rômulo | Novorizontino | 5 | romulo.webp
 Jonathan Calleri | São Paulo | 5 | calleri.webp
 Carlão | Noroeste | 4
-Gabriel Barbosa | Santos | 4 | gabigol.webp
+Gabriel Barbosa | Santos | 4 | gabigol-clube.webp
 Gabriel Poveda | Primavera | 4`;
 
 export const GOLS_CARIOCA = `
@@ -327,4 +327,4 @@ Felipe Hulk | Maranguape | 5
 Bareiro | Fortaleza | 4`;
 
 export const GOLS_GOIANO = `
-Dellatorre | Vila Nova | 7`;
+Dellatorre | Vila Nova | 7 | dellatorre-clube.webp`;

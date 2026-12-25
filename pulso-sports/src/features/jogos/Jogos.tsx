@@ -5,7 +5,8 @@ import { Elo } from "@/components/ui/Elo";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia } from "@/lib/tempo";
 import { FaixaDeDias } from "./FaixaDeDias";
-import { abrir, type Pacote } from "./pacote";
+import { useJogos } from "./aoVivo";
+import type { Pacote } from "./pacote";
 import { Partida } from "./Partida";
 import { Pilulas } from "./Pilulas";
 import { porDiaDe, situacaoDe } from "./regras";
@@ -21,7 +22,8 @@ export function Jogos({ pacote }: { pacote: Pacote }) {
   const [competicao, setCompeticao] = useState(TODOS);
   const [diaEscolhido, setDiaEscolhido] = useState<number | null>(null);
 
-  const porDia = porDiaDe(abrir(pacote).filter((j) => !j.placar && (emBrasilia(j.inicio).dia >= hoje || situacaoDe(j, base) !== "encerrado")));
+  const jogos = useJogos(pacote);
+  const porDia = porDiaDe(jogos.filter((j) => !j.placar && (emBrasilia(j.inicio).dia >= hoje || situacaoDe(j, base) !== "encerrado")));
   const dias = [...porDia.keys()].slice(0, DIAS_NA_FAIXA);
   const dia = diaEscolhido !== null && dias.includes(diaEscolhido) ? diaEscolhido : dias[0];
   const doDia = porDia.get(dia) ?? [];

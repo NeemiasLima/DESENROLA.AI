@@ -5,6 +5,7 @@ const DURACAO_MIN: Record<string, number> = { Basquete: 150, "Vôlei": 150 };
 
 export function situacaoDe(jogo: Jogo, agora: number): Situacao {
   if (jogo.placar) return "encerrado";
+  if (jogo.vivo) return "em andamento";
   if (jogo.aDefinir) {
     // Sem hora marcada, o jogo só passa quando acaba o último dia possível.
     const fim = jogo.ate ? Date.parse(`${jogo.ate}T12:00:00Z`) : jogo.inicio;

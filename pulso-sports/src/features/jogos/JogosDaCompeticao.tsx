@@ -3,7 +3,8 @@
 import { Elo } from "@/components/ui/Elo";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, rotuloDoDia } from "@/lib/tempo";
-import { abrir, type Pacote } from "./pacote";
+import { useJogos } from "./aoVivo";
+import type { Pacote } from "./pacote";
 import { Partida } from "./Partida";
 import { RodadaARodada } from "./RodadaARodada";
 import { situacaoDe } from "./regras";
@@ -13,7 +14,7 @@ export function JogosDaCompeticao({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
   const base = agora ?? pacote.geradoEm;
   const hoje = emBrasilia(base).dia;
-  const jogos = abrir(pacote);
+  const jogos = useJogos(pacote);
   const temRodadas = jogos.some((j) => j.rodada);
   const proximos = jogos.filter((j) => !j.placar && !j.aDefinir && situacaoDe(j, base) !== "encerrado").slice(0, temRodadas ? 5 : 10);
   // Com rodadas, sobram aqui só os resultados da edição anterior.

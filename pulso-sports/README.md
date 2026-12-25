@@ -34,6 +34,7 @@ O site público funciona sem banco, com o conteúdo de lançamento. Para ligar o
 
 Notícias, categorias, jogos e resultados, competições, programação, equipe, vídeos, destaques da página inicial e mensagens recebidas. Ao salvar, o site público é atualizado na hora.
 
+- **Placar em tempo real:** funciona sozinho no site hospedado, sem chave. Detalhes e limites em `docs/PLANO.md`.
 - **Jogos e placares:** `npm run jogos` baixa Premier League, LaLiga, Champions League e NBA e `npm run banco` leva jogos novos e placares que faltam para o banco.
 - **Conteúdo de lançamento:** fica nos arquivos `src/features/*/dados.ts`. Com o banco ligado, vale o que está no painel.
 - **Endereço, redes e crédito:** `src/config/site.ts`.

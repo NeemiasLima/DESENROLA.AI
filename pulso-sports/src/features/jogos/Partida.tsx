@@ -30,6 +30,7 @@ const DIVISA = "[--divisa:calc(100%-4.9rem)] sm:[--divisa:calc(100%-8rem)] lg:[-
 /** Um jogo: horário, liga, escudos e um jogador de cada time, frente a frente. */
 export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
   const { casa, fora } = jogo;
+  const placar = jogo.placar ?? jogo.vivo?.placar;
   const situacao = agora === null ? "agendado" : situacaoDe(jogo, agora);
 
   return (
@@ -40,7 +41,7 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
 
           <span className="flex items-center gap-3 max-lg:col-start-1 lg:contents">
             <span className="numeros font-interface text-xl font-extrabold tracking-tight lg:text-[1.7rem]">
-              {jogo.placar ? "Fim" : jogo.aDefinir ? <span className="block text-sm uppercase leading-tight tracking-normal lg:w-min lg:text-base">A definir</span> : relogioEmBrasilia(jogo.inicio)}
+              {jogo.placar ? "Fim" : jogo.vivo ? <span className="block text-base leading-tight text-amarelo lg:text-xl">{jogo.vivo.tempo}</span> : jogo.aDefinir ? <span className="block text-sm uppercase leading-tight tracking-normal lg:w-min lg:text-base">A definir</span> : relogioEmBrasilia(jogo.inicio)}
             </span>
             <span className="flex items-center gap-2 whitespace-nowrap font-interface text-[0.6875rem] font-bold uppercase sm:tracking-wide lg:text-[0.8125rem]">
               <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] max-sm:hidden" style={{ background: COR_DA_LIGA[jogo.competicao] ?? "#a0a0a0" }} />
@@ -50,19 +51,19 @@ export function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
 
           <span className="min-w-0 max-lg:col-start-1 max-lg:mt-2.5">
             <span className="flex flex-col gap-1.5 font-interface text-[1.0625rem] font-extrabold leading-tight tracking-tight lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-3 lg:text-[1.5rem]">
-              <Lado time={casa} gols={jogo.placar?.[0]} />
-              {jogo.placar ? (
+              <Lado time={casa} gols={placar?.[0]} />
+              {placar ? (
                 <span className="numeros inclinado w-fit bg-branco px-3 font-impacto text-3xl leading-[1.35] text-preto max-lg:hidden">
-                  {jogo.placar.join(" - ")}
+                  {placar.join(" - ")}
                 </span>
               ) : (
                 <span aria-hidden className="font-normal text-branco/60 max-lg:hidden">x</span>
               )}
-              <Lado time={fora} gols={jogo.placar?.[1]} invertido />
+              <Lado time={fora} gols={placar?.[1]} invertido />
             </span>
             <span className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] text-branco/85 sm:text-sm">
               {situacao === "em andamento" && (
-                <span className="rounded bg-amarelo px-2 py-0.5 font-interface text-[0.6875rem] font-extrabold uppercase text-preto">Em andamento</span>
+                <span className="rounded bg-amarelo px-2 py-0.5 font-interface text-[0.6875rem] font-extrabold uppercase text-preto">{jogo.vivo ? "Ao vivo" : "Em andamento"}</span>
               )}
               {legenda(jogo)}
               {jogo.selo && (

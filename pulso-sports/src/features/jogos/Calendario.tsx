@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, mesDoDia, nomeDoMes, rotuloDoDia } from "@/lib/tempo";
 import { FaixaDeDias } from "./FaixaDeDias";
-import { abrir, type Pacote } from "./pacote";
+import { useJogos } from "./aoVivo";
+import type { Pacote } from "./pacote";
 import { Partida } from "./Partida";
 import { Pilulas } from "./Pilulas";
 import { porDiaDe, situacaoDe } from "./regras";
@@ -27,7 +28,7 @@ export function Calendario({ pacote }: { pacote: Pacote }) {
   const [mesEscolhido, setMes] = useState("");
   const [diaEscolhido, setDia] = useState<number | null>(null);
 
-  const jogos = abrir(pacote);
+  const jogos = useJogos(pacote);
   const daCompeticao = jogos.filter((j) => competicao === TODOS || j.competicao === competicao);
   const times = [...new Set(daCompeticao.flatMap((j) => [j.casa.nome, j.fora.nome]))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const time = times.includes(timeEscolhido) ? timeEscolhido : TODOS;
@@ -118,7 +119,7 @@ export function Calendario({ pacote }: { pacote: Pacote }) {
         )}
         <p className="mt-5 text-sm text-cinza-escuro">
           Horários de Brasília. Jogo com horário a definir aparece na data prevista e pode mudar de dia. Tabelas:
-          fixturedownload.com, CBF e Flashscore. Escudos são marcas dos clubes e das ligas.
+          fixturedownload.com, CBF, ESPN e Flashscore. Escudos são marcas dos clubes e das ligas.
         </p>
       </div>
     </section>

@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, rotuloDoDia } from "@/lib/tempo";
 import { Escudo } from "./Escudo";
-import { abrir, type Pacote } from "./pacote";
+import { useJogos } from "./aoVivo";
+import type { Pacote } from "./pacote";
 import { quandoAcontece, situacaoDe } from "./regras";
 import type { Jogo, Time } from "./tipos";
 
@@ -12,7 +13,7 @@ import type { Jogo, Time } from "./tipos";
 export function RodadaARodada({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
   const base = agora ?? pacote.geradoEm;
-  const jogos = abrir(pacote).filter((j) => j.rodada);
+  const jogos = useJogos(pacote).filter((j) => j.rodada);
   const rodadas = [...new Set(jogos.map((j) => j.rodada!))].sort((a, b) => a - b);
   const [escolhida, setEscolhida] = useState<number | null>(null);
   if (rodadas.length === 0) return null;
@@ -51,12 +52,12 @@ function Linha({ jogo, hoje }: { jogo: Jogo; hoje: number }) {
   return (
     <li className="border-b border-preto/15 py-3.5">
       <p className="text-sm text-cinza-escuro first-letter:uppercase">
-        {jogo.placar ? rotuloDoDia(emBrasilia(jogo.inicio).dia, hoje).completo : quandoAcontece(jogo)}
+        {jogo.vivo ? <span className="font-bold text-preto">Ao vivo, {jogo.vivo.tempo}</span> : jogo.placar ? rotuloDoDia(emBrasilia(jogo.inicio).dia, hoje).completo : quandoAcontece(jogo)}
       </p>
       <p className="mt-1.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 font-interface text-[0.8125rem] font-extrabold tracking-tight min-[24rem]:text-sm sm:gap-3 sm:text-lg">
         <Lado time={jogo.casa} />
         <span className="numeros min-w-8 sm:min-w-10 text-center font-impacto text-xl font-normal">
-          {jogo.placar ? jogo.placar.join(" - ") : "x"}
+          {(jogo.placar ?? jogo.vivo?.placar)?.join(" - ") ?? "x"}
         </span>
         <Lado time={jogo.fora} fora />
       </p>
