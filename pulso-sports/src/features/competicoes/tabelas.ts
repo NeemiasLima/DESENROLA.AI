@@ -290,24 +290,24 @@ Alexandra Popp | Alemanha | 4 | popp.webp
 Amanda Ilestedt | Suécia | 4 | ilestedt.webp`;
 
 export const GOLS_PAULISTA = `
-Robson | Novorizontino | 7
+Robson | Novorizontino | 7 | robson-2026.webp
 Flaco López | Palmeiras | 6 | flaco.webp
 Rômulo | Novorizontino | 5 | romulo.webp
 Jonathan Calleri | São Paulo | 5 | calleri-2026.webp
-Carlão | Noroeste | 4
+Carlão | Noroeste | 4 | carlao-2026.webp
 Gabriel Barbosa | Santos | 4 | gabigol-2026.webp
-Gabriel Poveda | Primavera | 4`;
+Gabriel Poveda | Primavera | 4 | poveda-2026.webp`;
 
 export const GOLS_CARIOCA = `
 Pedro | Flamengo | 6 | pedro-2026.webp
-Patryck Ferreira | Bangu | 6
-Kevin Serna | Fluminense | 5
-Léo Rafael | Nova Iguaçu | 5`;
+Patryck Ferreira | Bangu | 6 | patryck-2026.webp
+Kevin Serna | Fluminense | 5 | serna-2026.webp
+Léo Rafael | Nova Iguaçu | 5 | leorafael-2026.webp`;
 
 export const GOLS_MINEIRO = `
 Kaio Jorge | Cruzeiro | 7 | kaiojorge-2026.webp
-Gabriel Rossetto | North | 5
-Gabriel Moysés | URT | 5`;
+Gabriel Rossetto | North | 5 | rossetto-2026.webp
+Gabriel Moysés | URT | 5 | moyses-2026.webp`;
 
 export const GOLS_GAUCHO = `
 Wellisson | Avenida | 6

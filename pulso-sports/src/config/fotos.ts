@@ -161,6 +161,14 @@ export const FOTOS = {
   artilharia_samuellino: { titulo: "Samuel Lino, no Flamengo", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/samuellino-2026.webp" },
   artilharia_matheuspereira: { titulo: "Matheus Pereira, no Cruzeiro", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/matheuspereira-2026.webp" },
   artilharia_carlosvinicius: { titulo: "Carlos Vinícius, no Grêmio", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/carlosvinicius-2026.webp" },
+  artilharia_robson: { titulo: "Robson, Novorizontino", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/robson-2026.webp" },
+  artilharia_carlao: { titulo: "Carlão, Noroeste", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/carlao-2026.webp" },
+  artilharia_poveda: { titulo: "Gabriel Poveda, Primavera", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/poveda-2026.webp" },
+  artilharia_patryck: { titulo: "Patryck Ferreira, Bangu", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/patryck-2026.webp" },
+  artilharia_serna: { titulo: "Kevin Serna, Fluminense", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/serna-2026.webp" },
+  artilharia_leorafael: { titulo: "Léo Rafael, Nova Iguaçu", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/leorafael-2026.webp" },
+  artilharia_rossetto: { titulo: "Gabriel Rossetto, North", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/rossetto-2026.webp" },
+  artilharia_moyses: { titulo: "Gabriel Moysés, URT", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/moyses-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });
