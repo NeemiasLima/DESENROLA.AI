@@ -116,8 +116,8 @@ export function Rodape() {
 
         <p className="mt-12 max-w-[92ch] border-t border-branco/12 pt-6 text-sm leading-relaxed text-cinza">
           Notícias, tabela de jogos e classificações são reais, com as fontes indicadas. A Pulso Sports é uma empresa
-          fictícia: apresentadores e grade são criações do projeto, e os retratos da equipe foram feitos com IA. As
-          demais fotos são reais. Veja os <Elo href="/creditos" className="underline underline-offset-2 hover:text-branco">créditos das fotos</Elo>.
+          fictícia: apresentadores e grade são criações do projeto, e os retratos da equipe e a
+          ilustração do Rio foram feitos com IA. As demais fotos são reais. Veja os <Elo href="/creditos" className="underline underline-offset-2 hover:text-branco">créditos das fotos</Elo>.
         </p>
       </div>
     </footer>

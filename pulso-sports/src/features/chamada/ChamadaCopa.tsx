@@ -29,9 +29,13 @@ export function ChamadaCopa() {
   return (
     <section aria-labelledby="titulo-chamada" className="chamada emenda bg-amarelo text-preto">
       <div className="relative isolate overflow-hidden">
-        <span aria-hidden className="verde-da-selecao absolute inset-x-0 bottom-0 -z-10 h-[18.5rem] sm:h-[31rem] lg:inset-y-0 lg:left-[44%] lg:h-auto" />
+        <div aria-hidden className="painel-do-rio absolute inset-x-0 bottom-0 -z-10 h-[27rem] sm:h-[39rem] lg:inset-y-0 lg:left-[41%] lg:h-auto">
+          <div>
+            <Image src="/imagens/selecao/rio.webp" alt="" fill sizes="(min-width: 1024px) 70vw, 130vw" className="arte-do-rio object-cover" />
+          </div>
+        </div>
         <div className="conteiner grid gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.22fr)]">
-          <div className="pb-9 pt-14 lg:pb-16 lg:pt-20">
+          <div className="pb-9 pt-14 lg:pb-16 lg:pt-20 xl:pb-24 xl:pt-28">
             <div className="flex items-end gap-6">
               <Image src="/imagens/selecao/cbf.webp" alt="Escudo da Seleção Brasileira Feminina" width={300} height={430} sizes="8rem" className="h-32 w-auto sm:h-40" />
               <Image src="/imagens/ligas/copa-feminina-2027.webp" alt="Emblema da Copa do Mundo Feminina Brasil 2027" width={161} height={360} sizes="6rem" className="h-32 w-auto sm:h-40" />
@@ -44,8 +48,8 @@ export function ChamadaCopa() {
               Grupos e mata-mata em 3D
             </Elo>
           </div>
-          <div className="relative h-[19.5rem] self-end sm:h-[32rem] lg:h-[27rem] xl:h-[37rem]">
-            <div className="absolute inset-x-0 bottom-0 mx-auto h-full max-w-[25rem] sm:max-w-[38rem] lg:max-w-none">
+          <div className="relative h-[25rem] self-end sm:h-[36rem] lg:h-[27rem] xl:h-[34rem]">
+            <div className="absolute inset-x-0 bottom-0 mx-auto h-[19rem] max-w-[25rem] sm:h-[30rem] sm:max-w-[38rem] lg:h-full lg:max-w-none">
               {JOGADORAS.map((j) => (
                 <Image
                   key={j.nome}
@@ -54,7 +58,7 @@ export function ChamadaCopa() {
                   width={j.largura}
                   height={1000}
                   sizes="(min-width: 1024px) 24rem, 15rem"
-                  className={`absolute bottom-0 w-auto max-w-none drop-shadow-[0_10px_14px_rgb(0_0_0/.35)] ${j.lugar}`}
+                  className={`absolute bottom-0 w-auto max-w-none drop-shadow-[0_0_16px_rgb(0_0_0/.7)] ${j.lugar}`}
                 />
               ))}
             </div>

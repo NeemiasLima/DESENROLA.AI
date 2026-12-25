@@ -105,6 +105,7 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 
 - **Transfermarkt:** o site declara os dados protegidos por direito autoral, então nada é copiado. Cada jogo de futebol tem links para as páginas de lá.
 - **Escudos:** são os oficiais, usados só para identificar cada time. São marcas registradas dos clubes: antes de usar o site com fins comerciais, confirme se precisa de autorização.
+- **Faixa da Copa na página inicial:** três jogadoras do elenco de dezembro de 2026, em fotos reais do mesmo jogo, sobre uma ilustração original do Rio feita com IA (`public/imagens/selecao/rio.webp`). Revise as jogadoras quando sair a convocação.
 - **Marcas dos campeonatos e emblema da Copa:** são os oficiais, em `public/imagens/ligas`, com a mesma ressalva dos escudos. A taça e o emblema são propriedade da Fifa, que é rigorosa com uso comercial.
 - **Jogadores nos cartões:** fotos reais de atletas que estavam no elenco em dezembro de 2026, com o fundo retirado. Nenhuma pose foi criada ou alterada: cada um aparece como foi fotografado. Os arquivos ficam em `public/imagens/recortes`. Ficam em `src/features/jogos/times.ts`. **Revise a cada janela de transferências.** Time sem foto livre mostra o escudo.
 - **Vídeos:** são de quem tem os direitos. YouTube e Vimeo tocam no site; os outros abrem na página de origem. Não há player de mentira.
