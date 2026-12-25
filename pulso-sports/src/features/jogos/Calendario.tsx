@@ -47,7 +47,7 @@ export function Calendario({ pacote }: { pacote: Pacote }) {
   const visiveis = time === TODOS ? dias.filter((d) => d === dia) : dias;
 
   return (
-    <section aria-labelledby="titulo-jogos" className="claro bg-branco text-preto">
+    <section id="jogos" aria-labelledby="titulo-jogos" className="claro bg-branco text-preto">
       <div className="conteiner py-8 sm:py-10">
         <h2 id="titulo-jogos" className="sr-only">Lista de jogos</h2>
         <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">

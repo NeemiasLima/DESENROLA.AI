@@ -98,8 +98,8 @@ export function nomeDoMes(mes: string, hoje: number) {
 /** "27 ou 28 de janeiro", "3 a 5 de abril". */
 export function intervaloDeDias(de: number, ate: number) {
   const [a, b] = [de, ate].map((d) => new Date(d * DIA));
-  const mes = (d: Date) => MESES[d.getUTCMonth()];
-  if (de === ate) return `${a.getUTCDate()} de ${mes(a)}`;
-  const inicio = a.getUTCMonth() === b.getUTCMonth() ? a.getUTCDate() : `${a.getUTCDate()} de ${mes(a)}`;
-  return `${inicio} ${ate - de > 1 ? "a" : "ou"} ${b.getUTCDate()} de ${mes(b)}`;
+  const dia = (d: Date) => (d.getUTCDate() === 1 ? "1º" : String(d.getUTCDate()));
+  const comMes = (d: Date) => `${dia(d)} de ${MESES[d.getUTCMonth()]}`;
+  if (de === ate) return comMes(a);
+  return `${a.getUTCMonth() === b.getUTCMonth() ? dia(a) : comMes(a)} ${ate - de > 1 ? "a" : "ou"} ${comMes(b)}`;
 }

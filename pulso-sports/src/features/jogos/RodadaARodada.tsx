@@ -21,19 +21,19 @@ export function RodadaARodada({ pacote }: { pacote: Pacote }) {
   const rodada = escolhida ?? proxima;
   const i = rodadas.indexOf(rodada);
   const daRodada = jogos.filter((j) => j.rodada === rodada);
-  const botao = "botao botao-preto min-w-12 justify-center disabled:cursor-not-allowed disabled:opacity-35";
+  const botao = "botao botao-preto justify-center max-sm:px-3! disabled:cursor-not-allowed disabled:opacity-35";
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <h2 className="titulo-secao text-[clamp(2rem,3.6vw,3.25rem)]!">Rodada a rodada</h2>
-        <div className="flex items-stretch gap-2">
+        <div className="flex w-full items-stretch gap-2 sm:w-auto">
           <button type="button" className={botao} disabled={i <= 0} onClick={() => setEscolhida(rodadas[i - 1])}>Anterior</button>
           <select
             aria-label="Escolher a rodada"
             value={rodada}
             onChange={(e) => setEscolhida(Number(e.target.value))}
-            className="numeros min-h-12 border-2 border-preto bg-branco px-3 font-interface font-extrabold"
+            className="numeros min-h-12 min-w-0 flex-1 border-2 border-preto bg-branco px-3 font-interface font-extrabold"
           >
             {rodadas.map((r) => <option key={r} value={r}>Rodada {r}</option>)}
           </select>
