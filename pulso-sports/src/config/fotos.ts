@@ -169,6 +169,9 @@ export const FOTOS = {
   artilharia_leorafael: { titulo: "Léo Rafael, Nova Iguaçu", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/leorafael-2026.webp" },
   artilharia_rossetto: { titulo: "Gabriel Rossetto, North", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/rossetto-2026.webp" },
   artilharia_moyses: { titulo: "Gabriel Moysés, URT", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/moyses-2026.webp" },
+  artilharia_chiqueti: { titulo: "Chiqueti, Athletico-PR", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/chiqueti-2026.webp" },
+  artilharia_brunosantos: { titulo: "Bruno Santos, Londrina", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/brunosantos-2026.webp" },
+  artilharia_lucasalves: { titulo: "Lucas Alves, Foz do Iguaçu", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/lucasalves-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

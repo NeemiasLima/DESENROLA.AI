@@ -314,9 +314,9 @@ Wellisson | Avenida | 6
 Fabinho Polhão | Monsoon | 6`;
 
 export const GOLS_PARANAENSE = `
-Chiqueti | Athletico-PR | 5
-Bruno Santos | Londrina | 5
-Lucas Alves | Foz do Iguaçu | 5`;
+Chiqueti | Athletico-PR | 5 | chiqueti-2026.webp
+Bruno Santos | Londrina | 5 | brunosantos-2026.webp
+Lucas Alves | Foz do Iguaçu | 5 | lucasalves-2026.webp`;
 
 export const GOLS_BAIANO = `
 Tiago Recife | Jequié | 7`;
