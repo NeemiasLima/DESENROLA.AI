@@ -22,6 +22,12 @@ export function emBrasilia(instante: number): Brasilia {
 
 const doisDigitos = (n: number) => String(n).padStart(2, "0");
 
+/** Horário de Brasília com dois-pontos, como "09:30". */
+export function relogioEmBrasilia(instante: number): string {
+  const { minutos } = emBrasilia(instante);
+  return `${doisDigitos(Math.floor(minutos / 60))}:${doisDigitos(minutos % 60)}`;
+}
+
 /** Horário de Brasília de um instante, como "9h30" ou "17h". */
 export function horaEmBrasilia(instante: number): string {
   const { minutos } = emBrasilia(instante);

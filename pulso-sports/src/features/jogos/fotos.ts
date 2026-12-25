@@ -1,4 +1,4 @@
-/** Foto do estádio de cada mandante; sem foto, a faixa usa só as cores. */
+/** Foto do estádio de cada time; sem foto, a faixa usa só a cor dele. */
 export const FOTOS_DE_ESTADIO: Record<string, string> = {
   "New York Knicks": "/imagens/estadios/knicks.webp",
   "Los Angeles Lakers": "/imagens/estadios/lakers.webp",

@@ -21,7 +21,7 @@ A referência foi usada para entender impacto, hierarquia e ritmo. Nada da marca
 | Contagem regressiva antes do site | Uma linha de batimento bate uma vez e a tela se abre por ela |
 | Nome gigante atrás da equipe | "PULSO" atrás de seis profissionais, em três planos com paralaxe |
 | Blocos preto, branco e cor chapada | Preto, branco nos jogos, amarelo na chamada editorial |
-| Jogos em faixas com as cores dos times | Foto do estádio tingida nas cores dos dois times, com um clarão na diagonal |
+| Jogos em faixas com as cores dos times | Escudos, estádios tingidos com as cores dos times, clarão na divisa e um jogador de cada lado no lugar da miniatura de vídeo |
 | Navegação por dia e campeonato | Só os dias com jogo aparecem; abas simples por competição |
 
 Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a serifa itálica nas palavras de destaque, o mascote e o dicionário de bordões.
@@ -30,7 +30,7 @@ Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a seri
 
 - **Logo:** paralelogramo amarelo com a batida, "PULSO" em Anton e "SPORTS" em Barlow Condensed. O símbolo sozinho serve de favicon.
 - **Diagonal de 10 graus:** a mesma inclinação está no logo e nas faixas de jogos.
-- **Botões:** retângulos de cor chapada, com texto direto. Sem seta, brilho ou inclinação.
+- **Botões:** retângulos de cor chapada, com texto direto. Sem seta, brilho ou inclinação. A lista de jogos usa cantos arredondados.
 - **Linha do pulso:** aparece na abertura, atrás da equipe e no rodapé. Não deve virar enfeite de toda seção.
 
 | Token | Cor | Uso |
@@ -103,6 +103,7 @@ Segurança: RLS em todas as tabelas, leitura pública só do que está publicado
 **Decisões**
 
 - **Transfermarkt:** o site declara os dados protegidos por direito autoral, então nada é copiado. Cada jogo de futebol tem links para as páginas de lá.
-- **Escudos:** são marcas registradas. O site desenha a camisa nas cores de cada time até haver autorização.
+- **Escudos:** são os oficiais, usados só para identificar cada time. São marcas registradas dos clubes: antes de usar o site com fins comerciais, confirme se precisa de autorização.
+- **Jogadores nos cartões:** fotos reais de atletas que estavam no elenco em dezembro de 2026, sem montagem, só recorte. Ficam em `src/features/jogos/times.ts`. **Revise a cada janela de transferências.** Time sem foto livre mostra o escudo.
 - **Vídeos:** a seção saiu da homepage até existirem vídeos de verdade para mostrar.
 - **Redes sociais da Pulso:** não existem. Basta preencher `redes` em `src/config/site.ts`.

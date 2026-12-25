@@ -43,7 +43,9 @@ export async function listarJogos(): Promise<Jogo[]> {
       transmissao: j.transmissao ?? DIREITOS[j.competicao],
       destaque: j.destaque,
       placar: j.placar,
-      foto: FOTOS_DE_ESTADIO[j.casa],
+      selo: j.selo,
+      fotoCasa: FOTOS_DE_ESTADIO[j.casa],
+      fotoFora: FOTOS_DE_ESTADIO[j.fora],
       links: linksDe(j),
     }))
     .sort((a, b) => a.inicio - b.inicio);

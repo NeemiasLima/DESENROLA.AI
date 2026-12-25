@@ -2,7 +2,7 @@
 
 import { useAgora } from "@/lib/agora";
 import { emBrasilia, horaEmBrasilia, rotuloDoDia } from "@/lib/tempo";
-import { Camisa } from "./Camisa";
+import { Escudo } from "./Escudo";
 import { proximoJogo } from "./servico";
 import type { Jogo } from "./tipos";
 
@@ -23,7 +23,7 @@ export function ProximoJogo({ jogos }: { jogos: Jogo[] }) {
       </span>
       {[jogo.casa, jogo.fora].map((time) => (
         <span key={time.nome} className="mt-2.5 flex items-center gap-3">
-          <Camisa camisa={time.camisa} className="w-7" />
+          <Escudo time={time} className="size-8" />
           <span className="manchete text-2xl">{time.nome}</span>
         </span>
       ))}

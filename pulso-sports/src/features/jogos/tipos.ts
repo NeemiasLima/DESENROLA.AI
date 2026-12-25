@@ -1,15 +1,12 @@
-export type Camisa = {
-  tipo: "lisa" | "listras" | "mangas" | "metades" | "transversal" | "regata";
-  base: string;
-  detalhe: string;
-};
-
 export type Time = {
   nome: string;
   /** Cor de fundo do time na faixa do jogo. */
   cor: string;
-  camisa: Camisa;
+  /** Arquivo em /imagens/escudos. */
+  escudo?: string;
   estadio?: string;
+  /** Atleta do elenco atual; a foto fica em /imagens/jogadores. */
+  jogador?: { nome: string; foto: string };
 };
 
 /** Registro bruto, como vem da base aberta ou do cadastro manual. */
@@ -23,6 +20,8 @@ export type RegistroDeJogo = {
   transmissao?: string;
   local?: string;
   destaque?: string;
+  /** Etiqueta curta ao lado do canal, como "Dérbi". */
+  selo?: string;
 };
 
 export type Jogo = {
@@ -36,9 +35,11 @@ export type Jogo = {
   local?: string;
   transmissao?: string;
   destaque?: string;
+  selo?: string;
   placar?: number[];
-  /** Caminho da foto do estádio. */
-  foto?: string;
+  /** Fotos dos estádios de cada lado, quando existem. */
+  fotoCasa?: string;
+  fotoFora?: string;
   links: { nome: string; url: string }[];
 };
 
