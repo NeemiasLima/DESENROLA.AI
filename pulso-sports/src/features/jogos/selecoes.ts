@@ -1,3 +1,5 @@
+import type { Time } from "./tipos";
+
 /** Cor de fundo de cada seleção da Copa Feminina, pela sigla da bandeira. */
 export const COR_DA_SELECAO: Record<string, string> = {
   br: "#0b7a3a", nz: "#1a2b5c", kp: "#8f1626", co: "#8a7400", dk: "#a3121c", gb: "#8f1626", ma: "#8f1626",
@@ -5,3 +7,59 @@ export const COR_DA_SELECAO: Record<string, string> = {
   de: "#3a3a3a", kr: "#a3121c", no: "#8f1626", fr: "#12306b", is: "#0f4f9e", cm: "#0b6b3a", jm: "#7d7000",
   jp: "#12306b", mx: "#0b6b3a", nl: "#a84a0a", dz: "#0b6b3a", us: "#12306b", ph: "#0f4f9e", ie: "#0b7a3a", se: "#8a7400",
 };
+
+const selecao = (nome: string, bandeira: string, cor: string): Time => ({ nome, cor, escudo: `/imagens/bandeiras/${bandeira}.webp` });
+
+/** As 48 seleções da Copa masculina de 2026. */
+export const SELECOES_DE_2026: Record<string, Time> = Object.fromEntries(
+  [
+    selecao("Argélia", "dz", "#0b6b3a"),
+    selecao("Argentina", "ar", "#2f7bb5"),
+    selecao("Austrália", "au", "#0b6b43"),
+    selecao("Áustria", "at", "#a3121c"),
+    selecao("Bélgica", "be", "#a3121c"),
+    selecao("Bósnia", "ba", "#12306b"),
+    selecao("Brasil", "br", "#0b7a3a"),
+    selecao("Canadá", "ca", "#a80f1c"),
+    selecao("Cabo Verde", "cv", "#12306b"),
+    selecao("Colômbia", "co", "#8a7400"),
+    selecao("RD Congo", "cd", "#0f6fae"),
+    selecao("Croácia", "hr", "#a3121c"),
+    selecao("Curaçao", "cw", "#12306b"),
+    selecao("Tchéquia", "cz", "#12306b"),
+    selecao("Equador", "ec", "#8a7400"),
+    selecao("Egito", "eg", "#8f1626"),
+    selecao("Inglaterra", "gb-eng", "#8f1626"),
+    selecao("França", "fr", "#12306b"),
+    selecao("Alemanha", "de", "#3a3a3a"),
+    selecao("Gana", "gh", "#0b6b3a"),
+    selecao("Haiti", "ht", "#12306b"),
+    selecao("Irã", "ir", "#0b6b3a"),
+    selecao("Iraque", "iq", "#0b6b3a"),
+    selecao("Costa do Marfim", "ci", "#a84a0a"),
+    selecao("Japão", "jp", "#12306b"),
+    selecao("Jordânia", "jo", "#8f1626"),
+    selecao("México", "mx", "#0b6b3a"),
+    selecao("Marrocos", "ma", "#8f1626"),
+    selecao("Países Baixos", "nl", "#a84a0a"),
+    selecao("Nova Zelândia", "nz", "#1a2b5c"),
+    selecao("Noruega", "no", "#8f1626"),
+    selecao("Panamá", "pa", "#a3121c"),
+    selecao("Paraguai", "py", "#a3121c"),
+    selecao("Portugal", "pt", "#8f1626"),
+    selecao("Catar", "qa", "#6b1030"),
+    selecao("Arábia Saudita", "sa", "#0b6b3a"),
+    selecao("Escócia", "gb-sct", "#12306b"),
+    selecao("Senegal", "sn", "#0b6b3a"),
+    selecao("África do Sul", "za", "#0b6b3a"),
+    selecao("Coreia do Sul", "kr", "#a3121c"),
+    selecao("Espanha", "es", "#a3121c"),
+    selecao("Suécia", "se", "#0b4f8a"),
+    selecao("Suíça", "ch", "#a3121c"),
+    selecao("Tunísia", "tn", "#a3121c"),
+    selecao("Turquia", "tr", "#a3121c"),
+    selecao("Estados Unidos", "us", "#12306b"),
+    selecao("Uruguai", "uy", "#2f7bb5"),
+    selecao("Uzbequistão", "uz", "#0f6fae"),
+  ].map((s) => [s.nome, s]),
+);

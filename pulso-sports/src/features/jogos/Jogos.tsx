@@ -6,6 +6,8 @@ import { useAgora } from "@/lib/agora";
 import { emBrasilia } from "@/lib/tempo";
 import { FaixaDeDias } from "./FaixaDeDias";
 import { useJogos } from "./aoVivo";
+import type { Confronto } from "./confrontos";
+import { JogoEmDestaque } from "./JogoEmDestaque";
 import type { Pacote } from "./pacote";
 import { Partida } from "./Partida";
 import { Pilulas } from "./Pilulas";
@@ -15,7 +17,7 @@ const TODOS = "Todos";
 const DIAS_NA_FAIXA = 7;
 
 /** Jogos dos próximos sete dias com partida, na página inicial. */
-export function Jogos({ pacote }: { pacote: Pacote }) {
+export function Jogos({ pacote, confrontos }: { pacote: Pacote; confrontos: Record<string, Confronto> }) {
   const agora = useAgora();
   const base = agora ?? pacote.geradoEm;
   const hoje = emBrasilia(base).dia;
@@ -36,6 +38,9 @@ export function Jogos({ pacote }: { pacote: Pacote }) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="titulo-jogos" className="titulo-secao">Jogos</h2>
           <Elo href="/jogos" className="botao botao-preto mb-2">Calendário completo</Elo>
+        </div>
+        <div className="surge mb-10 mt-7">
+          <JogoEmDestaque pacote={pacote} confrontos={confrontos} />
         </div>
         {dias.length > 0 && (
           <FaixaDeDias dias={dias} dia={dia} hoje={hoje} total={(d) => porDia.get(d)?.length ?? 0} aoMudar={setDiaEscolhido} />

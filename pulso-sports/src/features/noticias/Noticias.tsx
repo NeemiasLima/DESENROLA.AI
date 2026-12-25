@@ -14,9 +14,9 @@ export function Noticias({ noticias }: { noticias: Noticia[] }) {
           <Elo href="/noticias" className="botao botao-escuro mb-2">Todas as notícias</Elo>
         </div>
         <div className="mt-7 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          <CartaoDeNoticia noticia={principal} grande className="sm:col-span-2 lg:row-span-2" />
+          <CartaoDeNoticia noticia={principal} grande className="surge sm:col-span-2 lg:row-span-2" />
           {demais.slice(0, 5).map((n) => (
-            <CartaoDeNoticia key={n.slug} noticia={n} />
+            <CartaoDeNoticia key={n.slug} noticia={n} className="surge" />
           ))}
         </div>
       </div>

@@ -10,6 +10,7 @@ import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
 import { AGENDA } from "@/features/competicoes/datas";
 import { Datas } from "@/features/competicoes/Datas";
+import { MataMataDaCopa } from "@/features/competicoes/MataMataDaCopa";
 import { Tabela } from "@/features/competicoes/Tabela";
 import { JogosDaCompeticao } from "@/features/jogos/JogosDaCompeticao";
 import { empacotar } from "@/features/jogos/pacote";
@@ -64,6 +65,7 @@ export default async function PaginaDaCompeticao({ params }: Props) {
             </>
           )}
         </div>
+        {c.id === "copa-2026" && <MataMataDaCopa jogos={daCompeticao} />}
         {AGENDA[c.id] && (
           <div className="conteiner pb-14">
             <Datas agenda={AGENDA[c.id]} />

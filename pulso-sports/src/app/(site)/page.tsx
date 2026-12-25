@@ -6,9 +6,11 @@ import { ArtilhariaPorLiga } from "@/features/artilharia/ArtilhariaPorLiga";
 import { ChamadaCopa } from "@/features/chamada/ChamadaCopa";
 import { Competicoes } from "@/features/competicoes/Competicoes";
 import { listarCompeticoes } from "@/features/competicoes/servico";
+import { Experiencias } from "@/features/experiencias/Experiencias";
 import { Equipe } from "@/features/equipe/Equipe";
 import { listarEquipe } from "@/features/equipe/servico";
 import { FaixaDePlacar } from "@/features/jogos/FaixaDePlacar";
+import { montarConfrontos } from "@/features/jogos/confrontos";
 import { Jogos } from "@/features/jogos/Jogos";
 import { empacotar } from "@/features/jogos/pacote";
 import { janela, listarJogos } from "@/features/jogos/servico";
@@ -46,8 +48,10 @@ export default async function PaginaInicial() {
       <Cortina />
       <Abertura equipe={equipe} pacote={pacote} />
       <FaixaDePlacar pacote={pacote} />
+      <Jogos pacote={pacote} confrontos={montarConfrontos(jogos, competicoes)} />
       <Noticias noticias={noticias} />
-      <Jogos pacote={pacote} />
+      <Experiencias />
+      <Competicoes competicoes={competicoes.filter((c) => c.id !== "copa-2026")} />
       {comArtilharia.length > 0 && (
         <section aria-labelledby="titulo-artilheiros" className="textura">
           <div className="secao conteiner">
@@ -61,7 +65,6 @@ export default async function PaginaInicial() {
           </div>
         </section>
       )}
-      <Competicoes competicoes={competicoes} />
       <ChamadaCopa />
       {videos.length > 0 && (
         <section aria-labelledby="titulo-videos" className="textura">

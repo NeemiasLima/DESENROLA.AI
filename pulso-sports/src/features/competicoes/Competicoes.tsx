@@ -32,7 +32,8 @@ export function Competicoes({ competicoes }: { competicoes: Competicao[] }) {
               <span className="mt-3 block font-interface text-sm font-bold underline decoration-amarelo decoration-2 underline-offset-8">Jogos, artilharia e notícias</span>
             </span>
           </Elo>
-          <Tabela competicao={atual} />
+          <Tabela competicao={atual} resumida />
+          <Elo href={`/competicoes/${atual.id}`} className="botao botao-escuro mt-6 xl:hidden">Tabela completa</Elo>
         </div>
       </div>
     </section>

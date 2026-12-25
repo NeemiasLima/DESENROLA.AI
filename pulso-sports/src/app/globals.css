@@ -197,10 +197,13 @@
     font-size: 0.9375rem;
     font-weight: 700;
     white-space: nowrap;
-    transition: background-color 0.15s;
+    transition: background-color 0.15s, transform 0.25s var(--ease-suave);
   }
   .botao:hover {
     background: var(--color-branco);
+  }
+  .botao:active {
+    transform: scale(0.97);
   }
   .botao-escuro {
     background: #2b2b2b;
@@ -848,5 +851,117 @@ dialog[open] {
     .ponto-vivo {
       animation: none;
     }
+  }
+}
+
+/* ---------- Movimento ---------- */
+@layer components {
+  .escudo-vivo {
+    transition: transform 0.45s var(--ease-suave);
+  }
+  .group:hover .escudo-vivo,
+  .escudo-vivo:hover {
+    transform: scale(1.1) rotate(-3deg);
+  }
+
+  /* Experiências: a capa inclina, o fundo recua e a figura da frente avança. */
+  .relevo {
+    transform: perspective(70rem) rotateX(calc(var(--y, 0) * -5deg)) rotateY(calc(var(--x, 0) * 6deg));
+    transition: transform 0.35s var(--ease-suave), box-shadow 0.35s;
+    box-shadow: inset 0 0 0 0 var(--cor);
+  }
+  .relevo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid color-mix(in srgb, var(--cor) 60%, white);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .relevo:hover::after,
+  .relevo:focus-visible::after {
+    opacity: 1;
+  }
+  .relevo:active {
+    transform: scale(0.985);
+  }
+  .relevo-fundo {
+    transform: scale(1.08) translate(calc(var(--x, 0) * -2.5%), calc(var(--y, 0) * -2.5%));
+    transition: transform 0.5s var(--ease-suave);
+  }
+  .relevo:hover .relevo-fundo {
+    transform: scale(1.12) translate(calc(var(--x, 0) * -2.5%), calc(var(--y, 0) * -2.5%));
+  }
+  .relevo-frente {
+    transform: translate(calc(var(--x, 0) * 5%), calc(var(--y, 0) * 2%));
+    transition: transform 0.4s var(--ease-suave);
+  }
+  .relevo-chamada {
+    background: linear-gradient(var(--color-amarelo), var(--color-amarelo)) 0 100% / 2.25rem 2px no-repeat;
+    padding-bottom: 0.4rem;
+    transition: background-size 0.4s var(--ease-suave);
+  }
+  .relevo:hover .relevo-chamada,
+  .relevo:focus-visible .relevo-chamada {
+    background-size: 100% 2px;
+  }
+
+  .filete-de-pagina {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 80;
+    height: 3px;
+    background: var(--color-amarelo);
+    transform-origin: 0 50%;
+    animation: filete 0.7s var(--ease-corte) both;
+    pointer-events: none;
+  }
+  .pagina {
+    animation: aparecer 0.3s ease-out;
+  }
+}
+@keyframes filete {
+  0% { transform: scaleX(0); }
+  60% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes surgir { from { opacity: 0; transform: translateY(3.5rem) scale(0.985); } }
+@keyframes surgir-titulo { from { opacity: 0; transform: translateX(-2.5rem); } }
+@keyframes crescer { from { transform: scaleX(0); } }
+@keyframes chega-atleta { from { opacity: 0; translate: var(--de, -5rem) 0; } }
+@keyframes afasta { to { transform: scale(1.1) translateY(5%); } }
+
+/* Entradas presas ao scroll, sem JavaScript. Navegador sem suporte mostra tudo parado. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .surge {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(22rem, 60%);
+    }
+    main .secao .titulo-secao {
+      animation: surgir-titulo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 14rem;
+    }
+    .barra-cresce {
+      animation: crescer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 12rem;
+    }
+    .topo-foto {
+      animation: afasta linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 30rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atleta {
+    animation: chega-atleta 0.9s var(--ease-suave) both;
+  }
+  .atleta-fora {
+    --de: 5rem;
   }
 }

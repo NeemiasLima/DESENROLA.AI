@@ -6,7 +6,7 @@ import { sql } from "@/lib/banco";
 import { completarComResultados } from "./automatico";
 import { DIREITOS } from "./cadastro";
 import { FOTOS_DE_ESTADIO } from "./fotos";
-import { COR_DA_SELECAO } from "./selecoes";
+import { COR_DA_SELECAO, SELECOES_DE_2026 } from "./selecoes";
 import { chaveDoJogo, jogosDeLancamento } from "./lancamento";
 import { TIMES } from "./times";
 import type { Jogo, RegistroDeJogo, Time } from "./tipos";
@@ -27,7 +27,7 @@ const SELECOES_POR_NOME: Record<string, Time> = Object.fromEntries(
 
 /** Time fora do cadastro ainda aparece, com a inicial no lugar do escudo. */
 const timeDe = (nome: string): Time => ({
-  ...(TIMES[nome] ?? SELECOES_POR_NOME[nome] ?? { nome, cor: "#3a3a3a" }),
+  ...(TIMES[nome] ?? SELECOES_POR_NOME[nome] ?? SELECOES_DE_2026[nome] ?? { nome, cor: "#3a3a3a" }),
   oficial: nome,
   foto: FOTOS_DE_ESTADIO[nome],
 });

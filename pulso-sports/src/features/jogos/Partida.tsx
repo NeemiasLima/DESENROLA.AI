@@ -9,6 +9,7 @@ const COR_DA_LIGA: Record<string, string> = {
   "Brasileirão": "#16a34a",
   "Champions League": "#38bdf8",
   "Copa Feminina 2027": "#f5d400",
+  "Copa 2026": "#e11d48",
   Superliga: "#f97316",
   "Premier League": "#8b5cf6",
   LaLiga: "#ef4444",
@@ -92,7 +93,7 @@ function legenda(jogo: Jogo) {
 function Lado({ time, gols, invertido = false }: { time: Time; gols?: number; invertido?: boolean }) {
   return (
     <span className={`flex items-center gap-2.5 lg:gap-3 ${invertido ? "lg:flex-row-reverse" : ""}`}>
-      <Escudo time={time} className="size-7 sm:size-8 lg:size-12" />
+      <Escudo time={time} className="escudo-vivo size-7 sm:size-8 lg:size-12" />
       {time.nome}
       {gols !== undefined && <span className="numeros bg-branco px-1.5 font-impacto text-lg leading-tight text-preto lg:hidden">{gols}</span>}
     </span>

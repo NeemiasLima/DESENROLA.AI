@@ -1,5 +1,7 @@
 import type { RegistroDeCompeticao } from "./tipos";
 import {
+  COPA_2026,
+  GOLS_COPA_2026,
   GOLS_CHAMPIONS,
   CESTINHAS_NBA,
   VITORIAS_F1,
@@ -181,8 +183,8 @@ export const competicoes: RegistroDeCompeticao[] = [
     resumo: "128 clubes a partir de 2 de janeiro, no interior de São Paulo.",
     sobre:
       "A Copa São Paulo de Futebol Júnior abre o calendário do futebol brasileiro. Na edição de 2027, os 128 clubes jogam a primeira fase em 28 cidades paulistas, e os dois melhores de cada um dos 32 grupos avançam. A final é em 25 de janeiro, no Pacaembu.",
-    imagem: "/imagens/noticias/palmeiras.webp",
-    alt: "Jogo no Allianz Parque, em São Paulo",
+    imagem: "/imagens/competicoes/copinha.webp",
+    alt: "Pacaembu cheio na final da Copinha de 2016, entre Corinthians e Flamengo",
     artilharia: GOLS_COPINHA,
     artilharia_titulo: "Artilharia de 2026",
   },
@@ -207,8 +209,8 @@ export const competicoes: RegistroDeCompeticao[] = [
     resumo: "Começa em 13 de janeiro. O Flamengo é o atual campeão.",
     sobre:
       "Doze clubes disputam a Taça Guanabara em seis rodadas, de 13 de janeiro a 8 de fevereiro. O Flamengo venceu a edição de 2026.",
-    imagem: "/imagens/noticias/flamengo.webp",
-    alt: "Torcedores do Flamengo no Maracanã",
+    imagem: "/imagens/competicoes/carioca.webp",
+    alt: "Maracanã à noite, em dia de jogo do Flamengo",
     artilharia: GOLS_CARIOCA,
     artilharia_titulo: "Artilharia de 2026",
   },
@@ -233,8 +235,8 @@ export const competicoes: RegistroDeCompeticao[] = [
     resumo: "Seis rodadas entre 9 e 31 de janeiro. O Grêmio é o campeão.",
     sobre:
       "Doze clubes jogam a primeira fase em seis rodadas, de 9 a 31 de janeiro. O Grêmio venceu em 2026.",
-    imagem: "/imagens/competicoes/gaucho.webp",
-    alt: "Arena do Grêmio, em Porto Alegre",
+    imagem: "/imagens/competicoes/gaucho-interior.webp",
+    alt: "Torcida na Arena do Grêmio, em Porto Alegre",
     artilharia: GOLS_GAUCHO,
     artilharia_titulo: "Artilharia de 2026",
   },
@@ -289,5 +291,23 @@ export const competicoes: RegistroDeCompeticao[] = [
     alt: "Serra Dourada, em Goiânia",
     artilharia: GOLS_GOIANO,
     artilharia_titulo: "Artilharia de 2026, até a semifinal",
+  },
+  {
+    id: "copa-2026",
+    nome: "Copa 2026",
+    modalidade: "Futebol",
+    abrangencia: "Internacional",
+    resumo: "Espanha campeã: 1 a 0 na Argentina, na prorrogação.",
+    sobre:
+      "A primeira Copa masculina com 48 seleções teve 104 jogos nos Estados Unidos, no México e no Canadá. Ferran Torres marcou o gol do título aos 106 minutos, em 19 de julho de 2026. Mbappé foi o artilheiro, com 10 gols.",
+    imagem: "/imagens/competicoes/copa-2026.webp",
+    alt: "Jogadores da Espanha comemoram com a taça da Copa de 2026",
+    tabela_titulo: "Fase de grupos",
+    linhas: COPA_2026,
+    zonas: "1-2 Classificados\n3 Terceiros: os oito melhores avançaram",
+    atualizada: "2026-07-19",
+    fonte_nome: "ESPN",
+    fonte_url: "https://www.espn.com.br/futebol/liga/_/nome/fifa.world",
+    artilharia: GOLS_COPA_2026,
   },
 ];

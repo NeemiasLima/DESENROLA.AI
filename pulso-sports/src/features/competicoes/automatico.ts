@@ -9,6 +9,7 @@ import { emBrasilia } from "@/lib/tempo";
 import { linhas } from "@/lib/listas";
 import { competicoes as GRAVADAS } from "./dados";
 import { lerClassificacao } from "./regras";
+import { OUTRAS_FOTOS } from "./tabelas";
 import type { Artilheiro, Competicao } from "./tipos";
 
 /** Ano das listas gravadas em `tabelas.ts`. */
@@ -36,17 +37,20 @@ const NOMES: Record<string, string> = {
   "José Manuel López": "Flaco López", "Rômulo Simão": "Rômulo", "Tasos Douvikas": "Anastasios Douvikas", Fabinho: "Fabinho Polhão",
   "Alejandro Grimaldo": "Álex Grimaldo", "Oliver McBurnie": "Oli McBurnie", "Gabriel Moyses": "Gabriel Moysés",
 };
-/** Grafia e foto de quem já está em alguma lista do site, com os times em que aparece. */
-const CONHECIDOS = new Map<string, { nome: string; foto?: string; times: unknown[] }>();
-for (const [nome, time = "", , foto] of GRAVADAS.flatMap((c) => linhas(c.artilharia ?? ""))) {
-  const antes = CONHECIDOS.get(simples(nome));
-  CONHECIDOS.set(simples(nome), { nome, foto: foto ?? antes?.foto, times: [...(antes?.times ?? []), timePorNome(time)] });
+/** Grafia e fotos de quem já está em alguma lista do site: uma por time, porque a camisa muda. */
+type Conhecido = { nome: string; foto?: string; porTime: Map<unknown, string | undefined> };
+const CONHECIDOS = new Map<string, Conhecido>();
+for (const [nome, time = "", , foto] of linhas([...GRAVADAS.map((c) => c.artilharia ?? ""), OUTRAS_FOTOS].join("\n"))) {
+  const c: Conhecido = CONHECIDOS.get(simples(nome)) ?? { nome, porTime: new Map() };
+  c.foto ??= foto;
+  c.porTime.set(timePorNome(time), foto);
+  CONHECIDOS.set(simples(nome), c);
 }
 /** Nome de uma palavra só, como Renê, se repete: aí o time também precisa ser o mesmo. */
 function pessoa(nome: string, time?: unknown) {
   const achado = CONHECIDOS.get(simples(NOMES[nome] ?? nome));
-  const vale = achado && (nome.includes(" ") || achado.times.includes(time));
-  return vale ? { nome: achado.nome, foto: achado.foto } : { nome, foto: undefined };
+  if (!achado || !(nome.includes(" ") || achado.porTime.has(time))) return { nome, foto: undefined };
+  return { nome: achado.nome, foto: achado.porTime.get(time) ?? achado.foto };
 }
 
 type Escritos = Map<unknown, string>;

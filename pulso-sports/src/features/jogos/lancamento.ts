@@ -2,6 +2,7 @@ import { JOGOS_DE_GRUPO, SEDES, SELECOES } from "../copa/dados";
 import brasileirao from "./brasileirao-2027.json";
 import { complementos } from "./cadastro";
 import calendario from "./calendario.json";
+import copa2026 from "./copa-2026.json";
 import copinha from "./copinha-2027.json";
 import estaduais from "./estaduais-2027.json";
 import resultados from "./resultados-2026.json";
@@ -44,7 +45,7 @@ const doBrasileirao = (): RegistroDeJogo[] =>
 /** Conteúdo de lançamento: as tabelas de todas as competições, com os complementos editoriais. */
 export function jogosDeLancamento(): RegistroDeJogo[] {
   const porChave = new Map<string, RegistroDeJogo>();
-  for (const j of [...(resultados.jogos as RegistroDeJogo[]), ...(estaduais.jogos as RegistroDeJogo[]), ...(calendario.jogos as RegistroDeJogo[]), ...doBrasileirao(), ...daCopa(), ...de("Superliga", superliga.jogos), ...de("Copinha", copinha.jogos)]) {
+  for (const j of [...(resultados.jogos as RegistroDeJogo[]), ...(estaduais.jogos as RegistroDeJogo[]), ...(calendario.jogos as RegistroDeJogo[]), ...doBrasileirao(), ...daCopa(), ...de("Copa 2026", copa2026.jogos), ...de("Superliga", superliga.jogos), ...de("Copinha", copinha.jogos)]) {
     porChave.set(chaveDoJogo(j), { ...j, ...complementos[`${j.casa}|${j.inicio.slice(0, 10)}`] });
   }
   return [...porChave.values()].sort((a, b) => a.inicio.localeCompare(b.inicio));

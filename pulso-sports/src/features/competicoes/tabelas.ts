@@ -213,44 +213,44 @@ Alysson | Aston Villa | 8
 Harvey Barnes | Newcastle | 8 | barnes-clube.webp
 Thierno Barry | Everton | 7
 Bruno Fernandes | Manchester United | 7 | bruno.webp
-Alexander Isak | Liverpool | 7 | isak-clube.webp
+Alexander Isak | Liverpool | 7 | isak-26.webp
 Oli McBurnie | Hull City | 7 | mcburnie.webp
 Evanilson | Bournemouth | 6 | evanilson-clube.webp`;
 
 export const GOLS_LALIGA = `
-Raphinha | Barcelona | 24 | raphinha-clube.webp
-Kylian Mbappé | Real Madrid | 17 | mbappe.webp
+Raphinha | Barcelona | 24 | raphinha-26.webp
+Kylian Mbappé | Real Madrid | 17 | mbappe-26.webp
 Yassir Zabiri | Racing | 13 | zabiri.webp
 Lamine Yamal | Barcelona | 12 | yamal-clube.webp
 Ante Budimir | Osasuna | 10 | budimir.webp
 Fermín López | Barcelona | 10 | fermin.webp
 Roberto Fernández | Espanyol | 9
 Adrián Niño | Málaga | 9
-Lucas Boyé | Alavés | 8 | boye-clube.webp
-Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-clube.webp`;
+Lucas Boyé | Alavés | 8 | boye-rosto.webp
+Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-26.webp`;
 
 export const GOLS_BRASILEIRAO = `
 Pedro | Flamengo | 21 | pedro.webp
-Kevin Viveros | Athletico-PR | 21 | viveros.webp
+Kevin Viveros | Athletico-PR | 21 | viveros-rosto.webp
 Gabriel Barbosa | Santos | 16 | gabigol-clube.webp
 Kaio Jorge | Cruzeiro | 16
-Samuel Lino | Flamengo | 14 | samuellino.webp
-Renê | Vitória | 13 | rene.webp
+Samuel Lino | Flamengo | 14 | samuellino-rosto.webp
+Renê | Vitória | 13 | rene-rosto.webp
 Jonathan Calleri | São Paulo | 12 | calleri.webp
-Matheus Pereira | Cruzeiro | 11 | matheuspereira.webp
+Matheus Pereira | Cruzeiro | 11 | matheuspereira-rosto.webp
 Carlos Vinícius | Grêmio | 11 | carlosvinicius.webp
 Luciano Juba | Bahia | 11`;
 
 export const GOLS_CHAMPIONS = `
-Kylian Mbappé | Real Madrid | 8 | mbappe.webp
-Anastasios Douvikas | Como | 6 | douvikas.webp
+Kylian Mbappé | Real Madrid | 8 | mbappe-26.webp
+Anastasios Douvikas | Como | 6 | douvikas-rosto.webp
 Erling Haaland | Manchester City | 6 | haaland.webp
 Luis Suárez | Sporting | 6 | suarez.webp
 Nicolò Tresoldi | Club Brugge | 6
-Raphinha | Barcelona | 5 | raphinha-clube.webp
-Serhou Guirassy | Borussia Dortmund | 5 | guirassy-clube.webp
-Donyell Malen | Roma | 5 | malen-clube.webp
-Ousmane Dembélé | PSG | 4 | dembele-clube.webp
+Raphinha | Barcelona | 5 | raphinha-26.webp
+Serhou Guirassy | Borussia Dortmund | 5 | guirassy-26.webp
+Donyell Malen | Roma | 5 | malen-26.webp
+Ousmane Dembélé | PSG | 4 | dembele-franca.webp
 Harry Kane | Bayern | 4 | kane-clube.webp`;
 
 export const CESTINHAS_NBA = `
@@ -258,8 +258,8 @@ Luka Dončić | Lakers | 36.0 | doncic-clube.webp
 Victor Wembanyama | Spurs | 31.6 | wembanyama.webp
 Shai Gilgeous-Alexander | Thunder | 30.5 | sga-clube.webp
 Jayson Tatum | Celtics | 27.7 | tatum.webp
-Giannis Antetokounmpo | Heat | 27.4 | giannis.webp
-Cooper Flagg | Mavericks | 27.1 | flagg.webp
+Giannis Antetokounmpo | Heat | 27.4 | giannis-rosto.webp
+Cooper Flagg | Mavericks | 27.1 | flagg-rosto.webp
 Devin Booker | Suns | 26.5 | booker-clube.webp
 Jamal Murray | Nuggets | 26.1 | murray.webp
 Jalen Brunson | Knicks | 25.5 | brunson.webp
@@ -327,4 +327,98 @@ Felipe Hulk | Maranguape | 5
 Bareiro | Fortaleza | 4`;
 
 export const GOLS_GOIANO = `
-Dellatorre | Vila Nova | 7 | dellatorre-clube.webp`;
+Dellatorre | Vila Nova | 7`;
+
+export const COPA_2026 = `
+## Grupo A
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+México | 9 | 3 | 3 | 0 | 0 | 6 | 0 | 6
+África do Sul | 4 | 3 | 1 | 1 | 1 | 2 | 3 | -1
+Coreia do Sul | 3 | 3 | 1 | 0 | 2 | 2 | 3 | -1
+Tchéquia | 1 | 3 | 0 | 1 | 2 | 2 | 6 | -4
+## Grupo B
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Suíça | 7 | 3 | 2 | 1 | 0 | 7 | 3 | 4
+Canadá | 4 | 3 | 1 | 1 | 1 | 8 | 3 | 5
+Bósnia | 4 | 3 | 1 | 1 | 1 | 5 | 6 | -1
+Catar | 1 | 3 | 0 | 1 | 2 | 2 | 10 | -8
+## Grupo C
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Brasil | 7 | 3 | 2 | 1 | 0 | 7 | 1 | 6
+Marrocos | 7 | 3 | 2 | 1 | 0 | 6 | 3 | 3
+Escócia | 3 | 3 | 1 | 0 | 2 | 1 | 4 | -3
+Haiti | 0 | 3 | 0 | 0 | 3 | 2 | 8 | -6
+## Grupo D
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Estados Unidos | 6 | 3 | 2 | 0 | 1 | 8 | 4 | 4
+Austrália | 4 | 3 | 1 | 1 | 1 | 2 | 2 | 0
+Paraguai | 4 | 3 | 1 | 1 | 1 | 2 | 4 | -2
+Turquia | 3 | 3 | 1 | 0 | 2 | 3 | 5 | -2
+## Grupo E
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Alemanha | 6 | 3 | 2 | 0 | 1 | 10 | 4 | 6
+Costa do Marfim | 6 | 3 | 2 | 0 | 1 | 4 | 2 | 2
+Equador | 4 | 3 | 1 | 1 | 1 | 2 | 2 | 0
+Curaçao | 1 | 3 | 0 | 1 | 2 | 1 | 9 | -8
+## Grupo F
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Países Baixos | 7 | 3 | 2 | 1 | 0 | 10 | 4 | 6
+Japão | 5 | 3 | 1 | 2 | 0 | 7 | 3 | 4
+Suécia | 4 | 3 | 1 | 1 | 1 | 7 | 7 | 0
+Tunísia | 0 | 3 | 0 | 0 | 3 | 2 | 12 | -10
+## Grupo G
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Bélgica | 5 | 3 | 1 | 2 | 0 | 6 | 2 | 4
+Egito | 5 | 3 | 1 | 2 | 0 | 5 | 3 | 2
+Irã | 3 | 3 | 0 | 3 | 0 | 3 | 3 | 0
+Nova Zelândia | 1 | 3 | 0 | 1 | 2 | 4 | 10 | -6
+## Grupo H
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Espanha | 7 | 3 | 2 | 1 | 0 | 5 | 0 | 5
+Cabo Verde | 3 | 3 | 0 | 3 | 0 | 2 | 2 | 0
+Uruguai | 2 | 3 | 0 | 2 | 1 | 3 | 4 | -1
+Arábia Saudita | 2 | 3 | 0 | 2 | 1 | 1 | 5 | -4
+## Grupo I
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+França | 9 | 3 | 3 | 0 | 0 | 10 | 2 | 8
+Noruega | 6 | 3 | 2 | 0 | 1 | 8 | 7 | 1
+Senegal | 3 | 3 | 1 | 0 | 2 | 8 | 6 | 2
+Iraque | 0 | 3 | 0 | 0 | 3 | 1 | 12 | -11
+## Grupo J
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Argentina | 9 | 3 | 3 | 0 | 0 | 8 | 1 | 7
+Áustria | 4 | 3 | 1 | 1 | 1 | 6 | 6 | 0
+Argélia | 4 | 3 | 1 | 1 | 1 | 5 | 7 | -2
+Jordânia | 0 | 3 | 0 | 0 | 3 | 3 | 8 | -5
+## Grupo K
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Colômbia | 7 | 3 | 2 | 1 | 0 | 4 | 1 | 3
+Portugal | 5 | 3 | 1 | 2 | 0 | 6 | 1 | 5
+RD Congo | 4 | 3 | 1 | 1 | 1 | 4 | 3 | 1
+Uzbequistão | 0 | 3 | 0 | 0 | 3 | 2 | 11 | -9
+## Grupo L
+# Seleção | Pts | J | V | E | D | GP | GC | SG
+Inglaterra | 7 | 3 | 2 | 1 | 0 | 6 | 2 | 4
+Croácia | 6 | 3 | 2 | 0 | 1 | 5 | 5 | 0
+Gana | 4 | 3 | 1 | 1 | 1 | 2 | 2 | 0
+Panamá | 0 | 3 | 0 | 0 | 3 | 0 | 4 | -4`;
+
+export const GOLS_COPA_2026 = `
+Kylian Mbappé | França | 10 | mbappe-franca.webp
+Lionel Messi | Argentina | 8 | messi-26.webp
+Jude Bellingham | Inglaterra | 7 | bellingham-26.webp
+Erling Haaland | Noruega | 7 | haaland-noruega.webp
+Ousmane Dembélé | França | 6 | dembele-franca.webp
+Harry Kane | Inglaterra | 6 | kane-inglaterra.webp
+Mikel Oyarzabal | Espanha | 5 | oyarzabal-26.webp
+Vinícius Júnior | Brasil | 4 | vinijr-26.webp
+Julián Quiñones | México | 4
+Ismaïla Sarr | Senegal | 4 | sarr-26.webp`;
+
+/** Fotos de quem pode entrar nas listas automáticas. Sem número: não aparece em nenhuma tabela. */
+export const OUTRAS_FOTOS = `
+Morgan Rogers | Chelsea | | rogers-26.webp
+Vinícius Júnior | Real Madrid | | vinijr-26.webp
+Mikel Oyarzabal | Real Sociedad | | oyarzabal-26.webp
+Jude Bellingham | Real Madrid | | bellingham-26.webp
+Ismaïla Sarr | Crystal Palace | | sarr-26.webp`;

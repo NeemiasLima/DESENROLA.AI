@@ -20,7 +20,7 @@ const POR_EXTENSO: Record<string, string> = {
 const DIVIDIR_ACIMA_DE = 12;
 
 /** Classificação inteira. Em tela larga, tabelas longas ficam em duas colunas. */
-export function Tabela({ competicao, dividir = true }: { competicao: Competicao; dividir?: boolean }) {
+export function Tabela({ competicao, dividir = true, resumida = false }: { competicao: Competicao; dividir?: boolean; resumida?: boolean }) {
   const { tabela, atualizada, fonte } = competicao;
   if (!tabela) return <p className="text-cinza">A classificação aparece aqui quando a competição começar.</p>;
   const { grupos, zonas } = tabela;
@@ -46,6 +46,7 @@ export function Tabela({ competicao, dividir = true }: { competicao: Competicao;
             linhas={linhas}
             zonas={zonas}
             continua={continua}
+            resumida={resumida}
             rotulo={`${competicao.nome}${grupo.nome ? `, ${grupo.nome}` : ""}, posições ${linhas[0].posicao} a ${linhas[linhas.length - 1].posicao}`}
           />
         ))}
@@ -75,13 +76,14 @@ export function Tabela({ competicao, dividir = true }: { competicao: Competicao;
   );
 }
 
-type PropsDaParte = { grupo: GrupoDaTabela; linhas: LinhaDaTabela[]; zonas: Zona[]; continua: boolean; rotulo: string };
+type PropsDaParte = { grupo: GrupoDaTabela; linhas: LinhaDaTabela[]; zonas: Zona[]; continua: boolean; resumida: boolean; rotulo: string };
 
-function Parte({ grupo, linhas, zonas, continua, rotulo }: PropsDaParte) {
+function Parte({ grupo, linhas, zonas, continua, resumida, rotulo }: PropsDaParte) {
   const [primeira = "Nome", ...colunas] = grupo.colunas;
   const emTexto = colunas.map((_, i) => Number.isNaN(Number((linhas[0].valores[i] ?? "0").replace(/[%,+]/g, ""))));
+  // Na página inicial, o celular mostra só o topo da tabela.
   return (
-    <div>
+    <div className={resumida && continua ? "max-xl:hidden" : ""}>
       {grupo.nome && <h3 className="inclinado mb-1 font-impacto text-2xl uppercase">{grupo.nome}</h3>}
       <div tabIndex={0} role="region" aria-label={rotulo} className="rolagem-x focus-visible:-outline-offset-2">
         <table className="w-full border-separate border-spacing-0 text-left">
@@ -100,7 +102,7 @@ function Parte({ grupo, linhas, zonas, continua, rotulo }: PropsDaParte) {
               const time = timePorNome(l.nome);
               const zona = l.zona === undefined ? undefined : zonas[l.zona];
               return (
-                <tr key={l.nome} className="group">
+                <tr key={l.nome} className={`group ${resumida && l.posicao > 6 ? "max-xl:hidden" : ""}`}>
                   <th scope="row" className="sticky left-0 z-10 border-t border-branco/12 bg-preto py-0 pl-3 pr-3 font-normal group-hover:bg-grafite">
                     <span aria-hidden className="absolute inset-y-1 left-0 w-1 -skew-x-6" style={{ background: zona?.cor }} />
                     <span className="flex h-12 items-center gap-3">
