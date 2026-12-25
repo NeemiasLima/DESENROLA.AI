@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* Tela larga e deitada: só nela a equipe divide o quadro com os textos. */
+@custom-variant palco (@media (min-width: 64rem) and (min-aspect-ratio: 13/10));
+
+@theme {
+  --color-*: initial;
+  --color-preto: #080808;
+  --color-preto-2: #111111;
+  --color-grafite: #1c1c1c;
+  --color-branco: #ffffff;
+  --color-cinza: #a0a0a0;
+  --color-cinza-escuro: #5c5c5c; /* texto secundário sobre branco e amarelo */
+  --color-amarelo: #f5d400;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-impacto: var(--fonte-anton), Impact, sans-serif;
+  --font-manchete: var(--fonte-barlow), "Arial Narrow", sans-serif;
+  --font-interface: var(--fonte-montserrat), system-ui, sans-serif;
+  --font-texto: var(--fonte-inter), system-ui, sans-serif;
+
+  --ease-corte: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-preto);
+    color: var(--color-branco);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amarelo);
+    outline-offset: 3px;
+  }
+  .claro :focus-visible,
+  .chamada :focus-visible {
+    outline-color: var(--color-preto);
+  }
+  ::selection {
+    background: var(--color-amarelo);
+    color: var(--color-preto);
+  }
+}
+
+@layer components {
+  .conteiner {
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+  .secao {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+  .titulo-secao {
+    font-family: var(--font-impacto);
+    font-size: clamp(2.9rem, 7.4vw, 7rem);
+    line-height: 1.16;
+    text-transform: uppercase;
+    text-wrap-style: balance;
+  }
+  .manchete {
+    font-family: var(--font-manchete);
+    font-weight: 700;
+    line-height: 1.04;
+    text-wrap-style: balance;
+  }
+  .rotulo {
+    font-family: var(--font-interface);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .numeros {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Corte diagonal da marca, aplicado ao fundo para não cortar o foco. */
+  .corte {
+    position: relative;
+    isolation: isolate;
+  }
+  .corte::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fundo-corte, var(--color-amarelo));
+    transform: skewX(-10deg);
+    transition: background-color 0.25s, transform 0.25s var(--ease-suave);
+  }
+  .corte:hover::before {
+    transform: skewX(-10deg) scaleX(1.04);
+  }
+  .corte:active::before {
+    transform: skewX(-10deg) scaleX(0.98);
+  }
+
+  .rolagem-x {
+    position: relative; /* prende textos ocultos, que vazariam da faixa */
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rolagem-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Abertura: a linha bate e a tela se abre por ela ---------- */
+:root {
+  --abertura: 1.35s;
+}
+html[data-abertura="fora"] {
+  --abertura: 0s;
+}
+html[data-abertura="fora"] .cortina {
+  display: none;
+}
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  animation: sumir 0s linear 2.3s forwards;
+}
+.cortina span {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.1%;
+  background: var(--color-preto);
+}
+.cortina span:first-of-type {
+  top: 0;
+  animation: subir 0.9s var(--ease-corte) var(--abertura) forwards;
+}
+.cortina span:last-of-type {
+  bottom: 0;
+  animation: descer 0.9s var(--ease-corte) var(--abertura) forwards;
+}
+.cortina svg {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  width: 100%;
+  height: clamp(9rem, 22vw, 20rem);
+  transform: translateY(-50%);
+  z-index: 1;
+  animation: apagar 0.35s ease-out calc(var(--abertura) + 0.05s) forwards;
+}
+.cortina path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tracar 1.15s cubic-bezier(0.5, 0, 0.2, 1) 0.1s forwards;
+}
+@keyframes tracar { to { stroke-dashoffset: 0; } }
+@keyframes subir { to { transform: translateY(-101%); } }
+@keyframes descer { to { transform: translateY(101%); } }
+@keyframes apagar { to { opacity: 0; } }
+@keyframes sumir { to { visibility: hidden; } }
+
+.entra {
+  animation: entrar 1.1s var(--ease-suave) calc(var(--abertura) + var(--atraso, 0s)) both;
+}
+.entra-letra {
+  display: inline-block;
+  animation: entrar-letra 1s var(--ease-corte) calc(var(--abertura) - 0.05s + var(--atraso, 0s)) both;
+}
+.entra-equipe {
+  animation: entrar-equipe 1.5s var(--ease-suave) calc(var(--abertura) + 0.1s) both;
+}
+.traca-depois path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tracar 1.6s var(--ease-corte) calc(var(--abertura) + 0.7s) forwards;
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes entrar-letra { from { transform: translateY(70%); opacity: 0; } }
+@keyframes entrar-equipe { from { opacity: 0; transform: translateY(4%) scale(1.05); } }
+
+.pisca {
+  animation: piscar 1.6s ease-in-out infinite;
+}
+@keyframes piscar { 50% { opacity: 0.25; } }
+
+/* ---------- Diálogos ---------- */
+@layer base {
+  dialog {
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.78);
+  animation: aparecer 0.25s ease-out;
+}
+dialog[open] {
+  animation: abrir-painel 0.4s var(--ease-suave);
+}
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes abrir-painel { from { opacity: 0; transform: translateY(1.5rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --abertura: 0s; }
+  .cortina { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
