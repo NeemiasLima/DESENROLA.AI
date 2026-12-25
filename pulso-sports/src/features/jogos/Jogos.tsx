@@ -153,7 +153,7 @@ export function Jogos({ jogos, completa = false }: { jogos: Jogo[]; completa?: b
         )}
         <p className="mt-5 text-sm text-cinza-escuro">
           Horários de Brasília. Horários e canais podem mudar; confira com a emissora. Tabela da Premier League: openfootball.
-          Escudos são marcas dos clubes.
+          Escudos são marcas dos clubes e das ligas.
         </p>
       </div>
     </section>

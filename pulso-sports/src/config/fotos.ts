@@ -64,6 +64,7 @@ export const FOTOS = {
   inaki: { titulo: "Iñaki Williams", autor: "Maider Goikoetxea", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:ATHLETIC-OSASUNA_SEMIFINAL._MAIDER_GOIKOETXEA_%28111%29.jpg" },
   leno: { titulo: "Bernd Leno", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bernd_Leno_04012026_%281%29.jpg" },
   curry: { titulo: "Stephen Curry", autor: "El Viejas God", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Stephen_Curry_30.jpg" },
+  taca: { titulo: "Taça da Copa do Mundo Feminina, 2015", autor: "joshjdss", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:England_Women%27s_Vs_USA_%2818311030520%29.jpg" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

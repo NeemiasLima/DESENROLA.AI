@@ -429,6 +429,50 @@ dialog[open] {
   .palco-chave .centro {
     transform: translateZ(3.5rem);
   }
+  /* Taça: foto real em um plano que balança, com um brilho recortado nela. */
+  .taca {
+    height: 17rem;
+    display: grid;
+    place-items: center;
+    perspective: 700px;
+    background: radial-gradient(closest-side, rgb(245 212 0 / 0.16), transparent);
+    transition: background 0.6s;
+  }
+  .taca[data-comemorando] {
+    background: radial-gradient(closest-side, rgb(245 212 0 / 0.42), transparent);
+  }
+  .taca-balanco {
+    position: relative;
+    height: 17rem;
+    animation: balanca 6s ease-in-out infinite alternate;
+  }
+  .taca-reflexo {
+    position: absolute;
+    inset: 0;
+    mask-size: 100% 100%;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.75) 50%, transparent 58%) no-repeat;
+    background-size: 320% 100%;
+    mix-blend-mode: screen;
+    animation: reluz 5s ease-in-out infinite;
+  }
+  @keyframes balanca {
+    from {
+      transform: rotateY(-26deg);
+    }
+    to {
+      transform: rotateY(26deg);
+    }
+  }
+  @keyframes reluz {
+    0%,
+    35% {
+      background-position: 100% 0;
+    }
+    75%,
+    100% {
+      background-position: 0 0;
+    }
+  }
   /* Cada ala é uma superfície só: planos sobrepostos são fatiados pelo
      navegador. A espessura é uma sombra dura, calculada pelo ângulo. */
   .placa {
@@ -466,7 +510,9 @@ dialog[open] {
     .placa {
       transition: none;
     }
-    .entra-cubo {
+    .entra-cubo,
+    .taca-balanco,
+    .taca-reflexo {
       animation: none;
     }
   }

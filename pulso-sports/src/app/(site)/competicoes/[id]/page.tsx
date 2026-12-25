@@ -6,6 +6,7 @@ import { listarCompeticoes } from "@/features/competicoes/servico";
 import { CaminhoDaSelecao } from "@/features/copa/CaminhoDaSelecao";
 import { ComoFunciona } from "@/features/copa/ComoFunciona";
 import { CopaInterativa } from "@/features/copa/CopaInterativa";
+import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
 import { Tabela } from "@/features/competicoes/Tabela";
 import { JogosDaCompeticao } from "@/features/jogos/JogosDaCompeticao";
 import { listarJogos } from "@/features/jogos/servico";
@@ -37,7 +38,13 @@ export default async function PaginaDaCompeticao({ params }: Props) {
 
   return (
     <>
-      <Topo titulo={c.nome} texto={c.resumo} imagem={c.imagem} alt={c.alt} />
+      <Topo
+        titulo={c.nome}
+        texto={c.resumo}
+        imagem={c.imagem}
+        alt={c.alt}
+        emblema={temEmblema(c.id) && <Emblema id={c.id} className="max-h-full w-auto max-w-full object-left-bottom" />}
+      />
       <div className="bg-preto">
         <div className="conteiner py-10 lg:py-14">
           <div className="grid gap-x-14 gap-y-3 lg:grid-cols-[auto_1fr] lg:items-baseline">
