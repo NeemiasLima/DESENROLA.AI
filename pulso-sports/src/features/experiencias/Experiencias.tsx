@@ -42,7 +42,7 @@ const EXPERIENCIAS: Experiencia[] = [
     nome: "Artilheiros",
     frase: "Quem decide em cada liga, do Brasileirão à NBA.",
     chamada: "Ver os goleadores",
-    fundo: "/imagens/jogadores/haaland-largo.webp",
+    fundo: "/imagens/jogadores/haaland-2026-largo.webp",
     cor: "#1f6fa8",
     posicao: "50% 12%",
     className: "lg:col-span-5",

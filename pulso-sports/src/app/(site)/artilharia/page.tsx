@@ -13,7 +13,7 @@ export default async function PaginaDeArtilharia() {
   const competicoes = (await listarCompeticoes()).filter((c) => c.artilharia.length > 0);
   return (
     <>
-      <Topo titulo="Artilharia" texto="Goleadores, cestinhas e maiores pontuadores de cada liga." imagem="/imagens/jogadores/haaland-largo.webp" alt="Erling Haaland em jogo do Manchester City" />
+      <Topo titulo="Artilharia" texto="Goleadores, cestinhas e maiores pontuadores de cada liga." imagem="/imagens/jogadores/haaland-2026-largo.webp" alt="Erling Haaland em jogo do Manchester City" />
       {competicoes.length > 0 && (
         <div className="textura">
           <div className="conteiner py-10 lg:py-14">

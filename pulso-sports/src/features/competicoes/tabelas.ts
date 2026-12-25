@@ -206,7 +206,7 @@ Norde | 8 | 2 | 9
 Goiás Vôlei | 4 | 1 | 10`;
 
 export const GOLS_PREMIER_LEAGUE = `
-Erling Haaland | Manchester City | 15 | haaland.webp
+Erling Haaland | Manchester City | 15 | haaland-2026.webp
 Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
 Nicolas Jackson | Aston Villa | 9 | jackson.webp
 Alysson | Aston Villa | 8
@@ -243,13 +243,13 @@ Luciano Juba | Bahia | 11 | juba-2026.webp`;
 
 export const GOLS_CHAMPIONS = `
 Kylian Mbappé | Real Madrid | 8 | mbappe-26.webp
-Anastasios Douvikas | Como | 6 | douvikas-rosto.webp
-Erling Haaland | Manchester City | 6 | haaland.webp
+Anastasios Douvikas | Como | 6 | douvikas-2026.webp
+Erling Haaland | Manchester City | 6 | haaland-2026.webp
 Luis Suárez | Sporting | 6 | suarez-2026.webp
 Nicolò Tresoldi | Club Brugge | 6
 Raphinha | Barcelona | 5 | raphinha-26.webp
-Serhou Guirassy | Borussia Dortmund | 5 | guirassy-26.webp
-Donyell Malen | Roma | 5 | malen-26.webp
+Serhou Guirassy | Borussia Dortmund | 5 | guirassy-2026.webp
+Donyell Malen | Roma | 5 | malen-2026.webp
 Ousmane Dembélé | PSG | 4 | dembele-franca.webp
 Harry Kane | Bayern | 4 | kane-clube.webp`;
 
@@ -292,7 +292,7 @@ Amanda Ilestedt | Suécia | 4 | ilestedt.webp`;
 export const GOLS_PAULISTA = `
 Robson | Novorizontino | 7 | robson-2026.webp
 Flaco López | Palmeiras | 6 | flaco.webp
-Rômulo | Novorizontino | 5 | romulo.webp
+Rômulo | Novorizontino | 5 | romulo-2026.webp
 Jonathan Calleri | São Paulo | 5 | calleri-2026.webp
 Carlão | Noroeste | 4 | carlao-2026.webp
 Gabriel Barbosa | Santos | 4 | gabigol-2026.webp
@@ -322,7 +322,7 @@ export const GOLS_BAIANO = `
 Tiago Recife | Jequié | 7`;
 
 export const GOLS_CEARENSE = `
-Vina | Ceará | 6 | vina.webp
+Vina | Ceará | 6 | vina-2026.webp
 Felipe Hulk | Maranguape | 5 | hulk-2026.webp
 Bareiro | Fortaleza | 4 | bareiro-2026.webp`;
 

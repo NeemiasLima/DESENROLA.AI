@@ -89,7 +89,6 @@ export const FOTOS = {
   carmona: { titulo: "Olga Carmona, 2024", autor: "Naranjito98", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Olga_Carmona_2024-25.jpg" },
 
   // Artilharia e estaduais
-  artilharia_douvikas: { titulo: "Anastasios Douvikas", autor: "Niels98", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Anastasios_Douvikas_2_%2806-09-2022%29_%28cropped%29.jpg" },
   artilharia_giannis: { titulo: "Giannis Antetokounmpo", autor: "Erik Drost", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg" },
   artilharia_flagg: { titulo: "Cooper Flagg", autor: "Hameltion", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Duke_at_UNC%2C_Mar_2025%2C_Flagg.jpg" },
   artilharia_murray: { titulo: "Jamal Murray", autor: "All-Pro Reels", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Jamal_Murray_free_throw_%28cropped%29.jpg" },
@@ -108,13 +107,11 @@ export const FOTOS = {
   artilharia_jackson: { titulo: "Nicolas Jackson", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Nicolas_Jackson_France_v_Senegal_16_June_2026-369_%28cropped%29.jpg" },
   artilharia_douglas: { titulo: "Douglas Souza", autor: "Fernando Frazão/Agência Brasil", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Douglas_Souza_Rio_2016.jpg" },
   artilharia_brunolima: { titulo: "Bruno Lima", autor: "Secretaría de Deportes", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Bruno_Lima_-_Volleyball_at_the_2020_Summer_Olympics_-_Argentine_men_%28cropped%29.jpg" },
-  artilharia_vina: { titulo: "Vina", autor: "Copa do Nordeste", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Jogador_Vin%C3%ADcius_%28Cear%C3%A1%29.jpg" },
   artilharia_e_paulista: { titulo: "Arena do Corinthians", autor: "Alexandre Breveglieri", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:ARENA_CORINTHIANS.jpg" },
   artilharia_e_mineiro: { titulo: "Mineirão", autor: "Governo Federal Brasileiro", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Mineir%C3%A3o_%28Top_View%29.jpg" },
   artilharia_e_paranaense: { titulo: "Arena da Baixada, 2014", autor: "Luiz Carlos Volpato", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Arena-fifa-wc-2014_%289%29.jpg" },
   artilharia_e_baiano: { titulo: "Arena Fonte Nova", autor: "David Campbell", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Arena_Fonte_Nova_view_from_lake_%28zoom%29.jpg" },
   artilharia_e_cearense: { titulo: "Castelão, Fortaleza, 2014", autor: "Brazilian Government", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Fortaleza_Arena_on_March_2014..jpg" },
-  artilharia_romulo: { titulo: "Rômulo", autor: "Raul Ramos", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Novorizontino_x_Botafogo-SP_-_2023_-_R%C3%B4mulo.jpg" },
   artilharia_flaco: { titulo: "Flaco López", autor: "NullReason", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Flaco-lopez-palmeiras-internacional-sep2025.jpg" },
   artilharia_e_goiano: { titulo: "Serra Dourada, 2022", autor: "Boaventuravinicius", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Serra_Dourada_no_jogo_da_final_da_Copa_Verde_2022.jpg" },
   artilharia_barnes: { titulo: "Harvey Barnes, no Newcastle, 2026", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_24052026_%281%29.jpg" },
@@ -125,8 +122,6 @@ export const FOTOS = {
   artilharia_leclerc: { titulo: "Charles Leclerc, na Ferrari, 2026", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2026-08-22_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_2392.jpg" },
   artilharia_hamilton: { titulo: "Lewis Hamilton, na Ferrari, 2026", autor: "Liauzh", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Qualifying_Top_3.jpg" },
   artilharia_yamal: { titulo: "Lamine Yamal, no Barcelona, 2026", autor: "FotosLaLiga", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:LamineYamal_-_FCB_-_Partido_Athletic_Club_vs_FC_Barcelona.jpg" },
-  artilharia_guirassy: { titulo: "Serhou Guirassy", autor: "feguifoot", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Serhou_Guirassy_2024_%28cropped%29.jpg" },
-  artilharia_malen: { titulo: "Donyell Malen", autor: "Sandro Halank", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:DONYELL_MALEN_%E2%80%93_2023.08.12_%2802%29.jpg" },
   artilharia_boye: { titulo: "Lucas Boyé", autor: "Argentina.gob.ar", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Lucas_Boye_%28cropped_2%29.png" },
   artilharia_mbappe: { titulo: "Kylian Mbappé, no Real Madrid, agosto de 2026", autor: "Jester77aa08", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_against_M%C3%A1laga%2C_match_valid_for_the_third_round_of_La_Liga_on_August_30%2C_2026.png" },
   artilharia_raphinha: { titulo: "Raphinha, na Copa de 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg" },
@@ -178,6 +173,12 @@ export const FOTOS = {
   artilharia_fermin: { titulo: "Fermín López, no Barcelona", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/fermin-2026.webp" },
   artilharia_zabiri: { titulo: "Yassir Zabiri, no Racing", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/zabiri-2026.webp" },
   artilharia_suarez: { titulo: "Luis Suárez, no Sporting", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/suarez-2026.webp" },
+  artilharia_haaland: { titulo: "Erling Haaland, no Manchester City", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/haaland-2026.webp" },
+  artilharia_malen: { titulo: "Donyell Malen, na Roma", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/malen-2026.webp" },
+  artilharia_guirassy: { titulo: "Serhou Guirassy, no Borussia Dortmund", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/guirassy-2026.webp" },
+  artilharia_douvikas: { titulo: "Anastasios Douvikas, no Como", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/douvikas-2026.webp" },
+  artilharia_romulo: { titulo: "Rômulo, no Novorizontino", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/romulo-2026.webp" },
+  artilharia_vina: { titulo: "Vina, no Ceará", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/vina-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });
