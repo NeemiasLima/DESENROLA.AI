@@ -218,7 +218,7 @@ Oli McBurnie | Hull City | 7
 Evanilson | Bournemouth | 6`;
 
 export const GOLS_LALIGA = `
-Raphinha | Barcelona | 24
+Raphinha | Barcelona | 24 | raphinha.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe.webp
 Yassir Zabiri | Racing | 13
 Lamine Yamal | Barcelona | 12

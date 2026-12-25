@@ -4,7 +4,7 @@ import { Escudo } from "@/features/jogos/Escudo";
 import { timePorNome } from "@/features/jogos/escudos";
 
 /** Versões abertas das fotos, para o quadro grande do líder. */
-const FOTO_LARGA: Record<string, string> = { "haaland.webp": "haaland-largo.webp" };
+const FOTO_LARGA: Record<string, string> = { "haaland.webp": "haaland-largo.webp", "raphinha.webp": "raphinha-largo.webp" };
 
 /** Goleadores: o líder em destaque e os outros comparados em barras. */
 export function Artilheiros({ competicao }: { competicao: Competicao }) {
