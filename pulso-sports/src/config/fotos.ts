@@ -114,7 +114,6 @@ export const FOTOS = {
   artilharia_yamal: { titulo: "Lamine Yamal, no Barcelona, 2026", autor: "FotosLaLiga", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:LamineYamal_-_FCB_-_Partido_Athletic_Club_vs_FC_Barcelona.jpg" },
   artilharia_boye: { titulo: "Lucas Boyé", autor: "Argentina.gob.ar", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Lucas_Boye_%28cropped_2%29.png" },
   artilharia_mbappe: { titulo: "Kylian Mbappé, no Real Madrid, agosto de 2026", autor: "Jester77aa08", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_against_M%C3%A1laga%2C_match_valid_for_the_third_round_of_La_Liga_on_August_30%2C_2026.png" },
-  artilharia_raphinha: { titulo: "Raphinha, na Copa de 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg" },
   artilharia_mbappe_franca: { titulo: "Kylian Mbappé, na Copa de 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Paraguay_4_July_2026-201_%28cropped%29.jpg" },
   artilharia_messi: { titulo: "Lionel Messi, na final da Copa de 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-090.jpg" },
   artilharia_bellingham: { titulo: "Jude Bellingham, na Copa de 2026", autor: "Bryan Berlin", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg" },
@@ -189,6 +188,7 @@ export const FOTOS = {
   artilharia_batrakov: { titulo: "Alexey Batrakov, Galatasaray", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/batrakov-2026.webp" },
   artilharia_quinones: { titulo: "Julián Quiñones, México", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/quinones-2026.webp" },
   artilharia_barry: { titulo: "Thierno Barry, Everton", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/barry-2026.webp" },
+  artilharia_raphinha: { titulo: "Raphinha, no Barcelona", autor: "ge, enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/raphinha-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

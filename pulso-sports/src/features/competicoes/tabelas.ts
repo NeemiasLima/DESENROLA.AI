@@ -218,7 +218,7 @@ Oli McBurnie | Hull City | 7 | mcburnie.webp
 Evanilson | Bournemouth | 6 | evanilson-clube.webp`;
 
 export const GOLS_LALIGA = `
-Raphinha | Barcelona | 24 | raphinha-26.webp
+Raphinha | Barcelona | 24 | raphinha-2026.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe-26.webp
 Yassir Zabiri | Racing | 13 | zabiri-2026.webp
 Lamine Yamal | Barcelona | 12 | yamal-clube.webp
@@ -247,7 +247,7 @@ Anastasios Douvikas | Como | 6 | douvikas-2026.webp
 Erling Haaland | Manchester City | 6 | haaland-2026.webp
 Luis Suárez | Sporting | 6 | suarez-2026.webp
 Nicolò Tresoldi | Club Brugge | 6 | tresoldi-2026.webp
-Raphinha | Barcelona | 5 | raphinha-26.webp
+Raphinha | Barcelona | 5 | raphinha-2026.webp
 Serhou Guirassy | Borussia Dortmund | 5 | guirassy-2026.webp
 Donyell Malen | Roma | 5 | malen-2026.webp
 Ousmane Dembélé | PSG | 4 | dembele-franca.webp
