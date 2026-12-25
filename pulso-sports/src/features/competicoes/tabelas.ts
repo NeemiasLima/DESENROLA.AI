@@ -230,16 +230,16 @@ Lucas Boyé | Alavés | 8 | boye-rosto.webp
 Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-26.webp`;
 
 export const GOLS_BRASILEIRAO = `
-Pedro | Flamengo | 21 | pedro.webp
-Kevin Viveros | Athletico-PR | 21 | viveros-rosto.webp
-Gabriel Barbosa | Santos | 16 | gabigol-clube.webp
+Pedro | Flamengo | 21 | pedro-2026.webp
+Kevin Viveros | Athletico-PR | 21 | viveros-2026.webp
+Gabriel Barbosa | Santos | 16 | gabigol-2026.webp
 Kaio Jorge | Cruzeiro | 16
 Samuel Lino | Flamengo | 14 | samuellino-rosto.webp
-Renê | Vitória | 13 | rene-rosto.webp
-Jonathan Calleri | São Paulo | 12 | calleri.webp
+Renê | Vitória | 13 | rene-2026.webp
+Jonathan Calleri | São Paulo | 12 | calleri-2026.webp
 Matheus Pereira | Cruzeiro | 11 | matheuspereira-rosto.webp
 Carlos Vinícius | Grêmio | 11 | carlosvinicius.webp
-Luciano Juba | Bahia | 11`;
+Luciano Juba | Bahia | 11 | juba-2026.webp`;
 
 export const GOLS_CHAMPIONS = `
 Kylian Mbappé | Real Madrid | 8 | mbappe-26.webp
@@ -293,13 +293,13 @@ export const GOLS_PAULISTA = `
 Robson | Novorizontino | 7
 Flaco López | Palmeiras | 6 | flaco.webp
 Rômulo | Novorizontino | 5 | romulo.webp
-Jonathan Calleri | São Paulo | 5 | calleri.webp
+Jonathan Calleri | São Paulo | 5 | calleri-2026.webp
 Carlão | Noroeste | 4
-Gabriel Barbosa | Santos | 4 | gabigol-clube.webp
+Gabriel Barbosa | Santos | 4 | gabigol-2026.webp
 Gabriel Poveda | Primavera | 4`;
 
 export const GOLS_CARIOCA = `
-Pedro | Flamengo | 6 | pedro.webp
+Pedro | Flamengo | 6 | pedro-2026.webp
 Patryck Ferreira | Bangu | 6
 Kevin Serna | Fluminense | 5
 Léo Rafael | Nova Iguaçu | 5`;
