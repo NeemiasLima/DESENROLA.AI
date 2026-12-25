@@ -89,12 +89,7 @@ export const FOTOS = {
   carmona: { titulo: "Olga Carmona, 2024", autor: "Naranjito98", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Olga_Carmona_2024-25.jpg" },
 
   // Artilharia e estaduais
-  artilharia_giannis: { titulo: "Giannis Antetokounmpo", autor: "Erik Drost", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2851915153421%29_%28cropped%29.jpg" },
-  artilharia_flagg: { titulo: "Cooper Flagg", autor: "Hameltion", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Duke_at_UNC%2C_Mar_2025%2C_Flagg.jpg" },
-  artilharia_murray: { titulo: "Jamal Murray", autor: "All-Pro Reels", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Jamal_Murray_free_throw_%28cropped%29.jpg" },
-  artilharia_reaves: { titulo: "Austin Reaves", autor: "Erik Drost", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Austin_Reaves_drives.jpg" },
   artilharia_mcburnie: { titulo: "Oli McBurnie", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Oli_McBurnie_17102026_%283%29.jpg" },
-  artilharia_tatum: { titulo: "Jayson Tatum", autor: "Hameltion", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Celtics_at_Wizards_2024-12-044_%28cropped_2%29.jpg" },
   artilharia_antonelli: { titulo: "Kimi Antonelli", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg" },
   artilharia_russell: { titulo: "George Russell", autor: "Raph_PH", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:KingsLeonSilverstne040724_%2828_of_112%29_%2853838006028%29_%28cropped%29.jpg" },
   artilharia_norris: { titulo: "Lando Norris", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_%28cropped2%29.jpg" },
@@ -115,7 +110,6 @@ export const FOTOS = {
   artilharia_flaco: { titulo: "Flaco López", autor: "NullReason", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Flaco-lopez-palmeiras-internacional-sep2025.jpg" },
   artilharia_e_goiano: { titulo: "Serra Dourada, 2022", autor: "Boaventuravinicius", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Serra_Dourada_no_jogo_da_final_da_Copa_Verde_2022.jpg" },
   artilharia_barnes: { titulo: "Harvey Barnes, no Newcastle, 2026", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_24052026_%281%29.jpg" },
-  artilharia_booker: { titulo: "Devin Booker, nos Suns, 2016", autor: "Keith Allison", licenca: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Devin_Booker_%2830362063153%29_%28cropped%29.jpg" },
   artilharia_doncic: { titulo: "Luka Dončić, nos Lakers, 2026", autor: "Erik Drost", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Luka_Doncic_%2855095317361%29_%28cropped%29.jpg" },
   artilharia_evanilson: { titulo: "Evanilson, no Bournemouth, 2024", autor: "AFC Bournemouth", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Evanilson_2024.jpg" },
   artilharia_kane: { titulo: "Harry Kane, no Bayern, 2025", autor: "Werner100359", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_%282025-01-06_Testspiel%29_16_%28cropped%29.jpg" },
@@ -179,6 +173,14 @@ export const FOTOS = {
   artilharia_douvikas: { titulo: "Anastasios Douvikas, no Como", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/douvikas-2026.webp" },
   artilharia_romulo: { titulo: "Rômulo, no Novorizontino", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/romulo-2026.webp" },
   artilharia_vina: { titulo: "Vina, no Ceará", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/vina-2026.webp" },
+  artilharia_booker: { titulo: "Devin Booker, nos Suns", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/booker-2026.webp" },
+  artilharia_murray: { titulo: "Jamal Murray, nos Nuggets", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/murray-2026.webp" },
+  artilharia_sga: { titulo: "Shai Gilgeous-Alexander, no Thunder", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/sga-2026.webp" },
+  artilharia_giannis: { titulo: "Giannis Antetokounmpo, no Heat", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/giannis-2026.webp" },
+  artilharia_brunson: { titulo: "Jalen Brunson, nos Knicks", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/brunson-2026.webp" },
+  artilharia_reaves: { titulo: "Austin Reaves, nos Lakers", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/reaves-2026.webp" },
+  artilharia_tatum: { titulo: "Jayson Tatum, nos Celtics", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/tatum-2026.webp" },
+  artilharia_flagg: { titulo: "Cooper Flagg, na universidade de Duke", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/flagg-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

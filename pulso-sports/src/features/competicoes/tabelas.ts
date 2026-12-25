@@ -256,14 +256,14 @@ Harry Kane | Bayern | 4 | kane-clube.webp`;
 export const CESTINHAS_NBA = `
 Luka Dončić | Lakers | 36.0 | doncic-clube.webp
 Victor Wembanyama | Spurs | 31.6 | wembanyama.webp
-Shai Gilgeous-Alexander | Thunder | 30.5 | sga-clube.webp
-Jayson Tatum | Celtics | 27.7 | tatum.webp
-Giannis Antetokounmpo | Heat | 27.4 | giannis-rosto.webp
-Cooper Flagg | Mavericks | 27.1 | flagg-rosto.webp
-Devin Booker | Suns | 26.5 | booker-clube.webp
-Jamal Murray | Nuggets | 26.1 | murray.webp
-Jalen Brunson | Knicks | 25.5 | brunson.webp
-Austin Reaves | Lakers | 25.1 | reaves.webp`;
+Shai Gilgeous-Alexander | Thunder | 30.5 | sga-2026.webp
+Jayson Tatum | Celtics | 27.7 | tatum-2026.webp
+Giannis Antetokounmpo | Heat | 27.4 | giannis-2026.webp
+Cooper Flagg | Mavericks | 27.1 | flagg-2026.webp
+Devin Booker | Suns | 26.5 | booker-2026.webp
+Jamal Murray | Nuggets | 26.1 | murray-2026.webp
+Jalen Brunson | Knicks | 25.5 | brunson-2026.webp
+Austin Reaves | Lakers | 25.1 | reaves-2026.webp`;
 
 export const VITORIAS_F1 = `
 Kimi Antonelli | Mercedes | 10 | antonelli.webp
