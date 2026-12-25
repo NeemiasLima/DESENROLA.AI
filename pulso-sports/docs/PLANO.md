@@ -21,15 +21,16 @@ A referência foi usada para entender impacto, hierarquia e ritmo. Nada da marca
 | Contagem regressiva antes do site | Uma linha de batimento bate uma vez e a tela se abre por ela |
 | Nome gigante atrás da equipe | "PULSO" atrás de seis profissionais, em três planos com paralaxe |
 | Blocos preto, branco e cor chapada | Preto, branco nos jogos, amarelo na chamada editorial |
-| Jogos em faixas com as cores dos times | As cores se encontram na diagonal da marca |
-| Painéis de esportes que expandem | Competições em painéis, horizontais no desktop e verticais no celular |
+| Jogos em faixas com as cores dos times | Foto do estádio tingida nas cores dos dois times, com um clarão na diagonal |
+| Navegação por dia e campeonato | Só os dias com jogo aparecem; abas simples por competição |
 
 Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a serifa itálica nas palavras de destaque, o mascote e o dicionário de bordões.
 
 ## 2. Identidade
 
 - **Logo:** paralelogramo amarelo com a batida, "PULSO" em Anton e "SPORTS" em Barlow Condensed. O símbolo sozinho serve de favicon.
-- **Diagonal de 10 graus:** a mesma inclinação está no logo, nos botões, nos filtros e nos jogos.
+- **Diagonal de 10 graus:** a mesma inclinação está no logo e nas faixas de jogos.
+- **Botões:** retângulos de cor chapada, com texto direto. Sem seta, brilho ou inclinação.
 - **Linha do pulso:** aparece na abertura, atrás da equipe e no rodapé. Não deve virar enfeite de toda seção.
 
 | Token | Cor | Uso |
@@ -58,11 +59,11 @@ src/
   app/          rotas, metadados, robots, sitemap, erro e 404
   config/       marca, navegação, endereço e crédito da Publikkar
   components/   ui (genéricos), marca (logo e linha), layout (cabeçalho, busca, painel, rodapé)
-  features/     abertura, noticias, jogos, competicoes, programacao, equipe, videos, chamada
+  features/     abertura, noticias, jogos, competicoes, programacao, equipe, chamada
   lib/          horário de Brasília, relógio, calendário, texto
 ```
 
-Cada pasta de `features` tem `tipos.ts`, `dados.ts`, `servico.ts` e os componentes. **Os componentes nunca importam `dados.ts`:** recebem tudo do serviço. Na etapa 6 só os serviços mudam.
+Cada pasta de `features` tem tipos, dados, `servico.ts` e os componentes. **Os componentes nunca importam os dados:** recebem tudo do serviço. Na etapa 6 só os serviços mudam.
 
 ### Rotas da etapa 5
 
@@ -85,11 +86,23 @@ Cada pasta de `features` tem `tipos.ts`, `dados.ts`, `servico.ts` e os component
 
 Segurança: RLS em todas as tabelas, leitura pública só do que está publicado e escrita só para `admin` e `editor`. `mensagens` aceita inserção pelo servidor, com validação e limite de envios. As chaves ficam em variáveis de ambiente.
 
-## O que é real e o que é fictício
+## Conteúdo: o que é real e o que é fictício
 
-- **Fictício:** a empresa, a equipe, os programas, os clubes, os jogos e os placares.
-- **Real:** as informações das matérias e das competições, e a contagem para a Copa Feminina de 2027 (24 de junho).
-- **Fotos:** todas geradas por IA. Nenhuma retrata uma pessoa real de propósito.
-- **Endereço da redação:** Avenida Paulista, 2073, São Paulo. É um endereço comercial real, usado só como **referência de localização**. A Pulso Sports não tem sede nem vínculo com o edifício.
-- **Redes sociais da Pulso:** não existem, por isso não aparecem. Basta preencher `redes` em `src/config/site.ts`.
-- **Agência Publikkar:** nome, logo, endereço, telefone, e-mail e redes vieram de agenciapublikkar.com.br em dezembro de 2026.
+**Real, conferido em 25/12/2026**
+
+- **Jogos:** Premier League vem de [openfootball](https://github.com/openfootball/football.json), base aberta em domínio público. `npm run jogos` atualiza a tabela e os placares publicados lá. NBA, LaLiga e Copinha estão em `src/features/jogos/cadastro.ts`, com a conferência manual anotada.
+- **Notícias e classificações:** texto próprio, com link para as fontes. **Não se atualizam sozinhas.** Antes de publicar o site, revise.
+- **Fotos:** Wikimedia Commons, com autor e licença em `/creditos`.
+- **Agência Publikkar:** dados de agenciapublikkar.com.br.
+
+**Fictício**
+
+- A empresa, a equipe e a grade. Os retratos da equipe e o estúdio da abertura foram feitos com IA, e o rodapé diz isso. Notícia real é assinada pela "Redação", nunca por um personagem.
+- **Endereço:** Avenida Paulista, 2073, é um endereço comercial real usado só como **referência de localização**. A Pulso Sports não tem sede nem vínculo com o edifício.
+
+**Decisões**
+
+- **Transfermarkt:** o site declara os dados protegidos por direito autoral, então nada é copiado. Cada jogo de futebol tem links para as páginas de lá.
+- **Escudos:** são marcas registradas. O site desenha a camisa nas cores de cada time até haver autorização.
+- **Vídeos:** a seção saiu da homepage até existirem vídeos de verdade para mostrar.
+- **Redes sociais da Pulso:** não existem. Basta preencher `redes` em `src/config/site.ts`.

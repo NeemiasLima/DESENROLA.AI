@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
 import { IconeRede } from "@/components/ui/IconeRede";
 import { Logo } from "@/components/marca/Logo";
@@ -113,8 +114,9 @@ export function Rodape() {
         </section>
 
         <p className="mt-12 max-w-[92ch] border-t border-branco/12 pt-6 text-sm leading-relaxed text-cinza">
-          A Pulso Sports é um projeto fictício. A equipe não existe e todas as fotos foram geradas por inteligência
-          artificial. Jogos, placares e grade são demonstrativos. As matérias explicam regras e fatos públicos.
+          Notícias, tabela de jogos e classificações são reais, com as fontes indicadas. A Pulso Sports é uma empresa
+          fictícia: apresentadores e grade são criações do projeto, e os retratos da equipe foram feitos com IA. As
+          demais fotos são reais. Veja os <Link href="/creditos" className="underline underline-offset-2 hover:text-branco">créditos das fotos</Link>.
         </p>
       </div>
     </footer>

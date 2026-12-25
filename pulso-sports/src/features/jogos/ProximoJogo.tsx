@@ -1,0 +1,33 @@
+"use client";
+
+import { useAgora } from "@/lib/agora";
+import { emBrasilia, horaEmBrasilia, rotuloDoDia } from "@/lib/tempo";
+import { Camisa } from "./Camisa";
+import { proximoJogo } from "./servico";
+import type { Jogo } from "./tipos";
+
+/** Cartão da abertura com o próximo jogo em destaque. */
+export function ProximoJogo({ jogos }: { jogos: Jogo[] }) {
+  const agora = useAgora();
+  const jogo = agora === null ? undefined : proximoJogo(jogos, agora);
+  if (agora === null || !jogo) return <div className="min-h-[9.5rem]" />;
+
+  const dia = rotuloDoDia(emBrasilia(jogo.inicio).dia, emBrasilia(agora).dia);
+  const quando = jogo.inicio <= agora ? "Em andamento" : `${dia.nome}, ${horaEmBrasilia(jogo.inicio)}`;
+
+  return (
+    <a href="#jogos" className="block min-h-[9.5rem] rounded-[3px] bg-preto/85 p-4 transition-colors hover:bg-[#1c1c1c]">
+      <span className="flex justify-between text-sm">
+        <span className="font-semibold">{quando}</span>
+        <span className="text-cinza">{jogo.competicao}</span>
+      </span>
+      {[jogo.casa, jogo.fora].map((time) => (
+        <span key={time.nome} className="mt-2.5 flex items-center gap-3">
+          <Camisa camisa={time.camisa} className="w-7" />
+          <span className="manchete text-2xl">{time.nome}</span>
+        </span>
+      ))}
+      <span className="mt-2.5 block text-sm text-cinza">{jogo.transmissao ?? jogo.local}</span>
+    </a>
+  );
+}

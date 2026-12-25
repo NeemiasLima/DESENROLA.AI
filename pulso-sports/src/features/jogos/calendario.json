@@ -1,0 +1,1545 @@
+{
+ "atualizadoEm": "2026-12-25T07:55:44.522Z",
+ "jogos": [
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T12:30:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T17:30:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-26T20:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-27T14:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-27T16:30:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 17,
+   "inicio": "2026-12-27T19:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-29T19:30:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-29T19:30:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-29T20:15:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T19:30:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T19:30:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T19:30:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T19:30:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T19:30:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T20:15:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 18,
+   "inicio": "2026-12-30T20:15:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-01T20:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T12:30:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-02T17:30:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-03T14:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 19,
+   "inicio": "2027-01-03T16:30:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-05T19:30:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-05T19:30:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-05T19:30:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-05T19:30:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-05T20:15:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-06T19:30:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-06T19:30:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-06T19:30:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-06T20:15:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 20,
+   "inicio": "2027-01-07T20:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 21,
+   "inicio": "2027-01-16T15:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 22,
+   "inicio": "2027-01-23T15:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 23,
+   "inicio": "2027-01-30T15:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 24,
+   "inicio": "2027-02-06T15:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 25,
+   "inicio": "2027-02-10T20:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 26,
+   "inicio": "2027-02-20T15:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 27,
+   "inicio": "2027-02-27T15:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 28,
+   "inicio": "2027-03-03T20:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 29,
+   "inicio": "2027-03-13T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 30,
+   "inicio": "2027-03-20T15:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 31,
+   "inicio": "2027-04-10T14:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 32,
+   "inicio": "2027-04-17T14:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 33,
+   "inicio": "2027-04-24T14:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 34,
+   "inicio": "2027-05-01T14:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 35,
+   "inicio": "2027-05-08T14:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Leeds United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 36,
+   "inicio": "2027-05-15T14:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Brentford FC",
+   "fora": "Hull City AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Newcastle United FC",
+   "fora": "Crystal Palace FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Tottenham Hotspur FC",
+   "fora": "Manchester United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Leeds United FC",
+   "fora": "Sunderland AFC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Brighton & Hove Albion FC",
+   "fora": "Liverpool FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Nottingham Forest FC",
+   "fora": "Ipswich Town FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "AFC Bournemouth",
+   "fora": "Chelsea FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Fulham FC",
+   "fora": "Coventry City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Everton FC",
+   "fora": "Arsenal FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 37,
+   "inicio": "2027-05-23T14:00:00.000Z",
+   "casa": "Manchester City FC",
+   "fora": "Aston Villa FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Ipswich Town FC",
+   "fora": "Everton FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Arsenal FC",
+   "fora": "Brighton & Hove Albion FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Liverpool FC",
+   "fora": "AFC Bournemouth"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Coventry City FC",
+   "fora": "Nottingham Forest FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Aston Villa FC",
+   "fora": "Tottenham Hotspur FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Hull City AFC",
+   "fora": "Newcastle United FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Manchester United FC",
+   "fora": "Fulham FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Sunderland AFC",
+   "fora": "Manchester City FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Chelsea FC",
+   "fora": "Brentford FC"
+  },
+  {
+   "competicao": "Premier League",
+   "rodada": 38,
+   "inicio": "2027-05-30T15:00:00.000Z",
+   "casa": "Crystal Palace FC",
+   "fora": "Leeds United FC"
+  }
+ ]
+}

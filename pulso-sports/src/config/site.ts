@@ -7,7 +7,7 @@ export const site = {
   slogan: "O esporte tem um pulso.",
   assinatura: "Informação. Emoção. Esporte.",
   descricao:
-    "Futebol, basquete, Fórmula 1 e os outros esportes explicados por quem vive a redação. Notícias, jogos, competições e a programação da Pulso Sports.",
+    "Notícias de futebol, basquete, Fórmula 1, tênis e vôlei, com a tabela dos próximos jogos, horários de Brasília e onde assistir.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   /** Endereço real, usado só como referência de localização da sede fictícia. */
@@ -29,12 +29,11 @@ export type ItemNavegacao = { rotulo: string; ancora: string };
 
 /** Na etapa da homepage a navegação é por âncora; as rotas entram na etapa 5. */
 export const navegacao: ItemNavegacao[] = [
-  { rotulo: "Notícias", ancora: "noticias" },
   { rotulo: "Jogos", ancora: "jogos" },
-  { rotulo: "Competições", ancora: "competicoes" },
+  { rotulo: "Notícias", ancora: "noticias" },
+  { rotulo: "Classificação", ancora: "competicoes" },
   { rotulo: "Programação", ancora: "programacao" },
   { rotulo: "Equipe", ancora: "equipe" },
-  { rotulo: "Vídeos", ancora: "videos" },
 ];
 
 /** Dados públicos conferidos em agenciapublikkar.com.br em dezembro de 2026. */

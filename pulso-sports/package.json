@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "jogos": "node scripts/sincronizar-jogos.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

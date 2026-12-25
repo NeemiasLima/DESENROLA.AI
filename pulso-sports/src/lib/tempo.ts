@@ -20,15 +20,19 @@ export function emBrasilia(instante: number): Brasilia {
   };
 }
 
+const doisDigitos = (n: number) => String(n).padStart(2, "0");
+
+/** Horário de Brasília de um instante, como "9h30" ou "17h". */
+export function horaEmBrasilia(instante: number): string {
+  const { minutos } = emBrasilia(instante);
+  const m = minutos % 60;
+  return `${Math.floor(minutos / 60)}h${m ? doisDigitos(m) : ""}`;
+}
+
 /** Converte "19:30" em minutos desde a meia-noite. */
 export function paraMinutos(hora: string): number {
   const [h, m] = hora.split(":").map(Number);
   return h * 60 + m;
-}
-
-/** Instante UTC de um dia corrido e horário de Brasília. */
-export function instanteDe(dia: number, minutos: number): Date {
-  return new Date(dia * DIA + (minutos - DESLOCAMENTO_MIN) * MINUTO);
 }
 
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -39,7 +43,7 @@ export function rotuloDoDia(dia: number, hoje: number) {
     dia === hoje ? "Hoje" : dia === hoje + 1 ? "Amanhã" : SEMANA[(dia + 4) % 7];
   return {
     nome,
-    numero: String(data.getUTCDate()).padStart(2, "0"),
+    numero: doisDigitos(data.getUTCDate()),
     completo: data.toLocaleDateString("pt-BR", {
       weekday: "long",
       day: "numeric",
@@ -56,6 +60,13 @@ export function dataPorExtenso(iso: string) {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+export function dataCurta(iso: string) {
+  return new Date(`${iso}T12:00:00Z`)
+    .toLocaleDateString("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" })
+    .replace(" de ", " ")
+    .replace(".", "");
 }
 
 export function diasAte(iso: string, agora: number) {

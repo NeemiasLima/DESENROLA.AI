@@ -29,7 +29,7 @@ export function Busca({ aberta, aoFechar, noticias, equipe, competicoes }: Props
         chave: n.slug,
         titulo: n.titulo,
         tipo: n.categoria,
-        indice: normalizar([n.titulo, n.linhaFina, n.categoria, n.formato, ...n.corpo].join(" ")),
+        indice: normalizar([n.titulo, n.linhaFina, n.categoria, ...n.corpo].join(" ")),
         agir: () => abrir({ tipo: "noticia", id: n.slug }),
       })),
       ...equipe.map((p) => ({
@@ -42,8 +42,8 @@ export function Busca({ aberta, aoFechar, noticias, equipe, competicoes }: Props
       ...competicoes.map((c) => ({
         chave: c.id,
         titulo: c.nome,
-        tipo: `Competição de ${c.modalidade}`,
-        indice: normalizar([c.nome, c.modalidade, c.abrangencia, c.resumo].join(" ")),
+        tipo: "Classificação",
+        indice: normalizar([c.nome, c.modalidade, c.resumo, ...c.tabela.linhas.map((l) => l.nome)].join(" ")),
         agir: () => document.getElementById("competicoes")?.scrollIntoView(),
       })),
     ],

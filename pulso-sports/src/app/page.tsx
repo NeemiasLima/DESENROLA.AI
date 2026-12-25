@@ -11,22 +11,18 @@ import { Equipe } from "@/features/equipe/Equipe";
 import { listarEquipe } from "@/features/equipe/servico";
 import { Jogos } from "@/features/jogos/Jogos";
 import { listarJogos } from "@/features/jogos/servico";
-import { Destaques } from "@/features/noticias/Destaques";
 import { listarNoticias } from "@/features/noticias/servico";
-import { UltimasNoticias } from "@/features/noticias/UltimasNoticias";
+import { Noticias } from "@/features/noticias/Noticias";
 import { Programacao } from "@/features/programacao/Programacao";
 import { obterGrade } from "@/features/programacao/servico";
-import { listarVideos } from "@/features/videos/servico";
-import { Videos } from "@/features/videos/Videos";
 
 export default async function PaginaInicial() {
-  const [noticias, jogos, competicoes, grade, equipe, videos] = await Promise.all([
+  const [noticias, jogos, competicoes, grade, equipe] = await Promise.all([
     listarNoticias(),
     listarJogos(),
     listarCompeticoes(),
     obterGrade(),
     listarEquipe(),
-    listarVideos(),
   ]);
 
   const dadosEstruturados = {
@@ -39,19 +35,17 @@ export default async function PaginaInicial() {
   };
 
   return (
-    <ProvedorDoPainel noticias={noticias} equipe={equipe} videos={videos}>
+    <ProvedorDoPainel noticias={noticias} equipe={equipe}>
       <Cortina />
       <Cabecalho noticias={noticias} equipe={equipe} competicoes={competicoes} />
       <main id="conteudo">
-        <Abertura equipe={equipe} grade={grade} />
-        <Destaques noticias={noticias} />
-        <UltimasNoticias noticias={noticias} />
+        <Abertura equipe={equipe} jogos={jogos} />
         <Jogos jogos={jogos} />
+        <Noticias noticias={noticias} />
         <Competicoes competicoes={competicoes} />
+        <ChamadaCopa />
         <Programacao grade={grade} equipe={equipe} />
         <Equipe equipe={equipe} />
-        <Videos videos={videos} />
-        <ChamadaCopa />
       </main>
       <Rodape />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />

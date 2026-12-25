@@ -2,19 +2,18 @@
 
 import { useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
-import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { usePainel } from "@/components/layout/Painel";
 import { LinhaPulso } from "@/components/marca/LinhaPulso";
 import { site } from "@/config/site";
 import type { Profissional } from "@/features/equipe/tipos";
-import { NoArAgora } from "@/features/programacao/NoArAgora";
-import type { Grade } from "@/features/programacao/tipos";
+import { ProximoJogo } from "@/features/jogos/ProximoJogo";
+import type { Jogo } from "@/features/jogos/tipos";
 
 const MOLA = { stiffness: 60, damping: 20, mass: 0.6 };
 
-export function Abertura({ equipe, grade }: { equipe: Profissional[]; grade: Grade }) {
+export function Abertura({ equipe, jogos }: { equipe: Profissional[]; jogos: Jogo[] }) {
   const { abrir } = usePainel();
   const ref = useRef<HTMLElement>(null);
   const semMovimento = useReducedMotion();
@@ -92,7 +91,7 @@ export function Abertura({ equipe, grade }: { equipe: Profissional[]; grade: Gra
                 style={{ left: `${p.noGrupo.x - p.noGrupo.largura / 2}%`, width: `${p.noGrupo.largura}%`, top: `${p.noGrupo.topo}%` }}
                 className="group absolute h-[62%] focus-visible:outline-none"
               >
-                <span className="pointer-events-none absolute left-1/2 top-[56%] flex -translate-x-1/2 translate-y-2 flex-col whitespace-nowrap bg-amarelo px-4 py-2 text-left text-preto opacity-0 transition duration-300 ease-suave group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute left-1/2 top-[56%] flex -translate-x-1/2 translate-y-2 flex-col whitespace-nowrap rounded-[3px] bg-branco px-4 py-2 text-left text-preto opacity-0 transition duration-300 ease-suave group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <span className="manchete text-xl uppercase">{p.nome}</span>
                   <span className="rotulo text-xs">{p.cargo}</span>
                 </span>
@@ -104,33 +103,19 @@ export function Abertura({ equipe, grade }: { equipe: Profissional[]; grade: Gra
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34rem] bg-linear-to-t from-preto from-45% to-transparent sm:h-[30rem] palco:h-[58%] palco:from-22%" />
 
-      <div className="conteiner pointer-events-none relative mt-auto grid items-end gap-x-10 gap-y-6 pb-7 lg:grid-cols-[1fr_24rem] lg:pb-11">
+      <div className="conteiner pointer-events-none relative mt-auto grid items-end gap-x-10 gap-y-6 pb-7 lg:grid-cols-[1fr_20rem] lg:pb-11">
         <div className="entra" style={{ "--atraso": "0.35s" } as React.CSSProperties}>
           <h1 className="font-impacto text-[clamp(2.7rem,12.4vw,4.4rem)] uppercase leading-[1.06] lg:text-[clamp(4rem,6.4vw,7rem)]">
             <span className="sr-only">{site.nome}: </span>O esporte tem <br />
             um <span className="text-amarelo">pulso.</span>
           </h1>
-          <p className="mt-3 max-w-[46ch] text-branco/80 max-sm:text-[0.9375rem] lg:mt-4 lg:text-lg">
-            Seis jornalistas, uma redação e vinte e quatro horas por dia para contar o que o placar não mostra.
-          </p>
-        </div>
-        <div
-          className="entra pointer-events-auto grid gap-5"
-          style={{ "--atraso": "0.5s" } as React.CSSProperties}
-        >
-          <NoArAgora grade={grade} equipe={equipe} />
-          <div className="flex items-center gap-5 whitespace-nowrap pl-1 sm:gap-7">
-            <a href="#jogos" className="corte rotulo flex h-12 items-center px-5 text-[0.9375rem] sm:px-7 font-bold text-preto">
-              Ver os jogos
-            </a>
-            <a
-              href="#noticias"
-              className="rotulo group flex h-12 items-center gap-2 text-[0.9375rem] underline decoration-branco/40 underline-offset-8 transition-colors hover:text-amarelo hover:decoration-amarelo"
-            >
-              Ler as notícias
-              <ArrowDown size={17} aria-hidden className="transition-transform group-hover:translate-y-1" />
-            </a>
+          <div className="pointer-events-auto mt-5 flex flex-wrap gap-2.5">
+            <a href="#jogos" className="botao">Ver os jogos</a>
+            <a href="#noticias" className="botao botao-escuro">Notícias</a>
           </div>
+        </div>
+        <div className="entra pointer-events-auto" style={{ "--atraso": "0.5s" } as React.CSSProperties}>
+          <ProximoJogo jogos={jogos} />
         </div>
       </div>
     </section>

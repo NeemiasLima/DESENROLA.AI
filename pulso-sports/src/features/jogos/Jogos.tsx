@@ -1,265 +1,225 @@
 "use client";
 
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
-import { Filtros } from "@/components/ui/Filtros";
+import { Abas } from "@/components/ui/Abas";
 import { useAgora } from "@/lib/agora";
-import { emBrasilia, rotuloDoDia } from "@/lib/tempo";
-import { Brasao } from "./Brasao";
+import { emBrasilia, horaEmBrasilia, rotuloDoDia } from "@/lib/tempo";
+import { Camisa } from "./Camisa";
 import { situacaoDe } from "./servico";
-import { MODALIDADES, type Jogo, type Situacao } from "./tipos";
+import type { Jogo, Time } from "./tipos";
 
-const OPCOES = ["Todos", ...MODALIDADES] as const;
-const TODAS = "Todas as competições";
+const TODOS = "Todos";
+const DIAS_NA_FAIXA = 8;
 
 export function Jogos({ jogos }: { jogos: Jogo[] }) {
   const agora = useAgora();
-  const tempo = agora === null ? null : emBrasilia(agora);
-  const [dia, setDia] = useState(0);
-  const [modalidade, setModalidade] = useState<(typeof OPCOES)[number]>("Todos");
-  const [competicao, setCompeticao] = useState(TODAS);
-  const [aberto, setAberto] = useState<string | null>(null);
+  const hoje = agora === null ? null : emBrasilia(agora).dia;
+  const [competicao, setCompeticao] = useState(TODOS);
+  const [diaEscolhido, setDiaEscolhido] = useState<number | null>(null);
 
-  const doEsporte = jogos.filter((j) => modalidade === "Todos" || j.modalidade === modalidade);
-  const competicoes = [TODAS, ...new Set(doEsporte.map((j) => j.competicao))];
-  const filtrados = doEsporte.filter((j) => competicao === TODAS || j.competicao === competicao);
-  const lista = filtrados.filter((j) => j.emDias === dia);
-  const proximos = filtrados.filter((j) => j.emDias > dia).slice(0, 3);
-  const nomeDoDia = (emDias: number) =>
-    tempo
-      ? rotuloDoDia(tempo.dia + emDias, tempo.dia)
-      : { nome: emDias === 0 ? "Hoje" : emDias === 1 ? "Amanhã" : "", numero: "", completo: "" };
+  // Só entram na faixa os dias que têm jogo.
+  const porDia = new Map<number, Jogo[]>();
+  for (const j of jogos) {
+    const dia = emBrasilia(j.inicio).dia;
+    if (hoje === null || dia >= hoje) porDia.set(dia, [...(porDia.get(dia) ?? []), j]);
+  }
+  const dias = [...porDia.keys()].slice(0, DIAS_NA_FAIXA);
+  const dia = diaEscolhido !== null && dias.includes(diaEscolhido) ? diaEscolhido : dias[0];
+  const doDia = porDia.get(dia) ?? [];
+  const competicoes = [TODOS, ...new Set(doDia.map((j) => j.competicao))];
+  const filtro = competicoes.includes(competicao) ? competicao : TODOS;
+  const lista = doDia.filter((j) => filtro === TODOS || j.competicao === filtro);
+  const principal = lista.find((j) => j.destaque && j.foto) ?? lista.find((j) => j.destaque) ?? lista[0];
 
   return (
     <section id="jogos" aria-labelledby="titulo-jogos" className="claro bg-branco text-preto">
       <div className="secao conteiner">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 id="titulo-jogos" className="titulo-secao">
-            A semana em jogo
-          </h2>
-          <p className="max-w-[38ch] border-l-4 border-amarelo pl-4 text-[0.9375rem] text-cinza-escuro lg:mb-3">
-            <strong className="text-preto">Dados de demonstração.</strong> Times, competições, horários e placares são
-            fictícios até a integração com uma fonte oficial.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <h2 id="titulo-jogos" className="titulo-secao">Jogos</h2>
+          <p className="pb-2 text-sm text-cinza-escuro">Horários de Brasília</p>
         </div>
 
-        <div role="group" aria-label="Escolher o dia" className="rolagem-x -mx-5 mt-9 flex px-5 sm:mx-0 sm:px-0">
-          {Array.from({ length: 7 }, (_, i) => {
-            const rotulo = nomeDoDia(i);
-            const total = filtrados.filter((j) => j.emDias === i).length;
+        <div role="group" aria-label="Escolher o dia" className="rolagem-x -mx-5 mt-6 flex gap-1.5 px-5 sm:mx-0 sm:px-0">
+          {dias.map((d) => {
+            const rotulo = rotuloDoDia(d, hoje ?? -1);
+            const total = porDia.get(d)?.length ?? 0;
             return (
               <button
-                key={i}
+                key={d}
                 type="button"
-                aria-pressed={dia === i}
-                onClick={() => {
-                  setDia(i);
-                  setAberto(null);
-                }}
-                className="group min-w-[5.4rem] flex-1 border-t-2 border-preto/15 px-2 py-3.5 text-center transition-colors hover:border-preto aria-pressed:border-preto aria-pressed:bg-preto aria-pressed:text-branco"
+                aria-pressed={d === dia}
+                onClick={() => setDiaEscolhido(d)}
+                className="group min-w-[5.5rem] flex-1 bg-[#f1f1f1] px-2 pb-3 pt-2.5 text-center transition-colors hover:bg-[#e4e4e4] aria-pressed:bg-preto aria-pressed:text-branco"
               >
-                <span className="rotulo block min-h-[1.3em]">{rotulo.nome}</span>
-                <span className="sr-only">{rotulo.completo}</span>
-                <span className="numeros block min-h-[1.1em] font-impacto text-4xl leading-[1.15]">{rotulo.numero}</span>
+                <span className="rotulo block">{rotulo.nome}</span>
+                <span className="numeros block font-impacto text-[2.4rem] leading-[1.15]">{rotulo.numero}</span>
                 <span className="block text-xs text-cinza-escuro group-aria-pressed:text-cinza">
-                  {total === 0 ? "sem jogos" : total === 1 ? "1 jogo" : `${total} jogos`}
+                  {total === 1 ? "1 jogo" : `${total} jogos`}
                 </span>
+                <span className="sr-only">{rotulo.completo}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Filtros
-            claro
-            rotulo="Filtrar por modalidade"
-            opcoes={OPCOES}
-            valor={modalidade}
-            aoMudar={(m) => {
-              setModalidade(m);
-              setCompeticao(TODAS);
-            }}
-          />
-          <label className="relative flex items-center">
-            <span className="sr-only">Filtrar por competição</span>
-            <select
-              value={competicao}
-              onChange={(e) => setCompeticao(e.target.value)}
-              className="rotulo h-11 w-full appearance-none border-b border-preto/30 bg-transparent pr-9 text-preto scheme-light sm:w-60"
-            >
-              {competicoes.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-            <ChevronDown size={18} aria-hidden className="pointer-events-none absolute right-1" />
-          </label>
-        </div>
-
-        <ul className="mt-5 grid gap-1.5" aria-live="polite">
-          {lista.map((jogo) => (
-            <Partida
-              key={jogo.id}
-              jogo={jogo}
-              situacao={tempo ? situacaoDe(jogo, tempo.minutos) : "agendado"}
-              aberta={aberto === jogo.id}
-              aoAlternar={() => setAberto(aberto === jogo.id ? null : jogo.id)}
-            />
-          ))}
-          {lista.length === 0 && (
-            <li className="border-y border-preto/15 py-12">
-              <p className="manchete text-3xl">Nenhum jogo neste dia com esse filtro.</p>
-              {proximos[0] && (
-                <button
-                  type="button"
-                  onClick={() => setDia(proximos[0].emDias)}
-                  className="rotulo mt-3 flex min-h-11 items-center gap-2 underline decoration-amarelo decoration-2 underline-offset-8"
-                >
-                  Ir para o próximo <ArrowRight size={16} aria-hidden />
-                </button>
-              )}
-            </li>
-          )}
-        </ul>
-
-        {proximos.length > 0 && (
-          <div className="mt-14">
-            <h3 className="manchete text-4xl uppercase">Próximas partidas</h3>
-            <ul className="mt-5 grid border-t-2 border-preto md:grid-cols-3">
-              {proximos.map((j) => (
-                <li key={j.id} className="border-b border-preto/15 md:border-b-0 md:border-r md:last:border-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDia(j.emDias);
-                      setAberto(j.id);
-                      document.getElementById("jogos")?.scrollIntoView();
-                    }}
-                    className="group flex w-full items-center gap-4 py-5 text-left md:px-5"
-                  >
-                    <span className="flex shrink-0">
-                      <Brasao time={j.casa} className="w-9" />
-                      <Brasao time={j.fora} className="-ml-2 w-9" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="manchete block text-xl">
-                        {j.casa.nome} x {j.fora.nome}
-                      </span>
-                      <span className="numeros block text-sm text-cinza-escuro">
-                        {nomeDoDia(j.emDias).nome}, {j.hora}, {j.competicao}
-                      </span>
-                    </span>
-                    <ArrowRight size={18} aria-hidden className="shrink-0 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {competicoes.length > 2 && (
+          <Abas claro rotulo="Filtrar por competição" opcoes={competicoes} valor={filtro} aoMudar={setCompeticao} className="mt-5" />
         )}
+
+        {principal && <JogoPrincipal key={principal.id} jogo={principal} agora={agora} />}
+        <ul className="mt-2 grid gap-2">
+          {lista
+            .filter((j) => j !== principal)
+            .map((j) => (
+              <Partida key={j.id} jogo={j} agora={agora} />
+            ))}
+        </ul>
+        <p className="mt-5 text-sm text-cinza-escuro">
+          Tabela da Premier League: openfootball. Horários e canais podem mudar; confira com a emissora.
+        </p>
       </div>
     </section>
   );
 }
 
-function Cores({ casa, fora }: { casa: string; fora: string }) {
-  const metade = "absolute -inset-y-4 w-1/2 sm:-inset-y-5";
+/** Fundo da faixa: a cor de cada time, a foto do estádio e o clarão no meio. */
+function Encontro({ jogo, sizes }: { jogo: Jogo; sizes: string }) {
+  const { casa, fora, foto } = jogo;
   return (
-    <span aria-hidden className="absolute inset-0 -z-10 -skew-x-[10deg] opacity-45 transition-opacity duration-500 group-hover:opacity-100 sm:opacity-80">
-      <span className={`${metade} left-0`} style={{ background: `linear-gradient(90deg, transparent, ${casa})` }} />
-      <span className={`${metade} right-0`} style={{ background: `linear-gradient(270deg, transparent, ${fora})` }} />
-      <span className="absolute -inset-y-4 left-1/2 w-0.5 bg-branco max-sm:opacity-40 sm:-inset-y-5" />
+    <span aria-hidden className="absolute inset-0 overflow-hidden bg-preto">
+      <span className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${casa.cor} 49.9%, ${fora.cor} 50%)` }} />
+      {foto && (
+        <Image key={foto} src={foto} alt="" fill sizes={sizes} className="object-cover opacity-55 mix-blend-luminosity transition-transform duration-1000 ease-suave group-hover:scale-105" />
+      )}
+      <span
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(100deg, transparent 38%, rgb(255 255 255 / .16) 47%, rgb(255 246 190 / .95) 49.9%, rgb(255 246 190 / .95) 50.1%, rgb(255 255 255 / .16) 53%, transparent 62%)`,
+        }}
+      />
+      <span className="absolute inset-0 bg-linear-to-r from-preto/90 via-transparent via-45% to-preto/85" />
     </span>
   );
 }
 
-function Partida({
-  jogo,
-  situacao,
-  aberta,
-  aoAlternar,
-}: {
-  jogo: Jogo;
-  situacao: Situacao;
-  aberta: boolean;
-  aoAlternar: () => void;
-}) {
-  const { casa, fora } = jogo;
-  const encerrado = situacao === "encerrado";
-  const idDetalhe = `detalhe-${jogo.id}`;
+function Estado({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
+  const situacao = agora === null ? "agendado" : situacaoDe(jogo, agora);
+  if (situacao === "em andamento") return <span className="bg-amarelo px-2 py-0.5 text-xs font-bold text-preto">EM ANDAMENTO</span>;
+  if (situacao === "encerrado") return <span className="text-sm text-branco/80">Encerrado</span>;
+  return null;
+}
 
+function JogoPrincipal({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
   return (
-    <li className="overflow-hidden bg-preto text-branco">
-      <button
-        type="button"
-        onClick={aoAlternar}
-        aria-expanded={aberta}
-        aria-controls={idDetalhe}
-        className="group relative isolate grid w-full grid-cols-[4.2rem_1fr_auto] items-center gap-x-3 py-4 pl-4 pr-3 text-left focus-visible:-outline-offset-4 focus-visible:outline-amarelo! sm:grid-cols-[6rem_1fr_9rem_2.5rem] sm:gap-x-5 sm:py-5 sm:pl-7 sm:pr-5 lg:grid-cols-[7rem_11rem_1fr_9rem_2.5rem]"
-      >
-        <span className="numeros font-impacto text-[1.75rem] leading-none sm:text-4xl">{jogo.hora}</span>
-        <span className="rotulo hidden lg:block">
-          {jogo.competicao}
-          <span className="block font-medium text-branco/70">{jogo.modalidade}</span>
-        </span>
-        {/* As cores dos dois times se encontram na diagonal da marca. */}
-        <span className="relative grid gap-1.5 self-stretch sm:grid-cols-2 sm:items-center sm:gap-0">
-          <Cores casa={casa.cor} fora={fora.cor} />
-          <span className="flex items-center gap-2.5 sm:flex-row-reverse sm:gap-4 sm:pr-7">
-            <Brasao time={casa} className="w-6 sm:w-9" />
-            <span className="manchete text-xl sm:text-right sm:text-[1.7rem]">{casa.nome}</span>
+    <article className="group relative isolate mt-5 overflow-hidden text-branco">
+      <div className="absolute inset-0 -z-10">
+        <Encontro jogo={jogo} sizes="100vw" />
+        <span aria-hidden className="absolute inset-0 bg-linear-to-t from-preto via-preto/30 to-transparent" />
+      </div>
+      <div className="grid gap-y-8 p-5 pt-6 sm:p-9">
+        <p className="rotulo flex flex-wrap items-center justify-between gap-3">
+          <span>
+            {jogo.competicao}
+            {jogo.rodada ? `, rodada ${jogo.rodada}` : ""}
           </span>
-          <span className="flex items-center gap-2.5 sm:gap-4 sm:pl-7">
-            <Brasao time={fora} className="w-6 sm:w-9" />
-            <span className="manchete text-xl sm:text-[1.7rem]">{fora.nome}</span>
-          </span>
-        </span>
-        <span className="text-right">
-          {encerrado ? (
-            <span className="numeros block font-impacto text-2xl leading-[1.15] sm:text-[2rem]">
-              {jogo.placar[0]} <span className="text-cinza">-</span> {jogo.placar[1]}
-            </span>
-          ) : null}
-          <span className={`rotulo block ${situacao === "em andamento" ? "text-amarelo" : "text-branco/80"}`}>
-            {situacao === "em andamento" ? (
-              <span className="inline-flex items-center gap-2">
-                <span className="pisca size-2 rounded-full bg-amarelo" aria-hidden /> Em jogo
-              </span>
-            ) : encerrado ? (
-              "Encerrado"
+          <Estado jogo={jogo} agora={agora} />
+        </p>
+        <h3 className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-10">
+          <LadoGrande time={jogo.casa} />
+          <span className="text-center">
+            {jogo.placar ? (
+              <span className="numeros font-impacto text-5xl sm:text-8xl">{jogo.placar.join(" - ")}</span>
             ) : (
-              "Agendado"
+              <span className="numeros font-impacto text-[2.6rem] leading-none sm:text-8xl">{horaEmBrasilia(jogo.inicio)}</span>
             )}
           </span>
-        </span>
-        <ChevronDown
-          size={22}
-          aria-hidden
-          className={`hidden justify-self-end transition-transform duration-300 sm:block ${aberta ? "rotate-180" : ""}`}
-        />
-      </button>
-      <div
-        id={idDetalhe}
-        inert={!aberta}
-        className={`grid transition-[grid-template-rows] duration-400 ease-suave ${aberta ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-      >
-        <div className="overflow-hidden">
-          <dl className="grid gap-x-10 gap-y-4 border-t border-branco/12 px-4 py-6 sm:grid-cols-[1fr_1fr_2fr] sm:px-7">
-            <div>
-              <dt className="rotulo text-cinza">Competição</dt>
-              <dd>
-                {jogo.competicao}, {jogo.modalidade.toLowerCase()}
-              </dd>
-            </div>
-            <div>
-              <dt className="rotulo text-cinza">Local</dt>
-              <dd>{jogo.local}</dd>
-            </div>
-            <div>
-              <dt className="rotulo text-cinza">Por que ver</dt>
-              <dd>{jogo.nota}</dd>
-            </div>
-          </dl>
+          <LadoGrande time={jogo.fora} />
+        </h3>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            {jogo.destaque && <p className="max-w-[48ch] text-lg font-medium">{jogo.destaque}</p>}
+            <p className="mt-1 text-sm text-branco/80">{[jogo.local, jogo.transmissao].filter(Boolean).join(" · ")}</p>
+          </div>
+          <Links jogo={jogo} />
         </div>
       </div>
+    </article>
+  );
+}
+
+function LadoGrande({ time }: { time: Time }) {
+  return (
+    <span className="flex flex-col items-center gap-3 text-center">
+      <Camisa camisa={time.camisa} className="w-[4.5rem] drop-shadow-[0_10px_18px_rgb(0_0_0/.5)] sm:w-32" />
+      <span className="manchete text-xl uppercase sm:text-4xl">{time.nome}</span>
+    </span>
+  );
+}
+
+function Links({ jogo }: { jogo: Jogo }) {
+  if (jogo.links.length === 0) return null;
+  return (
+    <ul className="flex flex-wrap gap-x-5 text-sm sm:justify-end">
+      {jogo.links.map((l) => (
+        <li key={l.url}>
+          <a href={l.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center underline decoration-branco/40 underline-offset-4 hover:decoration-branco">
+            {l.nome}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Partida({ jogo, agora }: { jogo: Jogo; agora: number | null }) {
+  return (
+    <li>
+      <details className="group overflow-hidden bg-preto text-branco">
+        <summary className="relative isolate grid cursor-pointer list-none grid-cols-[4.6rem_1fr_1.5rem] items-center gap-x-3 px-4 py-4 focus-visible:-outline-offset-4 focus-visible:outline-amarelo! sm:min-h-[6.5rem] sm:grid-cols-[8.5rem_1fr_8.5rem] sm:px-7 [&::-webkit-details-marker]:hidden">
+          <span className="absolute inset-0 -z-10">
+            <Encontro jogo={jogo} sizes="90vw" />
+          </span>
+          <span>
+            <span className="numeros block font-impacto text-[1.9rem] leading-[1.15] sm:text-[2.6rem]">{horaEmBrasilia(jogo.inicio)}</span>
+            <span className="block text-xs text-branco/85 sm:text-sm">{jogo.competicao}</span>
+          </span>
+          <span className="grid gap-2 sm:grid-cols-2 sm:gap-0">
+            <span className="flex items-center gap-3 sm:flex-row-reverse sm:gap-5 sm:pr-9">
+              <Camisa camisa={jogo.casa.camisa} className="w-7 sm:w-14" />
+              <span className="manchete text-xl sm:text-right sm:text-[2rem]">{jogo.casa.nome}</span>
+              {jogo.placar && <span className="numeros ml-auto font-impacto text-2xl sm:mr-auto sm:ml-0 sm:text-4xl">{jogo.placar[0]}</span>}
+            </span>
+            <span className="flex items-center gap-3 sm:gap-5 sm:pl-9">
+              <Camisa camisa={jogo.fora.camisa} className="w-7 sm:w-14" />
+              <span className="manchete text-xl sm:text-[2rem]">{jogo.fora.nome}</span>
+              {jogo.placar && <span className="numeros ml-auto font-impacto text-2xl sm:text-4xl">{jogo.placar[1]}</span>}
+            </span>
+          </span>
+          <span className="flex items-center justify-end gap-3 text-right">
+            <span className="hidden sm:block">
+              <Estado jogo={jogo} agora={agora} />
+            </span>
+            <ChevronDown size={22} aria-hidden className="shrink-0 transition-transform group-open:rotate-180" />
+          </span>
+        </summary>
+        <div className="grid items-end gap-x-10 gap-y-4 px-4 py-5 sm:grid-cols-[auto_auto_1fr] sm:px-7">
+          {jogo.local && <Dado rotulo="Local" valor={jogo.local} />}
+          <Dado rotulo="Onde assistir" valor={jogo.transmissao ?? "Canal não divulgado"} />
+          <Links jogo={jogo} />
+          {jogo.destaque && <p className="sm:col-span-3">{jogo.destaque}</p>}
+        </div>
+      </details>
     </li>
+  );
+}
+
+function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
+  return (
+    <p>
+      <span className="block text-sm text-cinza">{rotulo}</span>
+      {valor}
+    </p>
   );
 }

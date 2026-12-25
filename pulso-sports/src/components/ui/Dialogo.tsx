@@ -49,7 +49,7 @@ export function Dialogo({
               type="button"
               onClick={aoFechar}
               aria-label="Fechar"
-              className="pointer-events-auto m-3 grid size-11 shrink-0 place-items-center bg-preto text-branco transition-colors hover:bg-amarelo hover:text-preto"
+              className="pointer-events-auto m-3 grid size-11 shrink-0 place-items-center rounded-[3px] bg-preto text-branco transition-colors hover:bg-[#2b2b2b]"
             >
               <X size={20} aria-hidden />
             </button>

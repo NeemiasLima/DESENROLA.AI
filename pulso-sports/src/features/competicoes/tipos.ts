@@ -2,8 +2,14 @@ export type Competicao = {
   id: string;
   nome: string;
   modalidade: string;
-  abrangencia: "Nacional" | "Internacional";
   resumo: string;
-  numeros: { valor: string; rotulo: string }[];
   imagem: string;
+  alt: string;
+  tabela: {
+    titulo: string;
+    unidade?: string;
+    linhas: { nome: string; valor?: string }[];
+    atualizada: string;
+    fonte: { nome: string; url: string };
+  };
 };

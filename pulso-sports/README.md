@@ -23,7 +23,8 @@ Copie `.env.example` para `.env.local` e informe o endereço público do site, u
 |---|---|
 | Endereço, redes, crédito | `src/config/site.ts` |
 | Notícias | `src/features/noticias/dados.ts` |
-| Jogos | `src/features/jogos/dados.ts` |
+| Jogos da Premier League | `npm run jogos` |
+| Outros jogos e canais | `src/features/jogos/cadastro.ts` |
+| Classificações | `src/features/competicoes/dados.ts` |
 | Grade | `src/features/programacao/dados.ts` |
 | Equipe | `src/features/equipe/dados.ts` |
-| Vídeos | `src/features/videos/dados.ts` (preencha `fonte` para publicar) |
