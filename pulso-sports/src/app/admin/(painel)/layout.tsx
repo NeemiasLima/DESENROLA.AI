@@ -16,11 +16,11 @@ export default async function LayoutDoPainel({ children }: { children: React.Rea
     { href: "/admin/mensagens", rotulo: "Mensagens", aviso: novas },
   ];
   return (
-    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] bg-preto lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] max-lg:grid-rows-[auto_1fr] bg-preto lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="border-branco/12 bg-preto-2 max-lg:border-b lg:border-r">
         <div className="flex flex-col gap-4 p-4 lg:sticky lg:top-0 lg:h-dvh lg:gap-6 lg:p-5">
           <div className="flex items-center justify-between">
-            <Link href="/admin" aria-label="Início do painel"><Logo /></Link>
+            <Link href="/admin"><Logo /><span className="sr-only">Início do painel</span></Link>
             <form action={sair} className="lg:hidden"><button type="submit" className="min-h-11 px-2 text-sm underline underline-offset-4">Sair</button></form>
           </div>
           <Menu itens={itens} />
