@@ -275,12 +275,12 @@ Charles Leclerc | Ferrari | 1 | leclerc-clube.webp`;
 
 export const PONTOS_SUPERLIGA = `
 Douglas Souza | Vôlei Renata | 149 | douglas.webp
-Oppenkoski | Sada Cruzeiro | 119
+Oppenkoski | Sada Cruzeiro | 119 | oppenkoski-2026.webp
 Bruno Lima | Vôlei Renata | 117 | brunolima.webp`;
 
 export const GOLS_COPINHA = `
-Jhuan Nunes | Bragantino | 6
-Paulinho | São Paulo | 6`;
+Jhuan Nunes | Bragantino | 6 | jhuan-2026.webp
+Paulinho | São Paulo | 6 | paulinho-2026.webp`;
 
 export const GOLS_COPA_FEMININA = `
 Hinata Miyazawa | Japão | 5 | miyazawa.webp
@@ -323,11 +323,11 @@ Tiago Recife | Jequié | 7`;
 
 export const GOLS_CEARENSE = `
 Vina | Ceará | 6 | vina.webp
-Felipe Hulk | Maranguape | 5
-Bareiro | Fortaleza | 4`;
+Felipe Hulk | Maranguape | 5 | hulk-2026.webp
+Bareiro | Fortaleza | 4 | bareiro-2026.webp`;
 
 export const GOLS_GOIANO = `
-Dellatorre | Vila Nova | 7`;
+Dellatorre | Vila Nova | 7 | dellatorre-2026.webp`;
 
 export const COPA_2026 = `
 ## Grupo A

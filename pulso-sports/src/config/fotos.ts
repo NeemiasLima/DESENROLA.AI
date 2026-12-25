@@ -172,6 +172,12 @@ export const FOTOS = {
   artilharia_chiqueti: { titulo: "Chiqueti, Athletico-PR", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/chiqueti-2026.webp" },
   artilharia_brunosantos: { titulo: "Bruno Santos, Londrina", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/brunosantos-2026.webp" },
   artilharia_lucasalves: { titulo: "Lucas Alves, Foz do Iguaçu", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/lucasalves-2026.webp" },
+  artilharia_hulk: { titulo: "Felipe Hulk, Maranguape", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/hulk-2026.webp" },
+  artilharia_bareiro: { titulo: "Bareiro, Fortaleza", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/bareiro-2026.webp" },
+  artilharia_dellatorre: { titulo: "Dellatorre, Vila Nova", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/dellatorre-2026.webp" },
+  artilharia_oppenkoski: { titulo: "Oppenkoski, Sada Cruzeiro", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/oppenkoski-2026.webp" },
+  artilharia_jhuan: { titulo: "Jhuan Nunes, Bragantino", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/jhuan-2026.webp" },
+  artilharia_paulinho: { titulo: "Paulinho, São Paulo", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/paulinho-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });
