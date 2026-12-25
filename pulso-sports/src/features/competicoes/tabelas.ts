@@ -233,7 +233,7 @@ export const GOLS_BRASILEIRAO = `
 Pedro | Flamengo | 21 | pedro-2026.webp
 Kevin Viveros | Athletico-PR | 21 | viveros-2026.webp
 Gabriel Barbosa | Santos | 16 | gabigol-2026.webp
-Kaio Jorge | Cruzeiro | 16
+Kaio Jorge | Cruzeiro | 16 | kaiojorge-2026.webp
 Samuel Lino | Flamengo | 14 | samuellino-rosto.webp
 Renê | Vitória | 13 | rene-2026.webp
 Jonathan Calleri | São Paulo | 12 | calleri-2026.webp
@@ -305,7 +305,7 @@ Kevin Serna | Fluminense | 5
 Léo Rafael | Nova Iguaçu | 5`;
 
 export const GOLS_MINEIRO = `
-Kaio Jorge | Cruzeiro | 7
+Kaio Jorge | Cruzeiro | 7 | kaiojorge-2026.webp
 Gabriel Rossetto | North | 5
 Gabriel Moysés | URT | 5`;
 
