@@ -13,10 +13,20 @@ export function Artilheiros({ competicao }: { competicao: Competicao }) {
   const timeDoLider = timePorNome(lider.time);
   const foto = lider.foto && `/imagens/jogadores/${FOTO_LARGA[lider.foto] ?? lider.foto}`;
 
+  const recorte = timeDoLider?.jogador?.nome === lider.nome ? `/imagens/recortes/${timeDoLider.jogador.foto}` : undefined;
+
   return (
     <div className="grid overflow-hidden bg-preto-2 lg:grid-cols-[1.35fr_1fr]">
       <div className="relative isolate flex min-h-[23rem] items-end overflow-hidden sm:min-h-[30rem]" style={{ background: timeDoLider?.cor }}>
         {foto && <Image src={foto} alt={`${lider.nome}, do ${lider.time}`} fill sizes="(min-width: 1024px) 55vw, 100vw" className="-z-10 object-cover object-top" />}
+        {!foto && recorte && (
+          <Image src={recorte} alt={`${lider.nome}, do ${lider.time}`} fill sizes="(min-width: 1024px) 40vw, 80vw" className="-z-10 object-contain object-bottom pt-6" />
+        )}
+        {timeDoLider && !foto && !recorte && (
+          <span aria-hidden className="absolute -right-10 -top-10 -z-10 size-[22rem] opacity-30 sm:size-[30rem]">
+            <Escudo time={timeDoLider} className="size-full" />
+          </span>
+        )}
         <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-preto via-preto/25 to-transparent" />
         <div className="flex w-full items-end justify-between gap-4 p-5 sm:p-8">
           <div>

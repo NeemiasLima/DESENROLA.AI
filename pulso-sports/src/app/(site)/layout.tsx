@@ -17,7 +17,7 @@ export default async function LayoutDoSite({ children }: { children: React.React
       titulo: c.nome,
       tipo: "Competição",
       href: `/competicoes/${c.id}`,
-      texto: `${c.modalidade} ${c.tabela?.linhas.map((l) => l.nome).join(" ") ?? ""} ${c.artilharia.map((a) => a.nome).join(" ")}`,
+      texto: `${c.modalidade} ${c.tabela?.grupos.flatMap((g) => g.linhas.map((l) => l.nome)).join(" ") ?? ""} ${c.artilharia.map((a) => a.nome).join(" ")}`,
     })),
     ...equipe.map((p) => ({ titulo: p.nome, tipo: p.cargo, href: `/equipe#${p.id}`, texto: `${p.especialidade} ${p.programa}` })),
   ];

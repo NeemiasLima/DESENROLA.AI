@@ -124,7 +124,7 @@ export function Jogos({ jogos, completa = false }: { jogos: Jogo[]; completa?: b
         )}
 
         {vista === "proximos" ? (
-          <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-2.5">
+          <ul className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-9">
             {doFiltro(doDia).map((j) => (
               <Partida key={j.id} jogo={j} agora={agora} />
             ))}
@@ -136,7 +136,7 @@ export function Jogos({ jogos, completa = false }: { jogos: Jogo[]; completa?: b
               lista.length > 0 && (
                 <div key={d} className="mt-8">
                   <h3 className="inclinado font-impacto text-2xl uppercase">{rotuloDoDia(d, hoje ?? -1).completo}</h3>
-                  <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2.5">
+                  <ul className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-9">
                     {lista.map((j) => (
                       <Partida key={j.id} jogo={j} agora={agora} />
                     ))}

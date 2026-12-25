@@ -27,7 +27,7 @@ export function JogosDaCompeticao({ jogos }: { jogos: Jogo[] }) {
               {dias.map((d) => (
                 <div key={d} className="mt-5">
                   <h3 className="rotulo first-letter:uppercase">{rotuloDoDia(d, hoje).completo}</h3>
-                  <ul className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2.5">
+                  <ul className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-9">
                     {lista.filter((j) => emBrasilia(j.inicio).dia === d).map((j) => <Partida key={j.id} jogo={j} agora={agora} />)}
                   </ul>
                 </div>

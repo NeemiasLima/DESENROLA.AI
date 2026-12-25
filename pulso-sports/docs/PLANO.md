@@ -50,6 +50,8 @@ Ficaram de fora, por serem marcas da referência: o álbum de figurinhas, a seri
 | Montserrat | menu, filtros, botões, rótulos |
 | Inter | textos |
 
+**3D:** a roda dos grupos e a chave da Copa são HTML com transformações CSS, então o texto continua legível e acessível. Só a taça usa WebGL (three.js), baixado quando ela aparece na tela.
+
 **Movimento:** uma abertura por sessão (dá para pular com clique, tecla ou rolagem), paralaxe na primeira tela e entrada única dos blocos. Quem pede menos movimento no sistema recebe a página parada.
 
 ## 3. Arquitetura
@@ -59,7 +61,7 @@ src/
   app/          rotas, metadados, robots, sitemap, erro e 404
   config/       marca, navegação, endereço e crédito da Publikkar
   components/   ui (genéricos), marca (logo e linha), layout (cabeçalho, busca, rodapé)
-  features/     abertura, noticias, jogos, competicoes, programacao, equipe, videos, artilharia, chamada, contato, admin
+  features/     abertura, noticias, jogos, competicoes, programacao, equipe, videos, artilharia, copa, chamada, contato, admin
   lib/          banco, sessão, senha, horário de Brasília, relógio, calendário, texto
 ```
 
@@ -88,6 +90,8 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 **Real, conferido em 25/12/2026**
 
 - **Jogos:** Premier League vem de [openfootball](https://github.com/openfootball/football.json), base aberta em domínio público. `npm run jogos` atualiza a tabela e os placares publicados lá. NBA, LaLiga e Copinha estão em `src/features/jogos/cadastro.ts`, com a conferência manual anotada.
+- **Classificações:** completas, em `src/features/competicoes/tabelas.ts`, no mesmo formato de texto usado no painel.
+- **Copa Feminina de 2027:** grupos, 64 jogos e chave oficial em `src/features/copa/dados.ts`. O palpite de cada pessoa fica só no navegador dela.
 - **Notícias e classificações:** texto próprio, com link para as fontes. **Não se atualizam sozinhas.** Antes de publicar o site, revise.
 - **Fotos:** Wikimedia Commons, com autor e licença em `/creditos`.
 - **Agência Publikkar:** dados de agenciapublikkar.com.br.
@@ -101,6 +105,6 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 
 - **Transfermarkt:** o site declara os dados protegidos por direito autoral, então nada é copiado. Cada jogo de futebol tem links para as páginas de lá.
 - **Escudos:** são os oficiais, usados só para identificar cada time. São marcas registradas dos clubes: antes de usar o site com fins comerciais, confirme se precisa de autorização.
-- **Jogadores nos cartões:** fotos reais de atletas que estavam no elenco em dezembro de 2026, sem montagem, só recorte. Ficam em `src/features/jogos/times.ts`. **Revise a cada janela de transferências.** Time sem foto livre mostra o escudo.
+- **Jogadores nos cartões:** fotos reais de atletas que estavam no elenco em dezembro de 2026, com o fundo retirado. Nenhuma pose foi criada ou alterada: cada um aparece como foi fotografado. Os arquivos ficam em `public/imagens/recortes`. Ficam em `src/features/jogos/times.ts`. **Revise a cada janela de transferências.** Time sem foto livre mostra o escudo.
 - **Vídeos:** são de quem tem os direitos. YouTube e Vimeo tocam no site; os outros abrem na página de origem. Não há player de mentira.
 - **Redes sociais da Pulso:** não existem. Basta preencher `redes` em `src/config/site.ts`.

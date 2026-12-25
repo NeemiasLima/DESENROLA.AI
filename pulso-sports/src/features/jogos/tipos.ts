@@ -5,7 +5,7 @@ export type Time = {
   /** Arquivo em /imagens/escudos. */
   escudo?: string;
   estadio?: string;
-  /** Atleta do elenco atual; a foto fica em /imagens/jogadores. */
+  /** Atleta do elenco atual; a foto sem fundo fica em /imagens/recortes. */
   jogador?: { nome: string; foto: string };
 };
 

@@ -52,14 +52,17 @@ create table if not exists competicoes (
   imagem text not null,
   alt text not null,
   tabela_titulo text,
-  unidade text,
   linhas text not null default '',
+  zonas text not null default '',
   artilharia text not null default '',
   atualizada date,
   fonte_nome text,
   fonte_url text,
   ordem int not null default 0
 );
+
+-- Bancos criados antes da classificação completa.
+alter table competicoes add column if not exists zonas text not null default '';
 
 create table if not exists noticias (
   id serial primary key,

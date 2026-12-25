@@ -284,3 +284,190 @@ dialog[open] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Copa Feminina em 3D: roda dos grupos e chave do mata-mata. */
+@layer components {
+  .cena-grupos {
+    --largura: min(20rem, 66vw);
+    --raio: calc(var(--largura) * 1.42);
+    --arrasto: 0deg;
+    height: 32rem;
+    perspective: 1150px;
+    perspective-origin: 50% 18%;
+  }
+  .roda {
+    position: absolute;
+    left: 50%;
+    top: 2rem;
+    width: var(--largura);
+    height: 24.5rem;
+    margin-left: calc(var(--largura) / -2);
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--raio) * -1)) rotateX(-5deg) rotateY(calc(var(--passo) * -45deg + var(--arrasto)));
+    transition: transform 0.8s var(--ease-suave);
+  }
+  .cena-grupos[data-arrastando] .roda {
+    transition: none;
+  }
+  .roda .face {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .roda .frente,
+  .roda .verso {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    transition: filter 0.5s;
+  }
+  .roda .verso {
+    transform: rotateY(180deg);
+  }
+  .roda .face[inert] .frente {
+    filter: brightness(0.5);
+  }
+  .roda .campo {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: calc(var(--raio) * 2.5);
+    height: calc(var(--raio) * 2.5 * 0.6476);
+    transform: translate(-50%, 50%) translateY(0.6rem) rotateX(90deg);
+    border-radius: 0.5rem;
+  }
+
+  .cena-chave {
+    perspective: 1500px;
+    perspective-origin: 50% 42%;
+  }
+  .palco-chave {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    transform-style: preserve-3d;
+    transform: translateZ(-7rem) rotateX(calc(var(--rxn, 0) * 1deg)) rotateY(calc(var(--ryn, 0) * 1deg));
+    transition: transform 0.5s var(--ease-suave);
+    padding-block: 1.5rem 5rem;
+  }
+  .palco-chave[data-arrastando] {
+    transition: none;
+  }
+  .ala {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(8, 4.1rem);
+    column-gap: 1.75rem;
+  }
+  .ala-esquerda {
+    --base: 24;
+    transform: rotateY(24deg);
+    transform-origin: 100% 50%;
+  }
+  .ala-direita {
+    --base: -24;
+    transform: rotateY(-24deg);
+    transform-origin: 0 50%;
+    direction: rtl;
+  }
+  .ala-direita > * {
+    direction: ltr;
+  }
+  .ala .ficha {
+    position: relative;
+    align-self: center;
+    grid-column: 1;
+    grid-row: span 2;
+  }
+  .ala .ficha:nth-child(5),
+  .ala .ficha:nth-child(6) {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+  .ala .ficha:nth-child(6) {
+    grid-row: 5 / span 4;
+  }
+  .ala .ficha:nth-child(7) {
+    --vao: 16.4rem;
+    grid-column: 3;
+    grid-row: 1 / span 8;
+  }
+  /* Linhas que ligam os dois jogos de origem ao seguinte. */
+  .ala .ficha:nth-child(n + 5)::before,
+  .ala .ficha:nth-child(n + 5)::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    border: 2px solid rgb(255 255 255 / 0.4);
+  }
+  .ala .ficha:nth-child(n + 5)::before {
+    top: calc(50% - var(--vao, 8.2rem) / 2);
+    height: var(--vao, 8.2rem);
+    width: 0.875rem;
+    margin-right: 0.875rem;
+    border-left: 0;
+  }
+  .ala .ficha:nth-child(n + 5)::after {
+    top: calc(50% - 1px);
+    width: 0.875rem;
+    border-width: 2px 0 0;
+  }
+  .ala-direita .ficha:nth-child(n + 5)::before,
+  .ala-direita .ficha:nth-child(n + 5)::after {
+    right: auto;
+    left: 100%;
+  }
+  .ala-direita .ficha:nth-child(n + 5)::before {
+    margin: 0 0 0 0.875rem;
+    border-left: 2px solid rgb(255 255 255 / 0.4);
+    border-right: 0;
+  }
+  .centro {
+    transform-style: preserve-3d;
+  }
+  .palco-chave .centro {
+    transform: translateZ(3.5rem);
+  }
+  /* Cada ala é uma superfície só: planos sobrepostos são fatiados pelo
+     navegador. A espessura é uma sombra dura, calculada pelo ângulo. */
+  .placa {
+    --giro: calc(var(--base, 0) + var(--ryn, 0));
+    background: var(--color-grafite);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      calc(var(--giro) * -0.12px) calc(var(--rxn, 0) * -0.12px) 0 #4a4a4a,
+      calc(var(--giro) * -0.24px) calc(var(--rxn, 0) * -0.24px) 0 #3a3a3a,
+      0 1.1rem 1.6rem rgb(0 0 0 / 0.55);
+    transition: transform 0.35s var(--ease-suave);
+  }
+  .ficha[data-final] .placa {
+    box-shadow:
+      inset 0 0 0 2px var(--color-amarelo),
+      calc(var(--giro) * -0.24px) calc(var(--rxn, 0) * -0.24px) 0 #8a7700,
+      0 1.1rem 1.6rem rgb(0 0 0 / 0.55);
+  }
+  .ala .placa:hover {
+    transform: scale(1.04);
+  }
+  .entra-cubo {
+    transform-style: preserve-3d;
+    animation: entra-cubo 0.55s var(--ease-suave);
+  }
+  @keyframes entra-cubo {
+    from {
+      transform: rotateY(55deg) translateX(18%);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roda,
+    .palco-chave,
+    .placa {
+      transition: none;
+    }
+    .entra-cubo {
+      animation: none;
+    }
+  }
+}

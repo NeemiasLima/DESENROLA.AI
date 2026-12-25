@@ -34,10 +34,8 @@ async function principal() {
       await tx`insert into competicoes ${tx(
         competicoes.map((c, ordem) => ({
           id: c.id, nome: c.nome, modalidade: c.modalidade, abrangencia: c.abrangencia, resumo: c.resumo, sobre: c.sobre,
-          imagem: c.imagem, alt: c.alt, tabela_titulo: c.tabela?.titulo ?? null, unidade: c.tabela?.unidade ?? null,
-          linhas: emLinhas((c.tabela?.linhas ?? []).map((l) => [l.nome, l.valor])),
-          artilharia: emLinhas(c.artilharia.map((a) => [a.nome, a.time, String(a.gols), a.foto])),
-          atualizada: c.atualizada ?? null, fonte_nome: c.fonte?.nome ?? null, fonte_url: c.fonte?.url ?? null, ordem,
+          imagem: c.imagem, alt: c.alt, tabela_titulo: c.tabela_titulo ?? null, linhas: c.linhas ?? "", zonas: c.zonas ?? "",
+          artilharia: c.artilharia ?? "", atualizada: c.atualizada ?? null, fonte_nome: c.fonte_nome ?? null, fonte_url: c.fonte_url ?? null, ordem,
         })),
       )}`;
     }

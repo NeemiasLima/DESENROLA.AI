@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Topo } from "@/components/ui/Topo";
 import { Artilheiros } from "@/features/artilharia/Artilheiros";
 import { listarCompeticoes } from "@/features/competicoes/servico";
+import { CaminhoDaSelecao } from "@/features/copa/CaminhoDaSelecao";
+import { ComoFunciona } from "@/features/copa/ComoFunciona";
+import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Tabela } from "@/features/competicoes/Tabela";
 import { JogosDaCompeticao } from "@/features/jogos/JogosDaCompeticao";
 import { listarJogos } from "@/features/jogos/servico";
@@ -26,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaDaCompeticao({ params }: Props) {
   const c = await achar((await params).id);
   if (!c) notFound();
+  // A Copa tem grupos e mata-mata próprios no lugar da tabela única.
+  const ehCopa = c.id === "copa-feminina-2027";
   const [jogos, noticias] = await Promise.all([listarJogos(), listarNoticias()]);
   const daCompeticao = jogos.filter((j) => j.competicao === c.nome);
   const relacionadas = noticias.filter((n) => n.competicao === c.id).slice(0, 3);
@@ -33,14 +38,20 @@ export default async function PaginaDaCompeticao({ params }: Props) {
   return (
     <>
       <Topo titulo={c.nome} texto={c.resumo} imagem={c.imagem} alt={c.alt} />
-      <div className="textura">
-        <div className="conteiner grid gap-x-14 gap-y-10 py-10 lg:grid-cols-[1fr_1.4fr] lg:py-14">
-          <div>
-            <p className="tarja">{c.modalidade}</p>
-            <h2 className="inclinado mt-4 font-impacto text-3xl uppercase">Como funciona</h2>
-            <p className="mt-3 max-w-[56ch] text-branco/90">{c.sobre}</p>
+      <div className="bg-preto">
+        <div className="conteiner py-10 lg:py-14">
+          <div className="grid gap-x-14 gap-y-3 lg:grid-cols-[auto_1fr] lg:items-baseline">
+            <p className="tarja w-fit">{c.modalidade}</p>
+            <p className="max-w-[80ch] text-lg text-branco/90">{c.sobre}</p>
           </div>
-          <Tabela competicao={c} />
+          {!ehCopa && (
+            <>
+              <h2 className="titulo-secao mt-10 text-[clamp(2rem,3.6vw,3.25rem)]!">Classificação</h2>
+              <div className="mt-4">
+                <Tabela competicao={c} />
+              </div>
+            </>
+          )}
         </div>
         {c.artilharia.length > 1 && (
           <div className="conteiner pb-14">
@@ -51,6 +62,13 @@ export default async function PaginaDaCompeticao({ params }: Props) {
           </div>
         )}
       </div>
+      {ehCopa && (
+        <>
+          <ComoFunciona />
+          <CopaInterativa />
+          <CaminhoDaSelecao />
+        </>
+      )}
       {daCompeticao.length > 0 && (
         <div className="claro emenda bg-branco text-preto">
           <div className="conteiner py-14">

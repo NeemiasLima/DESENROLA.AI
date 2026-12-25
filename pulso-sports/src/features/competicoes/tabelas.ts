@@ -1,0 +1,201 @@
+/**
+ * Classificações completas, conferidas em 25/12/2026. Formato, igual ao do painel:
+ * "## " abre um grupo, "# " dá nome às colunas e cada linha é um time.
+ */
+export const PREMIER_LEAGUE = `
+# Time | Pts | J | V | E | D | GP | GC | SG
+Arsenal | 37 | 16 | 11 | 4 | 1 | 28 | 14 | 14
+Manchester City | 31 | 16 | 9 | 4 | 3 | 32 | 21 | 11
+Brighton | 30 | 16 | 9 | 3 | 4 | 32 | 11 | 21
+Liverpool | 29 | 16 | 8 | 5 | 3 | 23 | 16 | 7
+Leeds | 27 | 16 | 7 | 6 | 3 | 22 | 12 | 10
+Brentford | 25 | 16 | 6 | 7 | 3 | 29 | 17 | 12
+Aston Villa | 25 | 16 | 6 | 7 | 3 | 29 | 23 | 6
+Newcastle | 25 | 16 | 7 | 4 | 5 | 25 | 21 | 4
+Hull City | 24 | 16 | 6 | 6 | 4 | 22 | 16 | 6
+Chelsea | 23 | 16 | 7 | 2 | 7 | 30 | 29 | 1
+Bournemouth | 23 | 16 | 6 | 5 | 5 | 22 | 22 | 0
+Tottenham | 20 | 16 | 5 | 5 | 6 | 17 | 17 | 0
+Nottingham Forest | 18 | 16 | 4 | 6 | 6 | 17 | 21 | -4
+Everton | 18 | 16 | 4 | 6 | 6 | 18 | 23 | -5
+Coventry | 16 | 16 | 5 | 1 | 10 | 17 | 34 | -17
+Sunderland | 14 | 16 | 3 | 5 | 8 | 14 | 25 | -11
+Fulham | 13 | 16 | 2 | 7 | 7 | 15 | 23 | -8
+Crystal Palace | 12 | 16 | 3 | 3 | 10 | 22 | 38 | -16
+Ipswich | 12 | 16 | 3 | 3 | 10 | 18 | 35 | -17
+Manchester United | 11 | 16 | 2 | 5 | 9 | 21 | 35 | -14`;
+
+export const LALIGA = `
+# Time | Pts | J | V | E | D | GP | GC | SG
+Barcelona | 51 | 18 | 17 | 0 | 1 | 71 | 18 | 53
+Real Madrid | 43 | 18 | 14 | 1 | 3 | 47 | 14 | 33
+Atlético de Madrid | 38 | 18 | 12 | 2 | 4 | 39 | 22 | 17
+Betis | 31 | 17 | 9 | 4 | 4 | 29 | 25 | 4
+Sevilla | 29 | 17 | 8 | 5 | 4 | 32 | 23 | 9
+Athletic Bilbao | 27 | 17 | 7 | 6 | 4 | 28 | 18 | 10
+Villarreal | 27 | 17 | 8 | 3 | 6 | 29 | 21 | 8
+Real Sociedad | 25 | 18 | 8 | 1 | 9 | 28 | 37 | -9
+Alavés | 24 | 17 | 6 | 6 | 5 | 27 | 24 | 3
+Espanyol | 21 | 17 | 5 | 6 | 6 | 19 | 17 | 2
+Rayo Vallecano | 21 | 17 | 6 | 3 | 8 | 21 | 32 | -11
+Racing | 21 | 17 | 6 | 3 | 8 | 25 | 40 | -15
+La Coruña | 19 | 17 | 4 | 7 | 6 | 20 | 27 | -7
+Osasuna | 19 | 17 | 5 | 4 | 8 | 17 | 32 | -15
+Valencia | 17 | 17 | 4 | 5 | 8 | 15 | 25 | -10
+Getafe | 16 | 17 | 4 | 4 | 9 | 9 | 26 | -17
+Celta | 14 | 17 | 2 | 8 | 7 | 14 | 21 | -7
+Levante | 13 | 17 | 2 | 7 | 8 | 22 | 31 | -9
+Elche | 12 | 17 | 2 | 6 | 9 | 17 | 28 | -11
+Málaga | 5 | 17 | 0 | 5 | 12 | 15 | 43 | -28`;
+
+export const BRASILEIRAO = `
+# Time | Pts | J | V | E | D | GP | GC | SG
+Flamengo | 82 | 38 | 24 | 10 | 4 | 76 | 33 | 43
+Palmeiras | 75 | 38 | 21 | 12 | 5 | 65 | 30 | 35
+Cruzeiro | 72 | 38 | 22 | 6 | 10 | 63 | 52 | 11
+Fluminense | 63 | 38 | 18 | 9 | 11 | 58 | 45 | 13
+Bahia | 60 | 38 | 16 | 12 | 10 | 54 | 48 | 6
+Athletico-PR | 58 | 38 | 16 | 10 | 12 | 57 | 51 | 6
+Santos | 56 | 38 | 15 | 11 | 12 | 58 | 53 | 5
+Bragantino | 53 | 38 | 15 | 8 | 15 | 48 | 43 | 5
+Vasco | 53 | 38 | 15 | 8 | 15 | 52 | 52 | 0
+Atlético-MG | 52 | 38 | 14 | 10 | 14 | 46 | 45 | 1
+São Paulo | 49 | 38 | 13 | 10 | 15 | 44 | 43 | 1
+Corinthians | 47 | 38 | 12 | 11 | 15 | 47 | 44 | 3
+Coritiba | 47 | 38 | 12 | 11 | 15 | 44 | 55 | -11
+Vitória | 44 | 38 | 12 | 8 | 18 | 44 | 60 | -16
+Mirassol | 44 | 38 | 11 | 11 | 16 | 42 | 50 | -8
+Grêmio | 44 | 38 | 11 | 11 | 16 | 42 | 50 | -8
+Botafogo | 43 | 38 | 11 | 10 | 17 | 48 | 64 | -16
+Internacional | 41 | 38 | 10 | 11 | 17 | 44 | 52 | -8
+Remo | 32 | 38 | 7 | 11 | 20 | 42 | 67 | -25
+Chapecoense | 25 | 38 | 5 | 10 | 23 | 37 | 74 | -37`;
+
+export const FORMULA_1 = `
+## Pilotos
+# Piloto | Pts | Equipe
+Kimi Antonelli | 442 | Mercedes
+Max Verstappen | 341 | Red Bull
+George Russell | 294 | Mercedes
+Lando Norris | 284 | McLaren
+Lewis Hamilton | 283 | Ferrari
+Charles Leclerc | 262 | Ferrari
+Oscar Piastri | 200 | McLaren
+Isack Hadjar | 130 | Red Bull
+Liam Lawson | 91 | Racing Bulls
+Pierre Gasly | 54 | Alpine
+Arvid Lindblad | 38 | Racing Bulls
+Franco Colapinto | 35 | Alpine
+Oliver Bearman | 24 | Haas
+Gabriel Bortoleto | 15 | Audi
+Nico Hülkenberg | 14 | Audi
+Carlos Sainz | 11 | Williams
+Esteban Ocon | 7 | Haas
+Fernando Alonso | 7 | Aston Martin
+Alexander Albon | 5 | Williams
+Yuki Tsunoda | 1 | Racing Bulls
+Ryo Hirakawa | 1 | Haas
+Lance Stroll | 0 | Aston Martin
+Valtteri Bottas | 0 | Cadillac
+Sergio Pérez | 0 | Cadillac
+Rafael Câmara | 0 | Haas
+## Equipes
+# Equipe | Pts
+Mercedes | 736
+Ferrari | 545
+Red Bull | 485
+McLaren | 484
+Racing Bulls | 116
+Alpine | 89
+Haas | 32
+Audi | 29
+Williams | 16
+Aston Martin | 7
+Cadillac | 0`;
+
+export const NBA = `
+## Conferência Leste
+# Time | V | D | Aprov. | Atrás
+Boston Celtics | 22 | 8 | 73% | 0,0
+Miami Heat | 20 | 10 | 67% | 2,0
+Philadelphia 76ers | 19 | 11 | 63% | 3,0
+Atlanta Hawks | 18 | 11 | 62% | 3,5
+Detroit Pistons | 17 | 13 | 57% | 5,0
+Orlando Magic | 15 | 14 | 52% | 6,5
+New York Knicks | 15 | 15 | 50% | 7,0
+Cleveland Cavaliers | 14 | 17 | 45% | 8,5
+Chicago Bulls | 13 | 17 | 43% | 9,0
+Indiana Pacers | 13 | 17 | 43% | 9,0
+Toronto Raptors | 12 | 18 | 40% | 10,0
+Charlotte Hornets | 11 | 18 | 38% | 10,5
+Brooklyn Nets | 11 | 19 | 37% | 11,0
+Washington Wizards | 11 | 20 | 35% | 11,5
+Milwaukee Bucks | 5 | 27 | 16% | 18,0
+## Conferência Oeste
+# Time | V | D | Aprov. | Atrás
+San Antonio Spurs | 26 | 6 | 81% | 0,0
+Los Angeles Lakers | 23 | 7 | 77% | 2,0
+Houston Rockets | 22 | 8 | 73% | 3,0
+Minnesota Timberwolves | 21 | 10 | 68% | 4,5
+Memphis Grizzlies | 21 | 11 | 66% | 5,0
+Dallas Mavericks | 18 | 11 | 62% | 6,5
+Denver Nuggets | 16 | 12 | 57% | 8,0
+Portland Trail Blazers | 17 | 13 | 57% | 8,0
+Oklahoma City Thunder | 16 | 14 | 53% | 9,0
+Golden State Warriors | 15 | 15 | 50% | 10,0
+Phoenix Suns | 15 | 15 | 50% | 10,0
+Utah Jazz | 8 | 23 | 26% | 17,5
+New Orleans Pelicans | 8 | 24 | 25% | 18,0
+Los Angeles Clippers | 6 | 23 | 21% | 18,5
+Sacramento Kings | 4 | 25 | 14% | 20,5`;
+
+export const SUPERLIGA = `
+# Time | Pts | V | D
+Sesi Bauru | 26 | 9 | 2
+Vôlei Renata | 25 | 9 | 2
+Praia Clube | 24 | 9 | 2
+Sada Cruzeiro | 24 | 8 | 3
+Itambé Minas | 23 | 8 | 3
+Suzano | 17 | 6 | 5
+São José | 15 | 5 | 6
+Monte Carmelo | 13 | 4 | 7
+Montes Claros | 10 | 2 | 9
+Guarulhos | 9 | 3 | 8
+Norde | 8 | 2 | 9
+Goiás | 4 | 1 | 10`;
+
+export const GOLS_PREMIER_LEAGUE = `
+Erling Haaland | Manchester City | 15 | haaland.webp
+Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
+Nicolas Jackson | Aston Villa | 9
+Alysson | Aston Villa | 8
+Harvey Barnes | Newcastle | 8 | barnes.webp
+Thierno Barry | Everton | 7
+Bruno Fernandes | Manchester United | 7 | bruno.webp
+Alexander Isak | Liverpool | 7
+Oli McBurnie | Hull City | 7
+Evanilson | Bournemouth | 6`;
+
+export const GOLS_LALIGA = `
+Raphinha | Barcelona | 24
+Kylian Mbappé | Real Madrid | 17 | mbappe.webp
+Yassir Zabiri | Racing | 13
+Lamine Yamal | Barcelona | 12
+Ante Budimir | Osasuna | 10
+Fermín López | Barcelona | 10
+Roberto Fernández | Espanyol | 9
+Adrián Niño | Málaga | 9
+Lucas Boyé | Alavés | 8
+Álex Grimaldo | Atlético de Madrid | 8`;
+
+export const GOLS_BRASILEIRAO = `
+Pedro | Flamengo | 21
+Kevin Viveros | Athletico-PR | 21
+Gabriel Barbosa | Santos | 16
+Kaio Jorge | Cruzeiro | 16
+Samuel Lino | Flamengo | 14
+Renê | Vitória | 13
+Jonathan Calleri | São Paulo | 12
+Matheus Pereira | Cruzeiro | 11
+Carlos Vinícius | Grêmio | 11
+Luciano Juba | Bahia | 11`;

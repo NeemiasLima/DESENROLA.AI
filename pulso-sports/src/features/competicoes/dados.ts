@@ -1,7 +1,18 @@
-import type { Competicao } from "./tipos";
+import type { RegistroDeCompeticao } from "./tipos";
+import {
+  BRASILEIRAO,
+  FORMULA_1,
+  GOLS_BRASILEIRAO,
+  GOLS_LALIGA,
+  GOLS_PREMIER_LEAGUE,
+  LALIGA,
+  NBA,
+  PREMIER_LEAGUE,
+  SUPERLIGA,
+} from "./tabelas";
 
-/** Classificações reais, conferidas em 25/12/2026 nas fontes indicadas. */
-export const competicoes: Competicao[] = [
+/** Competições reais, conferidas em 25/12/2026 nas fontes indicadas. */
+export const competicoes: RegistroDeCompeticao[] = [
   {
     id: "premier-league",
     nome: "Premier League",
@@ -12,26 +23,13 @@ export const competicoes: Competicao[] = [
       "Vinte clubes jogam todos contra todos, em turno e returno. São 38 rodadas, de agosto a maio. Os três últimos caem para a segunda divisão.",
     imagem: "/imagens/competicoes/premier.webp",
     alt: "St James' Park lotado em Newcastle x Manchester United",
-    tabela: {
-      titulo: "Classificação após 16 rodadas",
-      unidade: "pts",
-      linhas: [
-        { nome: "Arsenal", valor: "37" },
-        { nome: "Manchester City", valor: "31" },
-        { nome: "Brighton", valor: "30" },
-        { nome: "Liverpool", valor: "29" },
-        { nome: "Leeds", valor: "27" },
-      ],
-    },
-    artilharia: [
-      { nome: "Erling Haaland", time: "Manchester City", gols: 15, foto: "haaland.webp" },
-      { nome: "Dominic Calvert-Lewin", time: "Leeds", gols: 10, foto: "calvertlewin.webp" },
-      { nome: "Nicolas Jackson", time: "Aston Villa", gols: 9 },
-      { nome: "Harvey Barnes", time: "Newcastle", gols: 8, foto: "barnes.webp" },
-      { nome: "Alysson", time: "Aston Villa", gols: 8 },
-    ],
-    atualizada: "2026-12-24",
-    fonte: { nome: "FootballTransfers (tabela) e Squawka (gols)", url: "https://www.footballtransfers.com/us/leagues-cups/national/uk/premier-league" },
+    tabela_titulo: "Classificação após a 16ª rodada",
+    linhas: PREMIER_LEAGUE,
+    zonas: "1-4 Liga dos Campeões\n5 Liga Europa\n18-20 Rebaixamento",
+    artilharia: GOLS_PREMIER_LEAGUE,
+    atualizada: "2026-12-21",
+    fonte_nome: "Wikipédia em inglês",
+    fonte_url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
   },
   {
     id: "laliga",
@@ -43,18 +41,13 @@ export const competicoes: Competicao[] = [
       "A primeira divisão da Espanha tem 20 clubes e 38 rodadas. Os três últimos são rebaixados.",
     imagem: "/imagens/competicoes/laliga.webp",
     alt: "Interior do estádio Santiago Bernabéu, em Madri",
-    tabela: {
-      titulo: "Primeiros colocados",
-      unidade: "pts",
-      linhas: [
-        { nome: "Barcelona", valor: "51" },
-        { nome: "Real Madrid", valor: "43" },
-        { nome: "Atlético de Madrid", valor: "38" },
-      ],
-    },
-    artilharia: [],
+    tabela_titulo: "Classificação após a 17ª rodada, com quatro times já com 18 jogos",
+    linhas: LALIGA,
+    zonas: "1-4 Liga dos Campeões\n5 Liga Europa\n6 Liga Conferência\n18-20 Rebaixamento",
+    artilharia: GOLS_LALIGA,
     atualizada: "2026-12-21",
-    fonte: { nome: "SoyFutbol", url: "https://www.soyfutbol.com/deportes/asi-va-la-tabla-de-laliga-barcelona-manda-real-madrid-persigue-y-atletico-no-afloja-20261220-0055.html" },
+    fonte_nome: "Wikipédia em inglês",
+    fonte_url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
   },
   {
     id: "brasileirao",
@@ -66,20 +59,13 @@ export const competicoes: Competicao[] = [
       "Desde 2003, o Brasileirão é disputado em pontos corridos. São 20 clubes e 38 rodadas, com quatro rebaixados.",
     imagem: "/imagens/competicoes/brasileirao.webp",
     alt: "Torcedores do Flamengo no Maracanã",
-    tabela: {
-      titulo: "Classificação final de 2026",
-      unidade: "pts",
-      linhas: [
-        { nome: "Flamengo", valor: "82" },
-        { nome: "Palmeiras", valor: "75" },
-        { nome: "Cruzeiro", valor: "72" },
-        { nome: "Fluminense", valor: "63" },
-        { nome: "Bahia", valor: "60" },
-      ],
-    },
-    artilharia: [],
+    tabela_titulo: "Classificação final de 2026",
+    linhas: BRASILEIRAO,
+    zonas: "1-5,16 Libertadores (o Grêmio, pela Copa do Brasil)\n6-7 Pré-Libertadores\n8-13 Sul-Americana\n17-20 Rebaixamento",
+    artilharia: GOLS_BRASILEIRAO,
     atualizada: "2026-12-02",
-    fonte: { nome: "Espaço do Povo", url: "https://espacodopovo.com.br/brasileirao-2026-tabela-jogos-37-rodada/" },
+    fonte_nome: "Wikipédia em inglês",
+    fonte_url: "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
   },
   {
     id: "formula-1",
@@ -91,20 +77,12 @@ export const competicoes: Competicao[] = [
       "O regulamento de 2026 mudou carros e motores. O DRS saiu de cena, as asas passaram a se mover e a parte elétrica subiu para 350 kW.",
     imagem: "/imagens/competicoes/f1.webp",
     alt: "Carro de Kimi Antonelli no circuito de Las Vegas, em 2026",
-    tabela: {
-      titulo: "Mundial de pilotos de 2026",
-      unidade: "pts",
-      linhas: [
-        { nome: "Kimi Antonelli", valor: "442" },
-        { nome: "Max Verstappen", valor: "341" },
-        { nome: "George Russell", valor: "294" },
-        { nome: "Lando Norris", valor: "284" },
-        { nome: "Lewis Hamilton", valor: "283" },
-      ],
-    },
-    artilharia: [],
+    tabela_titulo: "Classificação final de 2026",
+    linhas: FORMULA_1,
+    zonas: "1 Campeão",
     atualizada: "2026-12-06",
-    fonte: { nome: "Grande Prêmio", url: "https://grandepremio.com/br/f1/antonelli-na-frente-por-101-pontos-confira-classificacao-final-da-f1-2026/" },
+    fonte_nome: "Wikipédia em inglês",
+    fonte_url: "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
   },
   {
     id: "copa-feminina-2027",
@@ -116,18 +94,6 @@ export const competicoes: Competicao[] = [
       "É a primeira Copa Feminina na América do Sul. São 32 seleções e 64 jogos em Belo Horizonte, Brasília, Fortaleza, Porto Alegre, Recife, Rio de Janeiro, Salvador e São Paulo. O Maracanã recebe a abertura e a final.",
     imagem: "/imagens/competicoes/copa.webp",
     alt: "Maracanã lotado em jogo da Seleção, em 2022",
-    tabela: {
-      titulo: "Grupo A",
-      linhas: [
-        { nome: "Brasil" },
-        { nome: "Nova Zelândia" },
-        { nome: "Coreia do Norte" },
-        { nome: "Áustria ou El Salvador" },
-      ],
-    },
-    artilharia: [],
-    atualizada: "2026-12-11",
-    fonte: { nome: "CBF", url: "https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal/a/selecao-brasileira-conhece-adversarias-na-copa-do-mundo-feminina-de-2027" },
   },
   {
     id: "superliga-masculina",
@@ -139,20 +105,12 @@ export const competicoes: Competicao[] = [
       "É o campeonato brasileiro de vôlei. Doze times jogam turno e returno antes do mata-mata. Os oito melhores do primeiro turno também disputam a Copa Brasil.",
     imagem: "/imagens/competicoes/superliga.webp",
     alt: "Sada Cruzeiro em quadra, em foto de arquivo",
-    tabela: {
-      titulo: "Classificação do primeiro turno",
-      unidade: "pts",
-      linhas: [
-        { nome: "Sesi Bauru", valor: "26" },
-        { nome: "Vôlei Renata", valor: "25" },
-        { nome: "Praia Clube", valor: "24" },
-        { nome: "Sada Cruzeiro", valor: "24" },
-        { nome: "Itambé Minas", valor: "23" },
-      ],
-    },
-    artilharia: [],
+    tabela_titulo: "Classificação do primeiro turno",
+    linhas: SUPERLIGA,
+    zonas: "1-8 Vaga na Copa Brasil",
     atualizada: "2026-12-23",
-    fonte: { nome: "Terra", url: "https://www.terra.com.br/esportes/volei/superliga-masculina-sesi-bauru-fecha-turno-na-lideranca-veja-a-classificacao,9b8259c7de3d3561a7ca8eb53aaa6dd4lbnl91qi.html" },
+    fonte_nome: "No Ataque",
+    fonte_url: "https://noataque.com.br/volei/superliga-masculina-de-volei/noticia/2026/12/23/volei-a-classificacao-da-superliga-masculina-apos-o-fim-do-primeiro-turno/",
   },
   {
     id: "nba",
@@ -164,18 +122,12 @@ export const competicoes: Competicao[] = [
       "São 30 times em duas conferências. Cada um faz 82 jogos na fase regular, de outubro a abril, antes dos playoffs em melhor de sete.",
     imagem: "/imagens/estadios/warriors.webp",
     alt: "Quadra do Chase Center, em São Francisco",
-    tabela: {
-      titulo: "Conferência Oeste, vitórias e derrotas",
-      linhas: [
-        { nome: "San Antonio Spurs", valor: "26-6" },
-        { nome: "Los Angeles Lakers", valor: "23-7" },
-        { nome: "Houston Rockets", valor: "22-8" },
-        { nome: "Minnesota Timberwolves", valor: "21-10" },
-      ],
-    },
-    artilharia: [],
-    atualizada: "2026-12-25",
-    fonte: { nome: "NBA", url: "https://www.nba.com/standings" },
+    tabela_titulo: "Antes da rodada de Natal",
+    linhas: NBA,
+    zonas: "1-6 Playoffs\n7-10 Play-in",
+    atualizada: "2026-12-24",
+    fonte_nome: "Wikipédia em inglês",
+    fonte_url: "https://en.wikipedia.org/wiki/2026%E2%80%9327_NBA_season",
   },
   {
     id: "copinha",
@@ -187,6 +139,5 @@ export const competicoes: Competicao[] = [
       "A Copa São Paulo de Futebol Júnior abre o calendário do futebol brasileiro. Na edição de 2027, os 128 clubes jogam a primeira fase em 28 cidades paulistas.",
     imagem: "/imagens/noticias/palmeiras.webp",
     alt: "Jogo no Allianz Parque, em São Paulo",
-    artilharia: [],
   },
 ];

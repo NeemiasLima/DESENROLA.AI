@@ -25,7 +25,7 @@ export function ChamadaCopa() {
             {dias === null ? "\u00a0" : dias === 0 ? "O torneio já começou." : `Faltam ${dias} dias para a abertura, em 24 de junho de 2027.`}
           </p>
           <Elo href="/competicoes/copa-feminina-2027" className="botao botao-preto mt-6">
-            Tudo sobre a Copa
+            Grupos e mata-mata em 3D
           </Elo>
         </div>
         <table className="w-full text-left">

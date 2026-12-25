@@ -37,3 +37,9 @@ Notícias, categorias, jogos e resultados, competições, programação, equipe,
 - **Jogos da Premier League:** `npm run jogos` baixa a tabela e `npm run banco` leva jogos novos e placares que faltam para o banco.
 - **Conteúdo de lançamento:** fica nos arquivos `src/features/*/dados.ts`. Com o banco ligado, vale o que está no painel.
 - **Endereço, redes e crédito:** `src/config/site.ts`.
+
+## Classificação, artilharia e jogadores
+
+- **Classificação no painel:** uma linha por time, com `|` entre os campos. A linha que começa com `#` dá nome às colunas e `##` abre um grupo. O formato está explicado no próprio campo.
+- **Jogadores dos cartões:** `src/features/jogos/times.ts` liga cada time a um arquivo de `public/imagens/recortes` (460 x 560, WebP sem fundo). Time sem foto mostra o escudo. Crédito obrigatório em `src/config/fotos.ts`.
+- **Copa Feminina:** dados em `src/features/copa/dados.ts`.
