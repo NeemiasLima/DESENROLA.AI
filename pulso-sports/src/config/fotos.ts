@@ -65,6 +65,9 @@ export const FOTOS = {
   leno: { titulo: "Bernd Leno", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bernd_Leno_04012026_%281%29.jpg" },
   curry: { titulo: "Stephen Curry", autor: "El Viejas God", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Stephen_Curry_30.jpg" },
   taca: { titulo: "Taça da Copa do Mundo Feminina, 2015", autor: "joshjdss", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:England_Women%27s_Vs_USA_%2818311030520%29.jpg" },
+  geyse: { titulo: "Geyse, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0172_by_Stepro.jpg" },
+  adriana: { titulo: "Adriana, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0181_by_Stepro.jpg" },
+  ary: { titulo: "Ary Borges, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0105_by_Stepro.jpg" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });
