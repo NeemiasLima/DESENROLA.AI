@@ -68,7 +68,7 @@ function Lado({ time, fora = false }: { time: Time; fora?: boolean }) {
   return (
     <span className={`flex min-w-0 items-center gap-2 sm:gap-2.5 ${fora ? "" : "flex-row-reverse text-right"}`}>
       <Escudo time={time} emFundoClaro className="size-8 sm:size-9" />
-      <span className="min-w-0 leading-tight">{time.nome}</span>
+      <span className="min-w-0 leading-tight hyphens-auto wrap-anywhere">{time.nome}</span>
     </span>
   );
 }
