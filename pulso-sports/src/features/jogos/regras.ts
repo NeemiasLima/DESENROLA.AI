@@ -15,11 +15,11 @@ export function situacaoDe(jogo: Jogo, agora: number): Situacao {
   return agora < jogo.inicio + (DURACAO_MIN[jogo.modalidade.split(" ")[0]] ?? 115) * 60_000 ? "em andamento" : "encerrado";
 }
 
-/** O próximo jogo com destaque editorial; na falta dele, o próximo da lista. */
+/** O jogo que está rolando; depois, o próximo com destaque editorial ou o próximo da lista. */
 export function proximoJogo(jogos: Jogo[], agora: number): Jogo | undefined {
   const abertos = jogos.filter((j) => !j.aDefinir && situacaoDe(j, agora) !== "encerrado");
   const limite = (abertos[0]?.inicio ?? 0) + 6 * 3_600_000;
-  return abertos.find((j) => j.destaque && j.inicio <= limite) ?? abertos[0];
+  return abertos.find((j) => j.vivo) ?? abertos.find((j) => j.destaque && j.inicio <= limite) ?? abertos[0];
 }
 
 /** Agrupa pelo dia de Brasília, na ordem em que os jogos chegam. */

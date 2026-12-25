@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { competicoes } from "@/features/competicoes/dados";
 import { SELECOES } from "@/features/copa/dados";
 import { sql } from "@/lib/banco";
@@ -48,13 +49,16 @@ const paraTela = (j: RegistroDeJogo, id: string, modalidade = MODALIDADE[j.compe
   placar: j.placar,
 });
 
+/** Jogo que veio da ESPN e não estava na tabela gravada. */
+const criarJogo = (j: RegistroDeJogo) => paraTela(j, `${chaveDoJogo(j)}|${j.fora}`);
+
 type Registro = Omit<RegistroDeJogo, "inicio" | "placar"> & {
   id: number; inicio: Date; modalidade: string | null; placar_casa: number | null; placar_fora: number | null;
 };
 
 /** Do mais antigo ao mais distante: a temporada que está em jogo e o ano seguinte. */
-export async function listarJogos(): Promise<Jogo[]> {
-  if (!sql) return completarComResultados(jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j))));
+export const listarJogos = cache(async (): Promise<Jogo[]> => {
+  if (!sql) return completarComResultados(jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j))), criarJogo);
   const registros = await sql<Registro[]>`
     select j.id, j.competicao, c.modalidade, j.rodada, j.inicio, j.casa, j.fora, j.local, j.transmissao, j.destaque, j.selo,
            j.placar_casa, j.placar_fora, j.a_definir, j.ate::text as ate
@@ -70,8 +74,8 @@ export async function listarJogos(): Promise<Jogo[]> {
       String(id),
       modalidade ?? undefined,
     ),
-  ));
-}
+  ), criarJogo);
+});
 
 /** Recorte em dias em volta de agora, para páginas que não mostram a temporada toda. */
 export function janela(jogos: Jogo[], antes: number, depois: number): Jogo[] {

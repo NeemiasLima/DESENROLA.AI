@@ -17,7 +17,7 @@ async function lerAgora(agora: number): Promise<PartidaLida[]> {
     if (!LIGAS[j.competicao] || j.aDefinir || j.inicio > agora + HORA / 4 || j.inicio < agora - 5 * HORA) continue;
     pedidos.add(`${j.competicao}|${diaEmNovaYork(j.inicio)}`);
   }
-  const listas = await Promise.all([...pedidos].map((p) => lerPlacares(...(p.split("|") as [string, string]))));
+  const listas = await Promise.all([...pedidos].map((p) => lerPlacares(...(p.split("|") as [string, string])).catch(() => [])));
   return listas.flat().filter((p) => p.estado === "vivo" || p.estado === "fim");
 }
 
