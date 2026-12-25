@@ -19,6 +19,10 @@ export type RegistroDeCompeticao = {
   linhas?: string;
   zonas?: string;
   artilharia?: string;
+  /** "Cestinhas", "Vitórias"; sem isso, "Artilharia". */
+  artilharia_titulo?: string | null;
+  /** O que o número conta; sem isso, "gols". */
+  artilharia_medida?: string | null;
   atualizada?: string | null;
   fonte_nome?: string | null;
   fonte_url?: string | null;
@@ -30,6 +34,8 @@ export type Competicao = Pick<
 > & {
   tabela?: Classificacao;
   artilharia: Artilheiro[];
+  artilhariaTitulo: string;
+  artilhariaMedida: string;
   atualizada?: string;
   fonte?: { nome: string; url: string };
 };

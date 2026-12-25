@@ -35,7 +35,7 @@ async function principal() {
         competicoes.map((c, ordem) => ({
           id: c.id, nome: c.nome, modalidade: c.modalidade, abrangencia: c.abrangencia, resumo: c.resumo, sobre: c.sobre,
           imagem: c.imagem, alt: c.alt, tabela_titulo: c.tabela_titulo ?? null, linhas: c.linhas ?? "", zonas: c.zonas ?? "",
-          artilharia: c.artilharia ?? "", atualizada: c.atualizada ?? null, fonte_nome: c.fonte_nome ?? null, fonte_url: c.fonte_url ?? null, ordem,
+          artilharia: c.artilharia ?? "", artilharia_titulo: c.artilharia_titulo ?? null, artilharia_medida: c.artilharia_medida ?? null, atualizada: c.atualizada ?? null, fonte_nome: c.fonte_nome ?? null, fonte_url: c.fonte_url ?? null, ordem,
         })),
       )}`;
     }

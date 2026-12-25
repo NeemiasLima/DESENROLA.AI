@@ -4,6 +4,7 @@ export const navegacao: ItemNavegacao[] = [
   { rotulo: "Jogos", href: "/jogos" },
   { rotulo: "Notícias", href: "/noticias" },
   { rotulo: "Competições", href: "/competicoes" },
+  { rotulo: "Artilharia", href: "/artilharia" },
   { rotulo: "Vídeos", href: "/videos" },
   { rotulo: "Programação", href: "/programacao" },
   { rotulo: "Equipe", href: "/equipe" },

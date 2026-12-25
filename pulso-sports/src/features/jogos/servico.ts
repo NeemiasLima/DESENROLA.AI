@@ -58,7 +58,7 @@ export async function listarJogos(): Promise<Jogo[]> {
     select j.id, j.competicao, c.modalidade, j.rodada, j.inicio, j.casa, j.fora, j.local, j.transmissao, j.destaque, j.selo,
            j.placar_casa, j.placar_fora, j.a_definir, j.ate::text as ate
     from jogos j left join competicoes c on c.nome = j.competicao
-    where j.inicio between now() - interval '200 days' and now() + interval '400 days' order by j.inicio, j.id`;
+    where j.inicio between now() - interval '400 days' and now() + interval '400 days' order by j.inicio, j.id`;
   return registros.map(({ id, inicio, modalidade, placar_casa, placar_fora, ...j }) =>
     paraTela(
       {

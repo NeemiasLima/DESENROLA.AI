@@ -2,6 +2,7 @@ import type { ItemDeBusca } from "@/components/layout/Busca";
 import { Cabecalho } from "@/components/layout/Cabecalho";
 import { Movimento } from "@/components/layout/Movimento";
 import { Rodape } from "@/components/layout/Rodape";
+import { VoltarAoInicio } from "@/components/layout/VoltarAoInicio";
 import { listarCompeticoes } from "@/features/competicoes/servico";
 import { listarEquipe } from "@/features/equipe/servico";
 import { listarNoticias } from "@/features/noticias/servico";
@@ -26,6 +27,7 @@ export default async function LayoutDoSite({ children }: { children: React.React
       <Cabecalho indice={indice} />
       <main id="conteudo">{children}</main>
       <Rodape />
+      <VoltarAoInicio />
     </Movimento>
   );
 }

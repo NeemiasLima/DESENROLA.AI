@@ -113,6 +113,8 @@ export const RECURSOS: Recurso[] = [
       { nome: "linhas", rotulo: "Classificação", tipo: "area", linhas: 14, opcional: true, ajuda: "Uma linha por time, na ordem, com | entre os campos. A linha que começa com # dá nome às colunas: # Time | Pts | J. Para dividir em grupos, comece com ##: ## Grupo A." },
       { nome: "zonas", rotulo: "Zonas da classificação", tipo: "area", linhas: 4, opcional: true, ajuda: "Uma por linha, com as posições na frente. Exemplo: 1-4 Libertadores, e na linha de baixo 17-20 Rebaixamento." },
       { nome: "artilharia", rotulo: "Artilharia", tipo: "area", linhas: 6, opcional: true, ajuda: `${LISTA} Exemplo: Erling Haaland | Manchester City | 15 | haaland.webp (a foto é opcional)` },
+      { nome: "artilharia_titulo", rotulo: "Título da artilharia", tipo: "texto", opcional: true, ajuda: "Em branco, aparece Artilharia. Exemplo: Cestinhas" },
+      { nome: "artilharia_medida", rotulo: "O que o número conta", tipo: "texto", opcional: true, ajuda: "Em branco, aparece gols. Exemplo: pontos por jogo" },
       { nome: "atualizada", rotulo: "Atualizada em", tipo: "data", opcional: true },
       { nome: "fonte_nome", rotulo: "Fonte", tipo: "texto", opcional: true },
       { nome: "fonte_url", rotulo: "Link da fonte", tipo: "url", opcional: true },

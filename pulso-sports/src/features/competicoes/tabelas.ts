@@ -208,35 +208,123 @@ Goiás Vôlei | 4 | 1 | 10`;
 export const GOLS_PREMIER_LEAGUE = `
 Erling Haaland | Manchester City | 15 | haaland.webp
 Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
-Nicolas Jackson | Aston Villa | 9
+Nicolas Jackson | Aston Villa | 9 | jackson.webp
 Alysson | Aston Villa | 8
 Harvey Barnes | Newcastle | 8 | barnes.webp
 Thierno Barry | Everton | 7
 Bruno Fernandes | Manchester United | 7 | bruno.webp
-Alexander Isak | Liverpool | 7
-Oli McBurnie | Hull City | 7
+Alexander Isak | Liverpool | 7 | isak.webp
+Oli McBurnie | Hull City | 7 | mcburnie.webp
 Evanilson | Bournemouth | 6`;
 
 export const GOLS_LALIGA = `
 Raphinha | Barcelona | 24 | raphinha.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe.webp
-Yassir Zabiri | Racing | 13
-Lamine Yamal | Barcelona | 12
-Ante Budimir | Osasuna | 10
-Fermín López | Barcelona | 10
+Yassir Zabiri | Racing | 13 | zabiri.webp
+Lamine Yamal | Barcelona | 12 | yamal.webp
+Ante Budimir | Osasuna | 10 | budimir.webp
+Fermín López | Barcelona | 10 | fermin.webp
 Roberto Fernández | Espanyol | 9
 Adrián Niño | Málaga | 9
-Lucas Boyé | Alavés | 8
-Álex Grimaldo | Atlético de Madrid | 8`;
+Lucas Boyé | Alavés | 8 | boye.webp
+Álex Grimaldo | Atlético de Madrid | 8 | grimaldo.webp`;
 
 export const GOLS_BRASILEIRAO = `
-Pedro | Flamengo | 21
-Kevin Viveros | Athletico-PR | 21
-Gabriel Barbosa | Santos | 16
+Pedro | Flamengo | 21 | pedro.webp
+Kevin Viveros | Athletico-PR | 21 | viveros.webp
+Gabriel Barbosa | Santos | 16 | gabigol.webp
 Kaio Jorge | Cruzeiro | 16
-Samuel Lino | Flamengo | 14
-Renê | Vitória | 13
-Jonathan Calleri | São Paulo | 12
-Matheus Pereira | Cruzeiro | 11
-Carlos Vinícius | Grêmio | 11
+Samuel Lino | Flamengo | 14 | samuellino.webp
+Renê | Vitória | 13 | rene.webp
+Jonathan Calleri | São Paulo | 12 | calleri.webp
+Matheus Pereira | Cruzeiro | 11 | matheuspereira.webp
+Carlos Vinícius | Grêmio | 11 | carlosvinicius.webp
 Luciano Juba | Bahia | 11`;
+
+export const GOLS_CHAMPIONS = `
+Kylian Mbappé | Real Madrid | 8 | mbappe.webp
+Anastasios Douvikas | Como | 6 | douvikas.webp
+Erling Haaland | Manchester City | 6 | haaland.webp
+Luis Suárez | Sporting | 6 | suarez.webp
+Nicolò Tresoldi | Club Brugge | 6
+Raphinha | Barcelona | 5 | raphinha.webp
+Serhou Guirassy | Borussia Dortmund | 5 | guirassy.webp
+Donyell Malen | Roma | 5 | malen.webp
+Ousmane Dembélé | PSG | 4 | dembele.webp
+Harry Kane | Bayern | 4 | kane.webp`;
+
+export const CESTINHAS_NBA = `
+Luka Dončić | Lakers | 36.0 | doncic.webp
+Victor Wembanyama | Spurs | 31.6 | wembanyama.webp
+Shai Gilgeous-Alexander | Thunder | 30.5 | sga.webp
+Jayson Tatum | Celtics | 27.7 | tatum.webp
+Giannis Antetokounmpo | Heat | 27.4 | giannis.webp
+Cooper Flagg | Mavericks | 27.1 | flagg.webp
+Devin Booker | Suns | 26.5 | booker.webp
+Jamal Murray | Nuggets | 26.1 | murray.webp
+Jalen Brunson | Knicks | 25.5 | brunson.webp
+Austin Reaves | Lakers | 25.1 | reaves.webp`;
+
+export const VITORIAS_F1 = `
+Kimi Antonelli | Mercedes | 10 | antonelli.webp
+Max Verstappen | Red Bull | 5 | verstappen.webp
+George Russell | Mercedes | 3 | russell.webp
+Lando Norris | McLaren | 3 | norris.webp
+Lewis Hamilton | Ferrari | 1 | hamilton.webp
+Charles Leclerc | Ferrari | 1 | leclerc.webp`;
+
+export const PONTOS_SUPERLIGA = `
+Douglas Souza | Vôlei Renata | 149 | douglas.webp
+Oppenkoski | Sada Cruzeiro | 119
+Bruno Lima | Vôlei Renata | 117 | brunolima.webp`;
+
+export const GOLS_COPINHA = `
+Jhuan Nunes | Bragantino | 6
+Paulinho | São Paulo | 6`;
+
+export const GOLS_COPA_FEMININA = `
+Hinata Miyazawa | Japão | 5 | miyazawa.webp
+Kadidiatou Diani | França | 4 | diani.webp
+Jill Roord | Países Baixos | 4 | roord.webp
+Alexandra Popp | Alemanha | 4 | popp.webp
+Amanda Ilestedt | Suécia | 4 | ilestedt.webp`;
+
+export const GOLS_PAULISTA = `
+Robson | Novorizontino | 7
+Flaco López | Palmeiras | 6 | flaco.webp
+Rômulo | Novorizontino | 5 | romulo.webp
+Jonathan Calleri | São Paulo | 5 | calleri.webp
+Carlão | Noroeste | 4
+Gabriel Barbosa | Santos | 4 | gabigol.webp
+Gabriel Poveda | Primavera | 4`;
+
+export const GOLS_CARIOCA = `
+Pedro | Flamengo | 6 | pedro.webp
+Patryck Ferreira | Bangu | 6
+Kevin Serna | Fluminense | 5
+Léo Rafael | Nova Iguaçu | 5`;
+
+export const GOLS_MINEIRO = `
+Kaio Jorge | Cruzeiro | 7
+Gabriel Rossetto | North | 5
+Gabriel Moysés | URT | 5`;
+
+export const GOLS_GAUCHO = `
+Wellisson | Avenida | 6
+Fabinho Polhão | Monsoon | 6`;
+
+export const GOLS_PARANAENSE = `
+Chiqueti | Athletico-PR | 5
+Bruno Santos | Londrina | 5
+Lucas Alves | Foz do Iguaçu | 5`;
+
+export const GOLS_BAIANO = `
+Tiago Recife | Jequié | 7`;
+
+export const GOLS_CEARENSE = `
+Vina | Ceará | 6 | vina.webp
+Felipe Hulk | Maranguape | 5
+Bareiro | Fortaleza | 4`;
+
+export const GOLS_GOIANO = `
+Dellatorre | Vila Nova | 7`;

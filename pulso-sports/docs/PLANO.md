@@ -69,7 +69,7 @@ Cada pasta de `features` tem tipos, dados de lançamento, `servico.ts` (só no s
 
 ### Rotas
 
-`/`, `/noticias`, `/noticias/[slug]`, `/categorias/[categoria]`, `/jogos`, `/competicoes`, `/competicoes/[id]`, `/programacao`, `/equipe`, `/videos`, `/sobre`, `/contato`, `/creditos`, `/admin`, `/api/contato` e `/midia/[id]`.
+`/`, `/noticias`, `/noticias/[slug]`, `/categorias/[categoria]`, `/jogos`, `/competicoes`, `/competicoes/[id]`, `/artilharia`, `/programacao`, `/equipe`, `/videos`, `/sobre`, `/contato`, `/creditos`, `/admin`, `/api/contato` e `/midia/[id]`.
 
 As páginas públicas são estáticas, refeitas a cada 5 minutos e sempre que o painel salva.
 
@@ -93,6 +93,9 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 - **Data prevista:** jogo sem dia e hora confirmados aparece como "A definir". Isso vale para rodadas que a liga ainda não detalhou.
 - **Superliga e Copinha:** 132 e 192 jogos, em `superliga-2026-27.json` e `copinha-2027.json`, copiados do Flashscore em 25/12/2026. Não têm atualização automática: coloque os placares pelo painel. Seis grupos da Copinha estão sem cidade confirmada e aparecem como "Estado de São Paulo".
 - **Escudos:** todos os clubes de todos os torneios têm o seu, em `public/imagens/escudos`. Os 119 da Copinha, da Superliga e da Champions vieram do Flashscore, com 100 px. São marcas dos clubes e servem só para identificar cada time.
+- **Estaduais:** Paulista, Carioca, Mineiro, Gaúcho, Paranaense, Baiano, Cearense e Goiano, os que reúnem todos os clubes da Série A de 2027. São 346 jogos da primeira fase em `estaduais-2027.json`, copiados do Flashscore em 25/12/2026.
+- **Resultados de 2026:** 686 jogos do Brasileirão e dos estaduais em `resultados-2026.json`. O Brasileirão tem 311 dos 380: faltam jogos das primeiras rodadas.
+- **Artilharia:** `tabelas.ts`, uma lista por competição. Quem não tem foto de uso livre aparece com a camisa do time; para trocar, coloque o arquivo em `public/imagens/jogadores` e o nome dele no fim da linha.
 - **Datas sem confronto:** mata-mata da Champions e da Copinha, Fórmula 1 de 2027 e Premier League 2027/28 ficam em `src/features/competicoes/datas.ts`.
 - **Próxima temporada:** a Premier League 2027/28 vai de 13/08/2027 a 21/05/2028, sem jogos sorteados. As tabelas costumam sair em junho. Aí basta trocar os códigos no começo de `scripts/sincronizar-jogos.mjs`.
 - **Classificações:** completas, em `src/features/competicoes/tabelas.ts`, no mesmo formato de texto usado no painel.

@@ -12,7 +12,7 @@ import type { Jogo } from "./tipos";
 
 const TODOS = "Todos";
 /** Ordem dos filtros; campeonato fora da lista entra no fim. */
-const ORDEM = ["Brasileirão", "Premier League", "LaLiga", "Champions League", "NBA", "Copa Feminina 2027", "Superliga", "Copinha"];
+const ORDEM = ["Brasileirão", "Premier League", "LaLiga", "Champions League", "NBA", "Copa Feminina 2027", "Paulista", "Carioca", "Mineiro", "Gaúcho", "Paranaense", "Baiano", "Cearense", "Goiano", "Copinha", "Superliga"];
 const lugar = (nome: string) => (ORDEM.indexOf(nome) + ORDEM.length + 1) % (ORDEM.length + 1);
 type Vista = "proximos" | "resultados";
 
@@ -118,7 +118,7 @@ export function Calendario({ pacote }: { pacote: Pacote }) {
         )}
         <p className="mt-5 text-sm text-cinza-escuro">
           Horários de Brasília. Jogo com horário a definir aparece na data prevista e pode mudar de dia. Tabelas:
-          fixturedownload.com e CBF. Escudos são marcas dos clubes e das ligas.
+          fixturedownload.com, CBF e Flashscore. Escudos são marcas dos clubes e das ligas.
         </p>
       </div>
     </section>

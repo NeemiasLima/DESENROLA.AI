@@ -53,6 +53,8 @@ export const montarCompeticao = (r: RegistroDeCompeticao): Competicao => ({
   alt: r.alt,
   tabela: lerClassificacao(r.tabela_titulo ?? "Classificação", r.linhas ?? "", r.zonas ?? ""),
   artilharia: linhas(r.artilharia ?? "").map(([nome, time = "", gols, foto]) => ({ nome, time, gols: Number(gols) || 0, foto })),
+  artilhariaTitulo: r.artilharia_titulo || "Artilharia",
+  artilhariaMedida: r.artilharia_medida || "gols",
   atualizada: r.atualizada ?? undefined,
   fonte: r.fonte_nome && r.fonte_url ? { nome: r.fonte_nome, url: r.fonte_url } : undefined,
 });

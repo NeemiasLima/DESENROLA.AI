@@ -14,6 +14,14 @@ const COR_DA_LIGA: Record<string, string> = {
   LaLiga: "#ef4444",
   NBA: "#3b82f6",
   Copinha: "#22c55e",
+  Paulista: "#dc2626",
+  Carioca: "#0ea5e9",
+  Mineiro: "#a16207",
+  "Gaúcho": "#15803d",
+  Paranaense: "#0891b2",
+  Baiano: "#2563eb",
+  Cearense: "#ea580c",
+  Goiano: "#65a30d",
 };
 
 /** Onde fica o clarão: no meio da área dos jogadores. */

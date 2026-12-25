@@ -2,7 +2,7 @@ import { Elo } from "@/components/ui/Elo";
 import { site } from "@/config/site";
 import { Abertura } from "@/features/abertura/Abertura";
 import { Cortina } from "@/features/abertura/Cortina";
-import { Artilheiros } from "@/features/artilharia/Artilheiros";
+import { ArtilhariaPorLiga } from "@/features/artilharia/ArtilhariaPorLiga";
 import { ChamadaCopa } from "@/features/chamada/ChamadaCopa";
 import { Competicoes } from "@/features/competicoes/Competicoes";
 import { listarCompeticoes } from "@/features/competicoes/servico";
@@ -30,7 +30,7 @@ export default async function PaginaInicial() {
   ]);
   // A página inicial leva só os últimos resultados e os próximos dois meses.
   const pacote = empacotar(janela(jogos, 4, 60));
-  const comGols = competicoes.find((c) => c.artilharia.length > 1);
+  const comArtilharia = competicoes.filter((c) => c.artilharia.length > 0);
 
   const dadosEstruturados = {
     "@context": "https://schema.org",
@@ -48,15 +48,15 @@ export default async function PaginaInicial() {
       <FaixaDePlacar pacote={pacote} />
       <Noticias noticias={noticias} />
       <Jogos pacote={pacote} />
-      {comGols && (
+      {comArtilharia.length > 0 && (
         <section aria-labelledby="titulo-artilheiros" className="textura">
           <div className="secao conteiner">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="titulo-artilheiros" className="titulo-secao">Artilheiros</h2>
-              <Elo href={`/competicoes/${comGols.id}`} className="botao botao-escuro mb-2">{comGols.nome}</Elo>
+              <Elo href="/artilharia" className="botao botao-escuro mb-2">Artilharia completa</Elo>
             </div>
             <div className="mt-7">
-              <Artilheiros competicao={comGols} />
+              <ArtilhariaPorLiga competicoes={comArtilharia} />
             </div>
           </div>
         </section>

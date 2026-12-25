@@ -4,7 +4,7 @@ import type { Time } from "./tipos";
 /** O azul do Tottenham some no fundo escuro: ali vale a versão branca oficial. */
 const EM_BRANCO = new Set(["tottenham-hotspur.webp"]);
 /** Letras escuras que somem no fundo preto: ganham um contorno claro. */
-const COM_CONTORNO = new Set(["meia-noite.webp", "volei-praia.webp", "volei-sao-jose.webp"]);
+const COM_CONTORNO = new Set(["meia-noite.webp", "volei-praia.webp", "volei-sao-jose.webp", "maringa.webp", "galo-maringa.webp", "goiatuba.webp"]);
 
 export function Escudo({ time, className = "", emFundoClaro = false }: { time: Time; className?: string; emFundoClaro?: boolean }) {
   if (!time.escudo) {

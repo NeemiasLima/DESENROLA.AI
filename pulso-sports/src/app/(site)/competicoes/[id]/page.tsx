@@ -69,9 +69,9 @@ export default async function PaginaDaCompeticao({ params }: Props) {
             <Datas agenda={AGENDA[c.id]} />
           </div>
         )}
-        {c.artilharia.length > 1 && (
+        {c.artilharia.length > 0 && (
           <div className="conteiner pb-14">
-            <h2 className="titulo-secao text-[clamp(2rem,3.6vw,3.25rem)]!">Artilharia</h2>
+            <h2 className="titulo-secao text-[clamp(2rem,3.6vw,3.25rem)]!">{c.artilhariaTitulo}</h2>
             <div className="mt-6">
               <Artilheiros competicao={c} />
             </div>

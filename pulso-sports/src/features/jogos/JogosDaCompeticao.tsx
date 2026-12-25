@@ -16,13 +16,14 @@ export function JogosDaCompeticao({ pacote }: { pacote: Pacote }) {
   const jogos = abrir(pacote);
   const temRodadas = jogos.some((j) => j.rodada);
   const proximos = jogos.filter((j) => !j.placar && !j.aDefinir && situacaoDe(j, base) !== "encerrado").slice(0, temRodadas ? 5 : 10);
-  const resultados = temRodadas ? [] : jogos.filter((j) => j.placar).slice(-10).reverse();
+  // Com rodadas, sobram aqui só os resultados da edição anterior.
+  const resultados = jogos.filter((j) => j.placar && !(temRodadas && j.rodada)).slice(-8).reverse();
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-14">
       {[
         { titulo: "Próximos jogos", lista: proximos },
-        { titulo: "Resultados", lista: resultados },
+        { titulo: temRodadas ? "Últimos resultados de 2026" : "Resultados", lista: resultados },
       ].map(({ titulo, lista }) => {
         const dias = [...new Set(lista.map((j) => emBrasilia(j.inicio).dia))];
         return (

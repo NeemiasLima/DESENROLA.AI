@@ -63,6 +63,8 @@ create table if not exists competicoes (
 
 -- Bancos criados antes da classificação completa.
 alter table competicoes add column if not exists zonas text not null default '';
+alter table competicoes add column if not exists artilharia_titulo text;
+alter table competicoes add column if not exists artilharia_medida text;
 
 create table if not exists noticias (
   id serial primary key,
