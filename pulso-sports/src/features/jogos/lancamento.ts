@@ -1,7 +1,9 @@
 import { JOGOS_DE_GRUPO, SEDES, SELECOES } from "../copa/dados";
 import brasileirao from "./brasileirao-2027.json";
-import { cadastro, complementos } from "./cadastro";
+import { complementos } from "./cadastro";
 import calendario from "./calendario.json";
+import copinha from "./copinha-2027.json";
+import superliga from "./superliga-2026-27.json";
 import type { RegistroDeJogo } from "./tipos";
 
 /** Identidade de um jogo de liga: não muda quando a data é remarcada. */
@@ -21,6 +23,8 @@ const daCopa = (): RegistroDeJogo[] =>
     local: `${SEDES[j.sede].estadio}, ${SEDES[j.sede].cidade}`,
   }));
 
+const de = (competicao: string, jogos: Omit<RegistroDeJogo, "competicao">[]): RegistroDeJogo[] => jogos.map((j) => ({ competicao, ...j }));
+
 /** Tabela básica da CBF: a rodada tem um intervalo de datas, ainda sem hora. */
 const doBrasileirao = (): RegistroDeJogo[] =>
   brasileirao.rodadas.flatMap(({ rodada, de, ate, jogos }) =>
@@ -35,10 +39,10 @@ const doBrasileirao = (): RegistroDeJogo[] =>
     })),
   );
 
-/** Conteúdo de lançamento: tabelas das ligas e cadastro manual. */
+/** Conteúdo de lançamento: as tabelas de todas as competições, com os complementos editoriais. */
 export function jogosDeLancamento(): RegistroDeJogo[] {
   const porChave = new Map<string, RegistroDeJogo>();
-  for (const j of [...(calendario.jogos as RegistroDeJogo[]), ...doBrasileirao(), ...daCopa(), ...cadastro]) {
+  for (const j of [...(calendario.jogos as RegistroDeJogo[]), ...doBrasileirao(), ...daCopa(), ...de("Superliga", superliga.jogos), ...de("Copinha", copinha.jogos)]) {
     porChave.set(chaveDoJogo(j), { ...j, ...complementos[`${j.casa}|${j.inicio.slice(0, 10)}`] });
   }
   return [...porChave.values()].sort((a, b) => a.inicio.localeCompare(b.inicio));

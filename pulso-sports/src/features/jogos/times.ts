@@ -149,8 +149,4 @@ export const TIMES: Record<string, Time> = {
   Suzano: { nome: "Suzano", cor: "#a80f2a" },
   "São José": { nome: "São José", cor: "#1c5fa8" },
   Praia: { nome: "Praia", cor: "#8a7400" },
-
-  // Copinha
-  "Cerrado-GO": { nome: "Cerrado-GO", cor: "#4a4a4a" },
-  "Olímpica de Itabaiana-SE": { nome: "Olímpica-SE", cor: "#4a4a4a" },
 };

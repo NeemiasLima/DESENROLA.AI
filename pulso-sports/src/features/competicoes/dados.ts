@@ -118,9 +118,9 @@ export const competicoes: RegistroDeCompeticao[] = [
     nome: "Superliga",
     modalidade: "Vôlei masculino",
     abrangencia: "Nacional",
-    resumo: "Fim do primeiro turno. A competição volta em janeiro.",
+    resumo: "Fim do primeiro turno. O returno começa em 11 de janeiro.",
     sobre:
-      "É o campeonato brasileiro de vôlei. Doze times jogam turno e returno antes do mata-mata. Os oito melhores do primeiro turno também disputam a Copa Brasil.",
+      "É o campeonato brasileiro de vôlei. Doze times jogam turno e returno, até 2 de abril, antes do mata-mata. Os oito melhores do primeiro turno também disputam a Copa Brasil.",
     imagem: "/imagens/competicoes/superliga.webp",
     alt: "Sada Cruzeiro em quadra, em foto de arquivo",
     tabela_titulo: "Classificação do primeiro turno",
@@ -154,7 +154,7 @@ export const competicoes: RegistroDeCompeticao[] = [
     abrangencia: "Nacional",
     resumo: "128 clubes a partir de 2 de janeiro, no interior de São Paulo.",
     sobre:
-      "A Copa São Paulo de Futebol Júnior abre o calendário do futebol brasileiro. Na edição de 2027, os 128 clubes jogam a primeira fase em 28 cidades paulistas.",
+      "A Copa São Paulo de Futebol Júnior abre o calendário do futebol brasileiro. Na edição de 2027, os 128 clubes jogam a primeira fase em 28 cidades paulistas, e os dois melhores de cada um dos 32 grupos avançam. A final é em 25 de janeiro, no Pacaembu.",
     imagem: "/imagens/noticias/palmeiras.webp",
     alt: "Jogo no Allianz Parque, em São Paulo",
   },

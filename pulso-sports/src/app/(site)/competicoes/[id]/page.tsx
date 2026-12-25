@@ -7,6 +7,8 @@ import { CaminhoDaSelecao } from "@/features/copa/CaminhoDaSelecao";
 import { ComoFunciona } from "@/features/copa/ComoFunciona";
 import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
+import { AGENDA } from "@/features/competicoes/datas";
+import { Datas } from "@/features/competicoes/Datas";
 import { Tabela } from "@/features/competicoes/Tabela";
 import { JogosDaCompeticao } from "@/features/jogos/JogosDaCompeticao";
 import { empacotar } from "@/features/jogos/pacote";
@@ -61,6 +63,11 @@ export default async function PaginaDaCompeticao({ params }: Props) {
             </>
           )}
         </div>
+        {AGENDA[c.id] && (
+          <div className="conteiner pb-14">
+            <Datas agenda={AGENDA[c.id]} />
+          </div>
+        )}
         {c.artilharia.length > 1 && (
           <div className="conteiner pb-14">
             <h2 className="titulo-secao text-[clamp(2rem,3.6vw,3.25rem)]!">Artilharia</h2>
