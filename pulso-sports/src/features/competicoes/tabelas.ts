@@ -213,21 +213,21 @@ Alysson | Aston Villa | 8
 Harvey Barnes | Newcastle | 8 | barnes-clube.webp
 Thierno Barry | Everton | 7
 Bruno Fernandes | Manchester United | 7 | bruno.webp
-Alexander Isak | Liverpool | 7 | isak-26.webp
+Alexander Isak | Liverpool | 7 | isak-2026.webp
 Oli McBurnie | Hull City | 7 | mcburnie.webp
 Evanilson | Bournemouth | 6 | evanilson-clube.webp`;
 
 export const GOLS_LALIGA = `
 Raphinha | Barcelona | 24 | raphinha-26.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe-26.webp
-Yassir Zabiri | Racing | 13 | zabiri.webp
+Yassir Zabiri | Racing | 13 | zabiri-2026.webp
 Lamine Yamal | Barcelona | 12 | yamal-clube.webp
-Ante Budimir | Osasuna | 10 | budimir.webp
-Fermín López | Barcelona | 10 | fermin.webp
+Ante Budimir | Osasuna | 10 | budimir-2026.webp
+Fermín López | Barcelona | 10 | fermin-2026.webp
 Roberto Fernández | Espanyol | 9
 Adrián Niño | Málaga | 9
 Lucas Boyé | Alavés | 8 | boye-rosto.webp
-Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-26.webp`;
+Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-2026.webp`;
 
 export const GOLS_BRASILEIRAO = `
 Pedro | Flamengo | 21 | pedro-2026.webp
@@ -245,7 +245,7 @@ export const GOLS_CHAMPIONS = `
 Kylian Mbappé | Real Madrid | 8 | mbappe-26.webp
 Anastasios Douvikas | Como | 6 | douvikas-rosto.webp
 Erling Haaland | Manchester City | 6 | haaland.webp
-Luis Suárez | Sporting | 6 | suarez.webp
+Luis Suárez | Sporting | 6 | suarez-2026.webp
 Nicolò Tresoldi | Club Brugge | 6
 Raphinha | Barcelona | 5 | raphinha-26.webp
 Serhou Guirassy | Borussia Dortmund | 5 | guirassy-26.webp
@@ -417,7 +417,7 @@ Ismaïla Sarr | Senegal | 4 | sarr-26.webp`;
 
 /** Fotos de quem pode entrar nas listas automáticas. Sem número: não aparece em nenhuma tabela. */
 export const OUTRAS_FOTOS = `
-Morgan Rogers | Chelsea | | rogers-26.webp
+Morgan Rogers | Chelsea | | rogers-2026.webp
 Vinícius Júnior | Real Madrid | | vinijr-26.webp
 Mikel Oyarzabal | Real Sociedad | | oyarzabal-26.webp
 Jude Bellingham | Real Madrid | | bellingham-26.webp
