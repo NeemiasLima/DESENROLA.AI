@@ -181,6 +181,14 @@ export const FOTOS = {
   artilharia_russell: { titulo: "George Russell, na Mercedes", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/russell-2026.webp" },
   artilharia_norris: { titulo: "Lando Norris, na McLaren", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/norris-2026.webp" },
   artilharia_doncic: { titulo: "Luka Dončić, nos Lakers", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/doncic-2026.webp" },
+  artilharia_alysson: { titulo: "Alysson, Aston Villa", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/alysson-2026.webp" },
+  artilharia_roberto: { titulo: "Roberto Fernández, Espanyol", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/roberto-2026.webp" },
+  artilharia_nino: { titulo: "Adrián Niño, Málaga", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/nino-2026.webp" },
+  artilharia_mikautadze: { titulo: "Georges Mikautadze, Villarreal", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/mikautadze-2026.webp" },
+  artilharia_tresoldi: { titulo: "Nicolò Tresoldi, Club Brugge", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/tresoldi-2026.webp" },
+  artilharia_batrakov: { titulo: "Alexey Batrakov, Galatasaray", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/batrakov-2026.webp" },
+  artilharia_quinones: { titulo: "Julián Quiñones, México", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/quinones-2026.webp" },
+  artilharia_barry: { titulo: "Thierno Barry, Everton", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/barry-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

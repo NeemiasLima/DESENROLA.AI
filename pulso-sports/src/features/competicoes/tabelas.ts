@@ -209,9 +209,9 @@ export const GOLS_PREMIER_LEAGUE = `
 Erling Haaland | Manchester City | 15 | haaland-2026.webp
 Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
 Nicolas Jackson | Aston Villa | 9 | jackson.webp
-Alysson | Aston Villa | 8
+Alysson | Aston Villa | 8 | alysson-2026.webp
 Harvey Barnes | Newcastle | 8 | barnes-clube.webp
-Thierno Barry | Everton | 7
+Thierno Barry | Everton | 7 | barry-2026.webp
 Bruno Fernandes | Manchester United | 7 | bruno.webp
 Alexander Isak | Liverpool | 7 | isak-2026.webp
 Oli McBurnie | Hull City | 7 | mcburnie.webp
@@ -224,8 +224,8 @@ Yassir Zabiri | Racing | 13 | zabiri-2026.webp
 Lamine Yamal | Barcelona | 12 | yamal-clube.webp
 Ante Budimir | Osasuna | 10 | budimir-2026.webp
 Fermín López | Barcelona | 10 | fermin-2026.webp
-Roberto Fernández | Espanyol | 9
-Adrián Niño | Málaga | 9
+Roberto Fernández | Espanyol | 9 | roberto-2026.webp
+Adrián Niño | Málaga | 9 | nino-2026.webp
 Lucas Boyé | Alavés | 8 | boye-rosto.webp
 Álex Grimaldo | Atlético de Madrid | 8 | grimaldo-2026.webp`;
 
@@ -246,7 +246,7 @@ Kylian Mbappé | Real Madrid | 8 | mbappe-26.webp
 Anastasios Douvikas | Como | 6 | douvikas-2026.webp
 Erling Haaland | Manchester City | 6 | haaland-2026.webp
 Luis Suárez | Sporting | 6 | suarez-2026.webp
-Nicolò Tresoldi | Club Brugge | 6
+Nicolò Tresoldi | Club Brugge | 6 | tresoldi-2026.webp
 Raphinha | Barcelona | 5 | raphinha-26.webp
 Serhou Guirassy | Borussia Dortmund | 5 | guirassy-2026.webp
 Donyell Malen | Roma | 5 | malen-2026.webp
@@ -412,7 +412,7 @@ Ousmane Dembélé | França | 6 | dembele-franca.webp
 Harry Kane | Inglaterra | 6 | kane-inglaterra.webp
 Mikel Oyarzabal | Espanha | 5 | oyarzabal-26.webp
 Vinícius Júnior | Brasil | 4 | vinijr-26.webp
-Julián Quiñones | México | 4
+Julián Quiñones | México | 4 | quinones-2026.webp
 Ismaïla Sarr | Senegal | 4 | sarr-26.webp`;
 
 /** Fotos de quem pode entrar nas listas automáticas. Sem número: não aparece em nenhuma tabela. */
@@ -421,4 +421,6 @@ Morgan Rogers | Chelsea | | rogers-2026.webp
 Vinícius Júnior | Real Madrid | | vinijr-26.webp
 Mikel Oyarzabal | Real Sociedad | | oyarzabal-26.webp
 Jude Bellingham | Real Madrid | | bellingham-26.webp
-Ismaïla Sarr | Crystal Palace | | sarr-26.webp`;
+Ismaïla Sarr | Crystal Palace | | sarr-26.webp
+Georges Mikautadze | Villarreal | | mikautadze-2026.webp
+Alexey Batrakov | Galatasaray | | batrakov-2026.webp`;
