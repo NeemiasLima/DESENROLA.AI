@@ -168,6 +168,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Miroslav Klose, 5 gols", craque: "Zinedine Zidane",
     brasil: "Parou nas quartas, contra a França",
     texto: "Zidane abriu o placar e foi expulso na prorrogação, por uma cabeçada em Materazzi. A Itália acertou as cinco cobranças.",
+    foto: { credito: "historiaM2006", arquivo: "m2006", legenda: "A Itália ergue a taça em Berlim" },
   },
   {
     ano: 2010, sede: "África do Sul", datas: "11 de junho a 11 de julho", podio: ["es", "nl", "de", "uy"],
@@ -176,6 +177,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Müller, Villa, Sneijder e Forlán, 5 gols", craque: "Diego Forlán",
     brasil: "Parou nas quartas, contra os Países Baixos",
     texto: "Na primeira Copa na África, a Espanha perdeu a estreia para a Suíça e venceu todo o mata-mata por 1 a 0. Iniesta decidiu aos 116 minutos.",
+    foto: { credito: "historiaM2010", arquivo: "m2010", legenda: "A Espanha ergue a taça em Joanesburgo" },
   },
   {
     ano: 2014, sede: "Brasil", datas: "12 de junho a 13 de julho", podio: ["de", "ar", "nl", "br"],
@@ -184,6 +186,7 @@ const EDICOES: Edicao[] = [
     artilheira: "James Rodríguez, 6 gols", craque: "Lionel Messi",
     brasil: "Quarto lugar, depois do 7 a 1 na semifinal",
     texto: "Götze saiu do banco e marcou aos 113 minutos. Na semifinal, em Belo Horizonte, a Alemanha tinha feito 7 a 1 no Brasil.",
+    foto: { credito: "historiaM2014", arquivo: "m2014", legenda: "A Alemanha ergue a taça no Maracanã" },
   },
   {
     ano: 2018, sede: "Rússia", datas: "14 de junho a 15 de julho", podio: ["fr", "hr", "be", "gb-eng"],
@@ -192,6 +195,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Harry Kane, 6 gols", craque: "Luka Modrić",
     brasil: "Parou nas quartas, contra a Bélgica",
     texto: "Aos 19 anos, Mbappé foi o primeiro adolescente a marcar numa final desde Pelé, em 1958. Vinte anos depois do primeiro, veio o segundo título francês.",
+    foto: { credito: "historiaM2018", arquivo: "m2018", legenda: "A França ergue a taça em Moscou" },
   },
   {
     ano: 2022, sede: "Catar", datas: "20 de novembro a 18 de dezembro", podio: ["ar", "fr", "hr", "ma"],
@@ -200,6 +204,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Kylian Mbappé, 8 gols", craque: "Lionel Messi",
     brasil: "Parou nas quartas, nos pênaltis, contra a Croácia",
     texto: "Messi marcou duas vezes, Mbappé buscou o empate duas vezes, e a taça saiu nos pênaltis. Foi a primeira Copa disputada no fim do ano.",
+    foto: { credito: "historiaM2022", arquivo: "m2022", legenda: "A Argentina ergue a taça no Catar" },
   },
   {
     ano: 2026, sede: "Estados Unidos, México e Canadá", datas: "11 de junho a 19 de julho", podio: ["es", "ar", "gb-eng", "fr"],
@@ -208,6 +213,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Kylian Mbappé, 10 gols", craque: "Rodri",
     brasil: "Caiu nas oitavas, contra a Noruega",
     texto: "A primeira Copa com 48 seleções teve 104 jogos em três países. Ferran Torres marcou o gol do título aos 106 minutos.",
+    foto: { credito: "historiaM2026", arquivo: "m2026", legenda: "A Espanha ergue a taça em Nova Jersey" },
   },
 ];
 
@@ -216,8 +222,8 @@ export const COPA_MASCULINA: Copa = {
   selecoes: SELECAO,
   edicoes: EDICOES,
   chamada: "Vinte e três edições, oito campeãs.",
-  taca: { src: "/imagens/copa-taca-masculina.webp", largura: 327, altura: 792 },
-  notaDaTaca: "Até 1970, o troféu era a Jules Rimet; o de hoje estreou em 1974.",
+  taca: { nome: "Taça atual", periodo: "desde 1974", src: "/imagens/copa-taca-masculina.webp", largura: 327, altura: 792 },
+  tacaAntiga: { ate: 1970, nome: "Jules Rimet", periodo: "de 1930 a 1970", src: "/imagens/copa-taca-rimet.webp", largura: 360, altura: 837 },
   campeas: ["gb-eng", "fr", "ar", "de", "br", "it", "uy", "es"],
   recordes: [
     { numero: "5", texto: "títulos do Brasil, o único que jogou todas as Copas" },

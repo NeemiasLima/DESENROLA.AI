@@ -26,7 +26,7 @@ export function HistoriaDaCopa({ copa }: { copa: Copa }) {
       <section aria-labelledby="titulo-podio" className="textura overflow-clip border-t border-branco/12">
         <div className="conteiner py-14">
           <h2 id="titulo-podio" className={TITULO}>Quem já levantou a taça</h2>
-          <p className="mt-3 max-w-[60ch] text-branco/85">Uma taça para cada título. Arraste para girar o pódio. {copa.notaDaTaca}</p>
+          <p className="mt-3 max-w-[60ch] text-branco/85">{copa.tacaAntiga ? "Quantas vezes cada seleção ergueu cada taça." : "A altura mostra quantas vezes cada seleção foi campeã."} Arraste para girar o pódio.</p>
           <PodioEm3D copa={copa} />
         </div>
       </section>

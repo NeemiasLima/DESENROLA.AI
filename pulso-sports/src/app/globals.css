@@ -697,13 +697,6 @@ dialog[open] {
     --c: min(8.25rem, 9.6vw);
     height: calc(var(--c) * 5.2);
   }
-  .podio-largo .bloco-tacas {
-    height: calc(var(--c) * 0.95);
-    gap: 0;
-  }
-  .podio-largo .bloco-tacas img + img {
-    margin-left: calc(var(--c) * -0.08);
-  }
   .podio-balanco,
   .podio-mundo {
     position: absolute;
@@ -779,21 +772,35 @@ dialog[open] {
   }
   .bloco-tacas {
     position: absolute;
-    left: -20%;
-    right: -20%;
+    left: 0;
+    right: 0;
     bottom: 100%;
-    height: calc(var(--c) * 1.25);
     display: flex;
     justify-content: center;
-    gap: calc(var(--c) * 0.02);
+    align-items: flex-end;
+    gap: calc(var(--c) * 0.06);
+    padding-bottom: calc(var(--c) * 0.04);
   }
-
+  .bloco-taca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bloco-taca img {
+    width: auto;
+    height: calc(var(--c) * 0.92);
+  }
+  .bloco-taca b {
+    font-size: max(0.7rem, calc(var(--c) * 0.2));
+    line-height: 1.2;
+    color: var(--color-amarelo);
+  }
   @keyframes gira-podio {
     from {
-      transform: rotateY(-13deg);
+      transform: rotateY(-7deg);
     }
     to {
-      transform: rotateY(13deg);
+      transform: rotateY(7deg);
     }
   }
   @media (prefers-reduced-motion: reduce) {

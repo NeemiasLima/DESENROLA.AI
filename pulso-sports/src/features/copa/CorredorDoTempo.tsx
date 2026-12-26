@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FOTOS } from "@/config/fotos";
 import { Bandeira } from "./Bandeira";
-import type { Copa, Edicao } from "./historia";
+import { tacaDe, type Copa, type Edicao } from "./historia";
 
 type Parada = { ano: number; foto?: string; campea?: string };
 
@@ -126,11 +126,12 @@ function Parede({ copa, parada, perto, reflexo }: { copa: Copa; parada: Parada; 
       </span>
     );
   }
+  const taca = tacaDe(copa, parada.ano);
   return (
     <span className="absolute inset-0 overflow-hidden bg-grafite">
       <Bandeira codigos={[parada.campea!]} className="absolute! inset-0 size-full opacity-75 ring-0!" />
       <span className="absolute inset-0 bg-radial from-preto/10 to-preto/80" />
-      <Image src={copa.taca.src} alt="" width={copa.taca.largura} height={copa.taca.altura} draggable={false} className="absolute inset-0 m-auto h-[84%] w-auto drop-shadow-[0_1rem_1.5rem_rgb(0_0_0/0.7)]" />
+      <Image src={taca.src} alt="" width={taca.largura} height={taca.altura} draggable={false} className="absolute inset-0 m-auto h-[84%] w-auto drop-shadow-[0_1rem_1.5rem_rgb(0_0_0/0.7)]" />
     </span>
   );
 }
@@ -169,6 +170,7 @@ function Ficha({ e, copa }: { e: Edicao; copa: Copa }) {
           ["Final", `${e.estadio}, com ${e.publico} pessoas`],
           ["3º e 4º", `${nomes[e.podio[2]]} e ${nomes[e.podio[3]]}`],
           ["Seleções", String(e.selecoes)],
+          ["Taça", copa.tacaAntiga ? tacaDe(copa, e.ano).nome : ""],
         ].filter(([, valor]) => valor).map(([nome, valor]) => (
           <div key={nome} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 border-b border-branco/15 py-3 first:border-t">
             <dt className="text-sm leading-6 text-cinza">{nome}</dt>

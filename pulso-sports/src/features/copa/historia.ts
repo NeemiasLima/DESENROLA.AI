@@ -24,14 +24,20 @@ export type Edicao = {
   foto?: { credito: Foto; legenda: string; arquivo: string };
 };
 
+export type Taca = { nome: string; periodo?: string; src: string; largura: number; altura: number };
+
+/** A taça que o campeão daquele ano ergueu. */
+export const tacaDe = (copa: Copa, ano: number): Taca => (copa.tacaAntiga && ano <= copa.tacaAntiga.ate ? copa.tacaAntiga : copa.taca);
+
 /** Tudo o que a seção de história precisa para contar uma Copa. */
 export type Copa = {
   feminina: boolean;
   selecoes: Record<string, string>;
   edicoes: Edicao[];
   chamada: string;
-  taca: { src: string; largura: number; altura: number };
-  notaDaTaca?: string;
+  taca: Taca;
+  /** A taça que valia antes, até o ano `ate`. Só na masculina. */
+  tacaAntiga?: Taca & { ate: number };
   /** Ordem dos blocos no pódio, da esquerda para a direita. */
   campeas: string[];
   recordes: { numero: string; texto: string }[];
@@ -128,7 +134,7 @@ export const COPA_FEMININA: Copa = {
   selecoes: SELECAO,
   edicoes: EDICOES,
   chamada: "Nove edições, cinco campeãs.",
-  taca: { src: "/imagens/copa-taca.webp", largura: 244, altura: 900 },
+  taca: { nome: "Taça da Copa Feminina", src: "/imagens/copa-taca.webp", largura: 244, altura: 900 },
   campeas: ["no", "de", "us", "jp", "es"],
   recordes: [
     { numero: "17", texto: "gols de Marta, a maior artilheira da Copa Feminina" },
