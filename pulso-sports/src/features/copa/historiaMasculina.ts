@@ -15,6 +15,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Guillermo Stábile, 8 gols",
     brasil: "Caiu na fase de grupos",
     texto: "A primeira Copa teve 13 seleções, todas convidadas. O Uruguai foi para o intervalo perdendo por 2 a 1 e virou a final em casa.",
+    foto: { credito: "historiaM1930", arquivo: "m1930", legenda: "Uruguaios comemoram o título em Montevidéu" },
   },
   {
     ano: 1934, sede: "Itália", datas: "27 de maio a 10 de junho", podio: ["it", "cz", "de", "at"],
@@ -23,6 +24,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Oldřich Nejedlý, 5 gols",
     brasil: "Caiu na estreia, contra a Espanha",
     texto: "Foi a primeira Copa com eliminatórias, e toda em mata-mata. A Itália empatou aos 81 minutos e virou na prorrogação, com Schiavio.",
+    foto: { credito: "historiaM1934", arquivo: "m1934", legenda: "A Itália comemora o título em Roma" },
   },
   {
     ano: 1938, sede: "França", datas: "4 a 19 de junho", podio: ["it", "hu", "br", "se"],
@@ -31,6 +33,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Leônidas da Silva, 7 gols",
     brasil: "Terceiro lugar, com 4 a 2 na Suécia",
     texto: "A Itália foi a primeira bicampeã, com Vittorio Pozzo no banco nas duas conquistas. O artilheiro foi brasileiro: Leônidas da Silva.",
+    foto: { credito: "historiaM1938", arquivo: "m1938", legenda: "A Itália com a taça em 1938" },
   },
   {
     ano: 1950, sede: "Brasil", datas: "24 de junho a 16 de julho", podio: ["uy", "br", "se", "es"],
@@ -39,6 +42,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Ademir, 9 gols",
     brasil: "Vice-campeão, em casa",
     texto: "Não houve final: o título saiu de um quadrangular, e o empate bastava ao Brasil. Ghiggia virou o jogo aos 79 minutos e calou o Maracanã.",
+    foto: { credito: "historiaM1950", arquivo: "m1950", legenda: "O time do Uruguai no Maracanã, em 1950" },
   },
   {
     ano: 1954, sede: "Suíça", datas: "16 de junho a 4 de julho", podio: ["de", "hu", "at", "uy"],
@@ -47,6 +51,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Sándor Kocsis, 11 gols",
     brasil: "Parou nas quartas, contra a Hungria",
     texto: "A Hungria não perdia havia quatro anos e fez 2 a 0 em oito minutos. A Alemanha Ocidental virou com Rahn, aos 84, no Milagre de Berna.",
+    foto: { credito: "historiaM1954", arquivo: "m1954", legenda: "Alemães carregados com a taça em Berna" },
   },
   {
     ano: 1958, sede: "Suécia", datas: "8 a 29 de junho", podio: ["br", "se", "fr", "de"],
@@ -55,6 +60,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Just Fontaine, 13 gols", craque: "Didi",
     brasil: "Campeão pela primeira vez",
     texto: "Pelé tinha 17 anos e fez dois gols na final. O francês Fontaine marcou 13 vezes, recorde de uma só Copa que dura até hoje.",
+    foto: { credito: "historiaM1958", arquivo: "m1958", legenda: "Brasileiros comemoram o título na Suécia" },
   },
   {
     ano: 1962, sede: "Chile", datas: "30 de maio a 17 de junho", podio: ["br", "cz", "cl", "yu"],
@@ -63,6 +69,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Garrincha, Vavá e mais quatro, 4 gols", craque: "Garrincha",
     brasil: "Bicampeão",
     texto: "Pelé se machucou no segundo jogo, e Garrincha levou o time. O Brasil usou só 12 jogadores na campanha inteira.",
+    foto: { credito: "historiaM1962", arquivo: "m1962", legenda: "O Brasil ergue a taça no Chile. imago images / Horst Müller" },
   },
   {
     ano: 1966, sede: "Inglaterra", datas: "11 a 30 de julho", podio: ["gb-eng", "de", "pt", "su"],
@@ -71,6 +78,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Eusébio, 9 gols",
     brasil: "Caiu na fase de grupos",
     texto: "Geoff Hurst fez três gols na final. Em um deles a bola bateu no travessão e quicou na linha, e a discussão dura até hoje. É o único título inglês.",
+    foto: { credito: "historiaM1966", arquivo: "m1966", legenda: "A Inglaterra com a taça em Wembley" },
   },
   {
     ano: 1970, sede: "México", datas: "31 de maio a 21 de junho", podio: ["br", "it", "de", "uy"],
@@ -79,6 +87,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Gerd Müller, 10 gols", craque: "Pelé",
     brasil: "Tricampeão",
     texto: "Seis jogos, seis vitórias. Com o terceiro título, o Brasil ficou com a Taça Jules Rimet em definitivo.",
+    foto: { credito: "historiaM1970", arquivo: "m1970", legenda: "Pelé carregado no Azteca" },
   },
   {
     ano: 1974, sede: "Alemanha Ocidental", datas: "13 de junho a 7 de julho", podio: ["de", "nl", "pl", "br"],
@@ -87,6 +96,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Grzegorz Lato, 7 gols",
     brasil: "Quarto lugar, com derrota para a Polônia",
     texto: "O time de Cruyff abriu o placar aos dois minutos, antes de um alemão tocar na bola. A virada veio ainda no primeiro tempo. Foi a estreia da taça atual.",
+    foto: { credito: "historiaM1974", arquivo: "m1974", legenda: "A taça é erguida em Munique" },
   },
   {
     ano: 1978, sede: "Argentina", datas: "1 a 25 de junho", podio: ["ar", "nl", "br", "it"],
@@ -95,6 +105,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Mario Kempes, 6 gols",
     brasil: "Terceiro lugar, sem perder nenhum jogo",
     texto: "Kempes fez dois gols na final e terminou como artilheiro. Passarella ergueu a primeira das três taças da Argentina.",
+    foto: { credito: "historiaM1978", arquivo: "m1978", legenda: "A Argentina comemora em Buenos Aires" },
   },
   {
     ano: 1982, sede: "Espanha", datas: "13 de junho a 11 de julho", podio: ["it", "de", "pl", "fr"],
@@ -103,6 +114,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Paolo Rossi, 6 gols", craque: "Paolo Rossi",
     brasil: "Parou na segunda fase, contra a Itália",
     texto: "Paolo Rossi passou a primeira fase em branco e depois marcou seis vezes, três delas contra o Brasil de Zico e Sócrates.",
+    foto: { credito: "historiaM1982", arquivo: "m1982", legenda: "A Itália ergue a taça em Madri" },
   },
   {
     ano: 1986, sede: "México", datas: "31 de maio a 29 de junho", podio: ["ar", "de", "fr", "be"],
@@ -111,6 +123,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Gary Lineker, 6 gols", craque: "Diego Maradona",
     brasil: "Parou nas quartas, nos pênaltis, contra a França",
     texto: "Contra a Inglaterra, Maradona fez no mesmo jogo o gol de mão e o que começou no próprio campo. Na final, deu o passe para Burruchaga decidir aos 84 minutos.",
+    foto: { credito: "historiaM1986", arquivo: "m1986", legenda: "Maradona com a taça no Azteca" },
   },
   {
     ano: 1990, sede: "Itália", datas: "8 de junho a 8 de julho", podio: ["de", "ar", "it", "gb-eng"],
@@ -119,6 +132,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Salvatore Schillaci, 6 gols", craque: "Salvatore Schillaci",
     brasil: "Caiu nas oitavas, contra a Argentina",
     texto: "Na revanche da final de 1986, Brehme decidiu aos 85 minutos. Foi o último título antes da reunificação alemã, em outubro daquele ano.",
+    foto: { credito: "historiaM1990", arquivo: "m1990", legenda: "A Alemanha ergue a taça em Roma" },
   },
   {
     ano: 1994, sede: "Estados Unidos", datas: "17 de junho a 17 de julho", podio: ["br", "it", "se", "bg"],
@@ -127,6 +141,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Stoichkov e Salenko, 6 gols", craque: "Romário",
     brasil: "Tetracampeão",
     texto: "Foi a primeira final decidida nos pênaltis. O Brasil voltou a ser campeão depois de 24 anos, com Dunga de capitão e Romário no ataque.",
+    foto: { credito: "historiaM1994", arquivo: "m1994", legenda: "O Brasil ergue a taça em Pasadena" },
   },
   {
     ano: 1998, sede: "França", datas: "10 de junho a 12 de julho", podio: ["fr", "br", "hr", "nl"],
@@ -135,6 +150,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Davor Šuker, 6 gols", craque: "Ronaldo",
     brasil: "Vice-campeão",
     texto: "Zidane fez dois gols de cabeça, e a França ganhou a primeira Copa em casa. Foi também a primeira edição com 32 seleções.",
+    foto: { credito: "historiaM1998", arquivo: "m1998", legenda: "A França ergue a taça em Saint-Denis" },
   },
   {
     ano: 2002, sede: "Coreia do Sul e Japão", datas: "31 de maio a 30 de junho", podio: ["br", "de", "tr", "kr"],
@@ -143,6 +159,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Ronaldo, 8 gols", craque: "Oliver Kahn",
     brasil: "Pentacampeão",
     texto: "Sete jogos, sete vitórias. Ronaldo voltou de lesão para marcar oito vezes, duas delas na final. Nenhuma seleção tem mais títulos que o Brasil.",
+    foto: { credito: "historiaM2002", arquivo: "m2002", legenda: "O Brasil ergue a taça em Yokohama" },
   },
   {
     ano: 2006, sede: "Alemanha", datas: "9 de junho a 9 de julho", podio: ["it", "fr", "de", "pt"],
@@ -199,7 +216,7 @@ export const COPA_MASCULINA: Copa = {
   selecoes: SELECAO,
   edicoes: EDICOES,
   chamada: "Vinte e três edições, oito campeãs.",
-  taca: { src: "/imagens/copa-taca-masculina.webp", largura: 360, altura: 900 },
+  taca: { src: "/imagens/copa-taca-masculina.webp", largura: 327, altura: 792 },
   notaDaTaca: "Até 1970, o troféu era a Jules Rimet; o de hoje estreou em 1974.",
   campeas: ["gb-eng", "fr", "ar", "de", "br", "it", "uy", "es"],
   recordes: [

@@ -102,7 +102,6 @@ const EDICOES: Edicao[] = [
     artilheira: "Célia Šašić e Carli Lloyd, 6 gols", craque: "Carli Lloyd",
     brasil: "Caiu nas oitavas, contra a Austrália",
     texto: "Carli Lloyd fez três gols em 16 minutos, um deles do meio de campo. Foi a primeira Copa com 24 seleções e a primeira toda em grama sintética.",
-    foto: { credito: "historia2015", arquivo: "2015", legenda: "Comemoração de gol dos Estados Unidos na final de 2015" },
   },
   {
     ano: 2019, sede: "França", datas: "7 de junho a 7 de julho", podio: ["us", "nl", "se", "gb-eng"],

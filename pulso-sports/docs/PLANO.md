@@ -111,7 +111,7 @@ As tabelas estão em `banco/esquema.sql`. O painel inteiro nasce de `src/feature
 - **Datas sem confronto:** mata-mata da Champions e da Copinha, Fórmula 1 de 2027 e Premier League 2027/28 ficam em `src/features/competicoes/datas.ts`.
 - **Próxima temporada:** a Premier League 2027/28 vai de 13/08/2027 a 21/05/2028, sem jogos sorteados. As tabelas costumam sair em junho. Aí basta trocar os códigos no começo de `scripts/sincronizar-jogos.mjs`.
 - **Classificações:** completas, em `src/features/competicoes/tabelas.ts`, no mesmo formato de texto usado no painel.
-- **História da Copa Feminina:** as nove edições, as campeãs e os recordes ficam em `src/features/copa/historia.ts`; as fotos, em `public/imagens/historia`. O corredor, o pódio e a galeria são CSS 3D, sem biblioteca. Depois da final de 2027, acrescente a edição à lista.
+- **História das Copas:** a feminina fica em `src/features/copa/historia.ts` e a masculina em `historiaMasculina.ts`; as fotos, em `public/imagens/historia`. Só entram fotos do time campeão; ano sem foto mostra a bandeira e a taça. **Pendência antes de publicar:** as fotos masculinas de 1938 a 2002 foram enviadas pelo cliente e parecem de agências (a de 1962 é da imago images / Horst Müller); confirme a licença ou troque. Depois da final de 2027, acrescente a edição à lista.
 - **Copa Feminina de 2027:** grupos, 64 jogos e chave oficial em `src/features/copa/dados.ts`. O palpite de cada pessoa fica só no navegador dela.
 - **Notícias e classificações:** texto próprio, com link para as fontes. **Não se atualizam sozinhas.** Antes de publicar o site, revise.
 - **Fotos:** Wikimedia Commons, com autor e licença em `/creditos`.

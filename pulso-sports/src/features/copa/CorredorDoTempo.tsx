@@ -117,7 +117,14 @@ export function CorredorDoTempo({ copa }: { copa: Copa }) {
 /** A foto do time campeão ou, quando não há uma livre, a bandeira e a taça. */
 function Parede({ copa, parada, perto, reflexo }: { copa: Copa; parada: Parada; perto?: boolean; reflexo?: boolean }) {
   if (parada.foto) {
-    return <Image src={parada.foto} alt="" fill draggable={false} loading={perto ? "eager" : "lazy"} sizes={reflexo ? "20rem" : "(min-width: 1024px) 46rem, 82vw"} className="object-cover" />;
+    const carregar = perto ? "eager" : "lazy";
+    // A foto aparece inteira, sem cortar cabeça nem taça; as sobras são a própria foto, desfocada.
+    return (
+      <span className="absolute inset-0 overflow-hidden bg-preto">
+        <Image src={parada.foto} alt="" fill draggable={false} loading={carregar} sizes="20rem" className="scale-110 object-cover opacity-45 blur-md" />
+        <Image src={parada.foto} alt="" fill draggable={false} loading={carregar} sizes={reflexo ? "20rem" : "(min-width: 1024px) 46rem, 82vw"} className="object-contain" />
+      </span>
+    );
   }
   return (
     <span className="absolute inset-0 overflow-hidden bg-grafite">
