@@ -208,7 +208,7 @@ Goiás Vôlei | 4 | 1 | 10`;
 export const GOLS_PREMIER_LEAGUE = `
 Erling Haaland | Manchester City | 15 | haaland-2026.webp
 Dominic Calvert-Lewin | Leeds | 10 | calvertlewin.webp
-Nicolas Jackson | Aston Villa | 9 | jackson.webp
+Nicolas Jackson | Aston Villa | 9 | jackson-2026.webp
 Alysson | Aston Villa | 8 | alysson-2026.webp
 Harvey Barnes | Newcastle | 8 | barnes-clube.webp
 Thierno Barry | Everton | 7 | barry-2026.webp
