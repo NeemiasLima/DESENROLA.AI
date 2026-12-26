@@ -22,7 +22,7 @@ export function CartaoDeNoticia({ noticia, grande = false, className = "" }: { n
       <span className={grande ? "block p-5 sm:p-9" : "block p-5"}>
         <span className="flex items-center gap-3">
           <span className="tarja">{noticia.categoria}</span>
-          <span className="text-sm text-branco/85">{dataCurta(noticia.data)}{noticia.externo && ", na ESPN"}</span>
+          <span className="text-sm text-branco/85">{dataCurta(noticia.data)}{noticia.autor ? `, ${noticia.autor}` : noticia.externo && ", na ESPN"}</span>
         </span>
         <span
           className={`mt-3 block uppercase ${

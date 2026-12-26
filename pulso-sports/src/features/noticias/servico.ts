@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/banco";
 import { linhas, paragrafos } from "@/lib/listas";
+import { noticiasDaAgenciaBrasil } from "./agenciaBrasil";
 import { noticiasDaESPN } from "./automatico";
 import { categorias, noticias } from "./dados";
 import type { Noticia } from "./tipos";
@@ -38,17 +39,17 @@ export async function listarNoticiasDaRedacao(): Promise<Noticia[]> {
   return registros.map(doBanco);
 }
 
-/** Redação e ESPN juntas, da mais nova para a mais antiga. */
+/** Redação, Agência Brasil e ESPN juntas, da mais nova para a mais antiga. */
 export async function listarNoticias(): Promise<Noticia[]> {
-  const [daRedacao, deFora] = await Promise.all([listarNoticiasDaRedacao(), noticiasDaESPN()]);
+  const [daRedacao, daAgencia, daESPN] = await Promise.all([listarNoticiasDaRedacao(), noticiasDaAgenciaBrasil(), noticiasDaESPN()]);
   const agora = Date.now();
-  return [...daRedacao, ...deFora]
+  return [...daRedacao, ...daAgencia, ...daESPN]
     .map((n) => (agora - Date.parse(n.data) > DESTAQUE_VALE ? { ...n, destaque: undefined } : n))
     .sort((a, b) => b.data.localeCompare(a.data));
 }
 
 export async function obterNoticia(slug: string): Promise<Noticia | undefined> {
-  return (await listarNoticiasDaRedacao()).find((n) => n.slug === slug);
+  return (await listarNoticias()).find((n) => n.slug === slug && !n.externo);
 }
 
 export async function listarCategorias(): Promise<string[]> {

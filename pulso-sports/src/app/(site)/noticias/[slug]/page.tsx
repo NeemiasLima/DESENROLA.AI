@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Elo } from "@/components/ui/Elo";
 import { site } from "@/config/site";
 import { CartaoDeNoticia } from "@/features/noticias/CartaoDeNoticia";
+import { ORIGEM } from "@/features/noticias/agenciaBrasil";
 import { Compartilhar } from "@/features/noticias/Compartilhar";
 import { listarNoticias, listarNoticiasDaRedacao, obterNoticia } from "@/features/noticias/servico";
 import { dataPorExtenso } from "@/lib/tempo";
@@ -21,14 +22,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: n.titulo,
     description: n.linhaFina,
-    alternates: { canonical: `/noticias/${n.slug}` },
+    alternates: { canonical: n.autor ? n.fontes[0].url : `/noticias/${n.slug}` },
     openGraph: { type: "article", title: n.titulo, description: n.linhaFina, publishedTime: n.data, images: [{ url: n.imagem, alt: n.alt }] },
   };
 }
 
 export default async function PaginaDaNoticia({ params }: Props) {
-  const n = await obterNoticia((await params).slug);
-  if (!n) notFound();
+  const { slug } = await params;
+  const n = await obterNoticia(slug);
+  if (!n) {
+    // Texto da Agência Brasil que já saiu do feed: manda para o original.
+    const antiga = /^ab-(\d{4}-\d{2})-([a-z0-9-]+)$/.exec(slug);
+    if (antiga) redirect(`${ORIGEM}${antiga[1]}/${antiga[2]}`);
+    notFound();
+  }
   const outras = (await listarNoticias()).filter((o) => o.slug !== n.slug);
   const relacionadas = [
     ...outras.filter((o) => o.competicao && o.competicao === n.competicao),
@@ -45,7 +52,7 @@ export default async function PaginaDaNoticia({ params }: Props) {
     image: [new URL(n.imagem, site.url).href],
     articleSection: n.categoria,
     inLanguage: "pt-BR",
-    author: { "@type": "Organization", name: `Redação ${site.nome}` },
+    author: { "@type": "Organization", name: n.autor ?? `Redação ${site.nome}` },
     publisher: { "@type": "Organization", name: site.nome },
   };
 
@@ -65,7 +72,7 @@ export default async function PaginaDaNoticia({ params }: Props) {
         <div className="mx-auto max-w-[46rem] px-5 pb-14 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-branco/15 pb-5 text-sm text-cinza">
             <p>
-              Redação Pulso Sports, <time dateTime={n.data}>{dataPorExtenso(n.data)}</time>
+              {n.autor ?? "Redação Pulso Sports"}, <time dateTime={n.data}>{dataPorExtenso(n.data)}</time>
               {n.credito.texto && (
                 <span className="block">
                   Foto:{" "}

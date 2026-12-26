@@ -15,4 +15,6 @@ export type Noticia = {
   fontes: { nome: string; url: string }[];
   /** Notícia de outro veículo: o cartão abre este endereço. */
   externo?: string;
+  /** Quem assina, quando não é a redação. */
+  autor?: string;
 };
