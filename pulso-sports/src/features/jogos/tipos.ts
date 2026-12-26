@@ -16,6 +16,8 @@ export type Time = {
   jogador?: Atleta;
   /** Vários do mesmo time: um por partida, em rodízio. */
   elenco?: Atleta[];
+  /** Atleta da base: só aparece nos jogos da Copinha. */
+  naCopinha?: Atleta;
 };
 
 /** Registro bruto, como vem da base aberta ou do cadastro manual. */

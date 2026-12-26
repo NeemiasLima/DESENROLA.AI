@@ -68,14 +68,15 @@ export const listarJogos = cache(async (): Promise<Jogo[]> => {
 /** Cada partida do time mostra o próximo jogador do elenco. A lista já vem em ordem de data. */
 function revezar(jogos: Jogo[]): Jogo[] {
   const vez = new Map<string, number>();
-  const escalar = (t: Time): Time => {
-    if (!t.elenco?.length) return t;
+  const escalar = ({ elenco, naCopinha, ...t }: Time, copinha: boolean): Time => {
+    // A Copinha é de base: o elenco profissional não entra, só quem é da base.
+    if (copinha) return { ...t, jogador: naCopinha };
+    if (!elenco?.length) return t;
     const n = vez.get(t.nome) ?? 0;
     vez.set(t.nome, n + 1);
-    const { elenco, ...time } = t;
-    return { ...time, jogador: elenco[n % elenco.length] };
+    return { ...t, jogador: elenco[n % elenco.length] };
   };
-  return jogos.map((j) => ({ ...j, casa: escalar(j.casa), fora: escalar(j.fora) }));
+  return jogos.map((j) => ({ ...j, casa: escalar(j.casa, j.competicao === "Copinha"), fora: escalar(j.fora, j.competicao === "Copinha") }));
 }
 
 async function listarDoSite(): Promise<Jogo[]> {
