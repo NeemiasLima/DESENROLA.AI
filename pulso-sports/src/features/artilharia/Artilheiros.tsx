@@ -46,7 +46,7 @@ export function Artilheiros({ competicao }: { competicao: Competicao }) {
     <div className="grid overflow-hidden bg-preto-2 lg:grid-cols-[1.35fr_1fr]">
       <div className={`relative isolate overflow-hidden ${sozinho ? "aspect-[4/3] lg:col-span-1" : "flex min-h-[23rem] items-end sm:min-h-[30rem]"}`} style={{ background: timeDoLider?.cor }}>
         {lider.foto ? (
-          <Image src={larga(lider.foto)} alt={`${lider.nome}, ${lider.time}`} fill sizes="(min-width: 1024px) 55vw, 100vw" className={`-z-10 ${sozinho ? "object-contain" : "object-cover object-[50%_15%]"}`} />
+          <Image src={larga(lider.foto)} alt={`${lider.nome}, ${lider.time}`} fill sizes="(min-width: 1024px) 55vw, 100vw" className={`-z-10 ${sozinho ? "object-contain" : "object-cover object-top"}`} />
         ) : (
           <Camisa time={timeDoLider} className="absolute! left-1/2 top-6 -z-10 w-[17rem] -translate-x-1/2 sm:w-[24rem]" />
         )}
