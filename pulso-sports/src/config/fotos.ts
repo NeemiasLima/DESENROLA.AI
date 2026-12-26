@@ -184,7 +184,7 @@ export const FOTOS = {
   artilharia_batrakov: { titulo: "Alexey Batrakov, Galatasaray", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/batrakov-2026.webp" },
   artilharia_quinones: { titulo: "Julián Quiñones, México", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/quinones-2026.webp" },
   artilharia_barry: { titulo: "Thierno Barry, Everton", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/barry-2026.webp" },
-  artilharia_raphinha: { titulo: "Raphinha, no Barcelona", autor: "ge, enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/raphinha-2026.webp" },
+  artilharia_raphinha: { titulo: "Raphinha, no Barcelona", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/raphinha-2026.webp" },
   artilharia_yamal: { titulo: "Lamine Yamal, no Barcelona", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/yamal-2026.webp" },
   artilharia_jackson: { titulo: "Nicolas Jackson, no Aston Villa", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/jackson-2026.webp" },
   artilharia_wellisson: { titulo: "Wellisson, no Avenida", autor: "Folha da Terra, enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/wellisson-2026.webp" },
