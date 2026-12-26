@@ -121,7 +121,7 @@ export const TIMES: Record<string, Time> = {
   Roma: { nome: "Roma", cor: "#7d1a26", escudo: "roma.webp", jogador: { nome: "Donyell Malen", foto: "malen.webp" } },
   Como: { nome: "Como", cor: "#1c4f9c", escudo: "como.webp", jogador: { nome: "Anastasios Douvikas", foto: "douvikas.webp" } },
   Porto: { nome: "Porto", cor: "#0d4f9e", escudo: "porto.webp" },
-  "Sporting CP": { nome: "Sporting", cor: "#0b6b43", escudo: "sporting.webp" },
+  "Sporting CP": { nome: "Sporting", cor: "#0b6b43", escudo: "sporting.webp", jogador: { nome: "Luis Suárez", foto: "suarez.webp" } },
   PSV: { nome: "PSV", cor: "#a80f1c", escudo: "psv.webp" },
   Feyenoord: { nome: "Feyenoord", cor: "#a3121c", escudo: "feyenoord.webp" },
   "Club Brugge": { nome: "Club Brugge", cor: "#0f4f9e", escudo: "club-brugge.webp", jogador: { nome: "Nicolò Tresoldi", foto: "tresoldi.webp" } },

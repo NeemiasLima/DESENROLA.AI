@@ -63,6 +63,7 @@ export const FOTOS = {
   recorte_rossetto: { titulo: "Gabriel Rossetto (fundo recortado)", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/recortes/rossetto.webp" },
   recorte_leorafael: { titulo: "Léo Rafael (fundo recortado)", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/recortes/leorafael.webp" },
   recorte_moyses: { titulo: "Gabriel Moysés (fundo recortado)", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/recortes/moyses.webp" },
+  recorte_suarez: { titulo: "Luis Suárez (fundo recortado)", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/recortes/suarez.webp" },
   tavernier: { titulo: "Marcus Tavernier", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Adrien_Truffert_and_Marcus_Tavernier_09052026_%281%29.jpg" },
   pickford: { titulo: "Jordan Pickford", autor: "Maryland GovPics", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Arsenal_v_Everton_-_52223349030_%28Jordan_Pickford%2C_capit%C3%A3o_do_Everton%29.jpg" },
   xhaka: { titulo: "Granit Xhaka", autor: "Quintin Soloviev", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Granit_Xhaka_playing_for_Sunderland_in_2025.jpg" },
