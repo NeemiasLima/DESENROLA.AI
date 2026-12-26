@@ -5,14 +5,14 @@ import { Elo } from "@/components/ui/Elo";
 import { site } from "@/config/site";
 import { CartaoDeNoticia } from "@/features/noticias/CartaoDeNoticia";
 import { Compartilhar } from "@/features/noticias/Compartilhar";
-import { listarNoticias, obterNoticia } from "@/features/noticias/servico";
+import { listarNoticias, listarNoticiasDaRedacao, obterNoticia } from "@/features/noticias/servico";
 import { dataPorExtenso } from "@/lib/tempo";
 import { paraSlug } from "@/lib/texto";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  return (await listarNoticias()).slice(0, 50).map(({ slug }) => ({ slug }));
+  return (await listarNoticiasDaRedacao()).slice(0, 50).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

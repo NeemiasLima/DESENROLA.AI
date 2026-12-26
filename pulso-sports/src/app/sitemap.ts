@@ -14,6 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...navegacao, ...navegacaoInstitucional].map((n) => ({ url: `${site.url}${n.href}` })),
     ...categorias.map((c) => ({ url: `${site.url}/categorias/${paraSlug(c)}` })),
     ...competicoes.map((c) => ({ url: `${site.url}/competicoes/${c.id}` })),
-    ...noticias.map((n) => ({ url: `${site.url}/noticias/${n.slug}`, lastModified: n.data })),
+    ...noticias.filter((n) => !n.externo).map((n) => ({ url: `${site.url}/noticias/${n.slug}`, lastModified: n.data })),
   ];
 }

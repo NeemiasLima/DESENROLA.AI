@@ -13,7 +13,7 @@ export const revalidate = 300;
 export default async function LayoutDoSite({ children }: { children: React.ReactNode }) {
   const [noticias, equipe, competicoes] = await Promise.all([listarNoticias(), listarEquipe(), listarCompeticoes()]);
   const indice: ItemDeBusca[] = [
-    ...noticias.slice(0, 60).map((n) => ({ titulo: n.titulo, tipo: n.categoria, href: `/noticias/${n.slug}`, texto: n.linhaFina })),
+    ...noticias.slice(0, 60).map((n) => ({ titulo: n.titulo, tipo: n.categoria, href: n.externo ?? `/noticias/${n.slug}`, texto: n.linhaFina })),
     ...competicoes.map((c) => ({
       titulo: c.nome,
       tipo: "Competição",

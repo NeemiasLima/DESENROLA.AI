@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/banco";
 import { linhas, paragrafos } from "@/lib/listas";
+import { noticiasDaESPN } from "./automatico";
 import { categorias, noticias } from "./dados";
 import type { Noticia } from "./tipos";
 
@@ -24,8 +25,11 @@ const doBanco = (r: Registro): Noticia => ({
   destaque: r.destaque ?? undefined,
 });
 
-/** Notícias publicadas, da mais nova para a mais antiga. */
-export async function listarNoticias(): Promise<Noticia[]> {
+/** Destaque vale por três dias: depois disso, manda a data. */
+const DESTAQUE_VALE = 3 * 86_400_000;
+
+/** O que a redação publicou, no código ou no painel. */
+export async function listarNoticiasDaRedacao(): Promise<Noticia[]> {
   if (!sql) return [...noticias].sort((a, b) => b.data.localeCompare(a.data));
   const registros = await sql<Registro[]>`
     select slug, titulo, linha_fina, categoria, competicao, data::text as data, imagem, alt,
@@ -34,8 +38,17 @@ export async function listarNoticias(): Promise<Noticia[]> {
   return registros.map(doBanco);
 }
 
+/** Redação e ESPN juntas, da mais nova para a mais antiga. */
+export async function listarNoticias(): Promise<Noticia[]> {
+  const [daRedacao, deFora] = await Promise.all([listarNoticiasDaRedacao(), noticiasDaESPN()]);
+  const agora = Date.now();
+  return [...daRedacao, ...deFora]
+    .map((n) => (agora - Date.parse(n.data) > DESTAQUE_VALE ? { ...n, destaque: undefined } : n))
+    .sort((a, b) => b.data.localeCompare(a.data));
+}
+
 export async function obterNoticia(slug: string): Promise<Noticia | undefined> {
-  return (await listarNoticias()).find((n) => n.slug === slug);
+  return (await listarNoticiasDaRedacao()).find((n) => n.slug === slug);
 }
 
 export async function listarCategorias(): Promise<string[]> {

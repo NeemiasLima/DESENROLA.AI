@@ -13,4 +13,6 @@ export type Noticia = {
   destaque?: 1 | 2 | 3;
   corpo: string[];
   fontes: { nome: string; url: string }[];
+  /** Notícia de outro veículo: o cartão abre este endereço. */
+  externo?: string;
 };
