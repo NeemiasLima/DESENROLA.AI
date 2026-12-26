@@ -15,6 +15,8 @@ import { porDiaDe, situacaoDe } from "./regras";
 
 const TODOS = "Todos";
 const DIAS_NA_FAIXA = 7;
+/** Sem filtro, a página inicial mostra só o começo do dia: ligas principais primeiro. */
+const NO_INICIO = 8;
 
 /** Jogos dos próximos sete dias com partida, na página inicial. */
 export function Jogos({ pacote, confrontos }: { pacote: Pacote; confrontos: Record<string, Confronto> }) {
@@ -31,6 +33,9 @@ export function Jogos({ pacote, confrontos }: { pacote: Pacote; confrontos: Reco
   const doDia = porDia.get(dia) ?? [];
   const competicoes = [TODOS, ...new Set(doDia.map((j) => j.competicao))];
   const filtro = competicoes.includes(competicao) ? competicao : TODOS;
+  const [aberto, setAberto] = useState(false);
+  const escolhidos = doDia.filter((j) => filtro === TODOS || j.competicao === filtro).sort((a, b) => Number(!!a.extra) - Number(!!b.extra));
+  const visiveis = filtro !== TODOS || aberto ? escolhidos : escolhidos.slice(0, NO_INICIO);
 
   return (
     <section id="jogos" aria-labelledby="titulo-jogos" className="claro emenda bg-branco text-preto">
@@ -51,10 +56,15 @@ export function Jogos({ pacote, confrontos }: { pacote: Pacote; confrontos: Reco
           </div>
         )}
         <ul className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-9">
-          {doDia.filter((j) => filtro === TODOS || j.competicao === filtro).map((j) => (
+          {visiveis.map((j) => (
             <Partida key={j.id} jogo={j} agora={agora} />
           ))}
         </ul>
+        {escolhidos.length > visiveis.length && (
+          <button type="button" onClick={() => setAberto(true)} className="botao botao-preto mt-8">
+            Ver os {escolhidos.length} jogos do dia
+          </button>
+        )}
         <p className="mt-5 text-sm text-cinza-escuro">Horários de Brasília. Horários e canais podem mudar; confira com a emissora.</p>
       </div>
     </section>

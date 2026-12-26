@@ -4,6 +4,7 @@ import { competicoes } from "@/features/competicoes/dados";
 import { SELECOES } from "@/features/copa/dados";
 import { sql } from "@/lib/banco";
 import { completarComResultados } from "./automatico";
+import { jogosDasOutrasLigas } from "./extras";
 import { DIREITOS } from "./cadastro";
 import { FOTOS_DE_ESTADIO } from "./fotos";
 import { COR_DA_SELECAO, SELECOES_DE_2026 } from "./selecoes";
@@ -58,6 +59,11 @@ type Registro = Omit<RegistroDeJogo, "inicio" | "placar"> & {
 
 /** Do mais antigo ao mais distante: a temporada que está em jogo e o ano seguinte. */
 export const listarJogos = cache(async (): Promise<Jogo[]> => {
+  const [principais, outros] = await Promise.all([listarDoSite(), jogosDasOutrasLigas()]);
+  return [...principais, ...outros].sort((a, b) => a.inicio - b.inicio);
+});
+
+async function listarDoSite(): Promise<Jogo[]> {
   if (!sql) return completarComResultados(jogosDeLancamento().map((j) => paraTela(j, chaveDoJogo(j))), criarJogo);
   const registros = await sql<Registro[]>`
     select j.id, j.competicao, c.modalidade, j.rodada, j.inicio, j.casa, j.fora, j.local, j.transmissao, j.destaque, j.selo,
@@ -75,7 +81,7 @@ export const listarJogos = cache(async (): Promise<Jogo[]> => {
       modalidade ?? undefined,
     ),
   ), criarJogo);
-});
+}
 
 /** Recorte em dias em volta de agora, para páginas que não mostram a temporada toda. */
 export function janela(jogos: Jogo[], antes: number, depois: number): Jogo[] {

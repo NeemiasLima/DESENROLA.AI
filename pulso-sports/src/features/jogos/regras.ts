@@ -1,7 +1,7 @@
 import { emBrasilia, horaEmBrasilia, intervaloDeDias, rotuloDoDia } from "@/lib/tempo";
 import type { Jogo, Situacao } from "./tipos";
 
-const DURACAO_MIN: Record<string, number> = { Basquete: 150, "Vôlei": 150 };
+const DURACAO_MIN: Record<string, number> = { Basquete: 150, "Vôlei": 150, "Futebol americano": 200, "Hóquei": 160 };
 
 export function situacaoDe(jogo: Jogo, agora: number): Situacao {
   if (jogo.placar) return "encerrado";
@@ -12,12 +12,12 @@ export function situacaoDe(jogo: Jogo, agora: number): Situacao {
     return agora < fim + 15 * 3_600_000 ? "agendado" : "encerrado";
   }
   if (agora < jogo.inicio) return "agendado";
-  return agora < jogo.inicio + (DURACAO_MIN[jogo.modalidade.split(" ")[0]] ?? 115) * 60_000 ? "em andamento" : "encerrado";
+  return agora < jogo.inicio + (DURACAO_MIN[jogo.modalidade] ?? DURACAO_MIN[jogo.modalidade.split(" ")[0]] ?? 115) * 60_000 ? "em andamento" : "encerrado";
 }
 
 /** O jogo que está rolando; depois, o próximo com destaque editorial ou o próximo da lista. */
 export function proximoJogo(jogos: Jogo[], agora: number): Jogo | undefined {
-  const abertos = jogos.filter((j) => !j.aDefinir && situacaoDe(j, agora) !== "encerrado");
+  const abertos = jogos.filter((j) => !j.extra && !j.aDefinir && situacaoDe(j, agora) !== "encerrado");
   const limite = (abertos[0]?.inicio ?? 0) + 6 * 3_600_000;
   return abertos.find((j) => j.vivo) ?? abertos.find((j) => j.destaque && j.inicio <= limite) ?? abertos[0];
 }

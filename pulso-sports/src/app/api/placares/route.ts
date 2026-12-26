@@ -1,4 +1,4 @@
-import { LIGAS, lerPlacares, type PartidaLida } from "@/features/jogos/espn";
+import { EXTRAS, LIGAS, lerPlacares, type PartidaLida } from "@/features/jogos/espn";
 import { listarJogos } from "@/features/jogos/servico";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ async function lerAgora(agora: number): Promise<PartidaLida[]> {
   // Só pergunta pelas ligas com jogo na janela. Sem jogo, nenhum pedido sai.
   const pedidos = new Set<string>();
   for (const j of await listarJogos()) {
-    if (!LIGAS[j.competicao] || j.aDefinir || j.inicio > agora + HORA / 4 || j.inicio < agora - 5 * HORA) continue;
+    if (!(LIGAS[j.competicao] ?? EXTRAS[j.competicao]) || j.aDefinir || j.inicio > agora + HORA / 4 || j.inicio < agora - 5 * HORA) continue;
     pedidos.add(`${j.competicao}|${diaEmNovaYork(j.inicio)}`);
   }
   const listas = await Promise.all([...pedidos].map((p) => lerPlacares(...(p.split("|") as [string, string])).catch(() => [])));

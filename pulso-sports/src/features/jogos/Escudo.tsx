@@ -7,6 +7,15 @@ const EM_BRANCO = new Set(["tottenham-hotspur.webp"]);
 const COM_CONTORNO = new Set(["meia-noite.webp", "volei-praia.webp", "volei-sao-jose.webp", "maringa.webp", "galo-maringa.webp", "goiatuba.webp"]);
 
 export function Escudo({ time, className = "", emFundoClaro = false }: { time: Time; className?: string; emFundoClaro?: boolean }) {
+  // Escudo de fora vai como fundo: se não carregar, aparece a inicial, sem ícone quebrado.
+  if (time.escudo?.startsWith("https:")) {
+    return (
+      <span aria-hidden className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full font-impacto text-lg ${emFundoClaro ? "bg-preto text-branco" : "bg-branco text-preto"} ${className}`}>
+        {time.nome[0]}
+        <span className="absolute inset-0 bg-contain bg-center bg-no-repeat" style={{ backgroundColor: "inherit", backgroundImage: `url("${time.escudo}")` }} />
+      </span>
+    );
+  }
   if (!time.escudo) {
     return (
       <span aria-hidden className={`grid shrink-0 place-items-center rounded-full font-impacto text-lg ${emFundoClaro ? "bg-preto text-branco" : "bg-branco/15"} ${className}`}>

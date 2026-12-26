@@ -50,6 +50,8 @@ export type Jogo = {
   destaque?: string;
   selo?: string;
   placar?: number[];
+  /** Liga que só aparece na agenda: fora do destaque e da faixa de placar. */
+  extra?: boolean;
   /** Só durante o jogo: placar do momento e minuto. */
   vivo?: { placar: number[]; tempo: string };
 };

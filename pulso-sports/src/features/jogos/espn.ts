@@ -27,6 +27,23 @@ export const LIGAS: Record<string, string> = {
   "Copa Feminina 2027": "soccer/fifa.wwc",
 };
 
+/** Ligas que só entram na agenda: sem tabela, artilharia nem foto própria no site. */
+export const EXTRAS: Record<string, { liga: string; modalidade: string }> = Object.fromEntries(
+  (
+    [
+      ["Championship", "soccer/eng.2"], ["League One", "soccer/eng.3"], ["Série A da Itália", "soccer/ita.1"], ["Série B da Itália", "soccer/ita.2"],
+      ["Bundesliga", "soccer/ger.1"], ["Ligue 1", "soccer/fra.1"], ["Liga Portugal", "soccer/por.1"], ["Holandês", "soccer/ned.1"],
+      ["Escocês", "soccer/sco.1"], ["Belga", "soccer/bel.1"], ["Turco", "soccer/tur.1"], ["Liga Saudita", "soccer/ksa.1"],
+      ["MLS", "soccer/usa.1"], ["Liga MX", "soccer/mex.1"], ["Argentino", "soccer/arg.1"], ["Australiano", "soccer/aus.1"],
+      ["Europa League", "soccer/uefa.europa"], ["Conference League", "soccer/uefa.europa.conf"], ["Libertadores", "soccer/conmebol.libertadores"],
+      ["Sul-Americana", "soccer/conmebol.sudamericana"], ["Copa do Brasil", "soccer/bra.copa_do_brazil"], ["Série B", "soccer/bra.2"],
+      ["NFL", "football/nfl", "Futebol americano"], ["NHL", "hockey/nhl", "Hóquei"],
+    ] as const
+  ).map(([nome, liga, modalidade = "Futebol"]) => [nome, { liga, modalidade }]),
+);
+
+const ligaDe = (competicao: string) => LIGAS[competicao] ?? EXTRAS[competicao]?.liga;
+
 /** Nome na ESPN → chave do time no site, quando não são parecidos. */
 const APELIDOS: Record<string, string> = {
   "Racing Santander": "Real Racing Club de Santander", Deportivo: "RC Deportivo La Coruña", "Real Betis": "Real Betis Balompié",
@@ -65,20 +82,23 @@ export type PartidaLida = {
   tempo: string;
   /** "Semifinal", "Final": só no mata-mata. */
   fase?: string;
+  /** Só nas ligas extras, que não têm times cadastrados no site. */
+  times?: { nome: string; cor?: string; escudo?: string }[];
+  local?: string;
 };
 
-type Lado = { homeAway: string; score?: string; team: { displayName: string } };
+type Lado = { homeAway: string; score?: string; team: { displayName: string; shortDisplayName?: string; color?: string; logo?: string } };
 type Evento = {
   date: string;
   season?: { slug?: string };
   status: { period?: number; displayClock?: string; type: { state: string; name: string; completed?: boolean } };
-  competitions: { timeValid?: boolean; competitors: Lado[] }[];
+  competitions: { timeValid?: boolean; competitors: Lado[]; venue?: { fullName?: string } }[];
 };
 
-function tempoDe({ period = 0, displayClock = "", type }: Evento["status"], basquete: boolean) {
+function tempoDe({ period = 0, displayClock = "", type }: Evento["status"], porPeriodos: boolean) {
   if (/HALFTIME/.test(type.name)) return "Intervalo";
   if (/SHOOTOUT/.test(type.name)) return "Pênaltis";
-  if (!basquete) return displayClock || "Ao vivo";
+  if (!porPeriodos) return displayClock || "Ao vivo";
   if (/END_PERIOD/.test(type.name)) return `Fim do ${period}º`;
   return `${period > 4 ? "Prorr." : `${period}º`} ${displayClock}`.trim();
 }
@@ -106,8 +126,9 @@ const semDono = (nome: string) => /\bTBD\b|\bWinner\b|\bLoser\b|\bSeed\b|\//i.te
 
 /** Lê um dia (20261226) ou um mês (202612). */
 export async function lerPlacares(competicao: string, datas: string): Promise<PartidaLida[]> {
-  const liga = LIGAS[competicao];
+  const liga = ligaDe(competicao);
   if (!liga) return [];
+  const extra = !LIGAS[competicao];
   const { events = [] } = await pedir<{ events?: Evento[] }>(`site/v2/sports/${liga}/scoreboard?dates=${datas}&limit=400`);
   return events.flatMap((e) => {
     const lados = e.competitions[0]?.competitors ?? [];
@@ -120,11 +141,16 @@ export async function lerPlacares(competicao: string, datas: string): Promise<Pa
       competicao,
       inicio: Date.parse(e.date),
       horaCerta: e.competitions[0].timeValid !== false && !/TBD/.test(name),
-      casa: chaveDoTime(casa.team.displayName),
-      fora: chaveDoTime(fora.team.displayName),
+      // Nas ligas extras o nome fica como vem: há clubes homônimos aos do cadastro.
+      casa: extra ? casa.team.displayName : chaveDoTime(casa.team.displayName),
+      fora: extra ? fora.team.displayName : chaveDoTime(fora.team.displayName),
+      times: extra
+        ? [casa, fora].map(({ team }) => ({ nome: team.shortDisplayName ?? team.displayName, cor: team.color ? `#${team.color}` : undefined, escudo: team.logo }))
+        : undefined,
+      local: extra ? e.competitions[0].venue?.fullName : undefined,
       estado: adiado ? "outro" as const : state === "in" ? "vivo" as const : state === "post" && completed !== false ? "fim" as const : "antes" as const,
       placar: [Number(casa.score) || 0, Number(fora.score) || 0],
-      tempo: tempoDe(e.status, liga.startsWith("basketball")),
+      tempo: tempoDe(e.status, !liga.startsWith("soccer")),
       fase: faseDe(e.season?.slug),
     }];
   });

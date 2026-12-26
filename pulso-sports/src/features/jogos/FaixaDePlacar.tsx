@@ -12,7 +12,7 @@ import type { Jogo } from "./tipos";
 /** Placar corrido: últimos resultados e próximos jogos, como na TV. */
 export function FaixaDePlacar({ pacote }: { pacote: Pacote }) {
   const agora = useAgora();
-  const jogos = useJogos(pacote);
+  const jogos = useJogos(pacote).filter((j) => !j.extra);
   if (agora === null) return <div className="h-[6.5rem] bg-preto-2" />;
 
   const hoje = emBrasilia(agora).dia;

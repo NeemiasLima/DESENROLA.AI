@@ -4,7 +4,7 @@ import type { Jogo, Time } from "./tipos";
  * A temporada inteira passa de 2.500 jogos. Para a página não pesar, cada um
  * viaja como uma linha curta e times e competições vão uma vez só.
  */
-type Extras = Partial<Pick<Jogo, "local" | "transmissao" | "destaque" | "selo" | "placar" | "aDefinir" | "ate">>;
+type Extras = Partial<Pick<Jogo, "local" | "transmissao" | "destaque" | "selo" | "placar" | "aDefinir" | "ate" | "extra">>;
 type Linha = [competicao: number, rodada: number, minuto: number, casa: number, fora: number, extras?: Extras];
 
 export type Pacote = {
@@ -31,6 +31,7 @@ export function empacotar(jogos: Jogo[], geradoEm = Date.now()): Pacote {
     if (j.placar) extras.placar = j.placar;
     if (j.aDefinir) extras.aDefinir = true;
     if (j.ate) extras.ate = j.ate;
+    if (j.extra) extras.extra = true;
     const linha: Linha = [
       indice(competicoes, `c|${j.competicao}`, { nome: j.competicao, modalidade: j.modalidade }),
       j.rodada ?? 0,
