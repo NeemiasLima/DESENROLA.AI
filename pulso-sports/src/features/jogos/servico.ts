@@ -5,6 +5,7 @@ import { SELECOES } from "@/features/copa/dados";
 import { sql } from "@/lib/banco";
 import { completarComResultados } from "./automatico";
 import { jogosDasOutrasLigas } from "./extras";
+import { juntarComGe } from "./ge";
 import { DIREITOS } from "./cadastro";
 import { FOTOS_DE_ESTADIO } from "./fotos";
 import { COR_DA_SELECAO, SELECOES_DE_2026 } from "./selecoes";
@@ -60,7 +61,7 @@ type Registro = Omit<RegistroDeJogo, "inicio" | "placar"> & {
 /** Do mais antigo ao mais distante: a temporada que está em jogo e o ano seguinte. */
 export const listarJogos = cache(async (): Promise<Jogo[]> => {
   const [principais, outros] = await Promise.all([listarDoSite(), jogosDasOutrasLigas()]);
-  return [...principais, ...outros].sort((a, b) => a.inicio - b.inicio);
+  return juntarComGe([...principais, ...outros]);
 });
 
 async function listarDoSite(): Promise<Jogo[]> {
