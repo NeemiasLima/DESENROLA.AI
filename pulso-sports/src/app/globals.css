@@ -605,9 +605,9 @@ dialog[open] {
   .quadro {
     position: absolute;
     width: var(--p);
-    height: calc(var(--p) * 0.62);
+    height: calc(var(--p) / 1.5);
     left: calc(var(--p) / -2);
-    top: calc(var(--chao) - var(--p) * 0.67);
+    top: calc(var(--chao) - var(--p) * 0.73);
     transform-style: preserve-3d;
     transform: rotateY(calc(var(--s) * -25deg));
     outline: 0.3rem solid var(--color-grafite);

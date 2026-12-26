@@ -58,6 +58,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Michelle Akers, 10 gols", craque: "Carin Jennings",
     brasil: "Caiu na fase de grupos, com uma vitória",
     texto: "A primeira edição teve jogos de 80 minutos. Michelle Akers marcou o gol do título aos 78, quando a final já ia para a prorrogação.",
+    foto: { credito: "historia1991", arquivo: "1991", legenda: "Os Estados Unidos erguem a taça na China" },
   },
   {
     ano: 1995, sede: "Suécia", datas: "5 a 18 de junho", podio: ["no", "de", "us", "cn"],
@@ -66,6 +67,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Ann Kristin Aarønes, 6 gols", craque: "Hege Riise",
     brasil: "Caiu na fase de grupos, com uma vitória",
     texto: "Vice em 1991, a Noruega voltou à final e resolveu em três minutos: Hege Riise abriu o placar aos 37 e Marianne Pettersen ampliou aos 40.",
+    foto: { credito: "historia1995", arquivo: "1995", legenda: "A Noruega ergue a taça na Suécia" },
   },
   {
     ano: 1999, sede: "Estados Unidos", datas: "19 de junho a 10 de julho", podio: ["us", "cn", "br", "no"],
@@ -74,6 +76,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Sissi e Sun Wen, 7 gols", craque: "Sun Wen",
     brasil: "Terceiro lugar, nos pênaltis contra a Noruega",
     texto: "Mais de 90 mil pessoas viram Brandi Chastain converter o pênalti do título e comemorar de joelhos. O Brasil subiu ao pódio pela primeira vez, com Sissi entre as artilheiras.",
+    foto: { credito: "historia1999", arquivo: "1999", legenda: "Os Estados Unidos erguem a taça em Pasadena" },
   },
   {
     ano: 2003, sede: "Estados Unidos", datas: "20 de setembro a 12 de outubro", podio: ["de", "se", "us", "ca"],
@@ -82,6 +85,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Birgit Prinz, 7 gols", craque: "Birgit Prinz",
     brasil: "Parou nas quartas, contra a Suécia",
     texto: "Nia Künzer saiu do banco e, de cabeça, fez o gol de ouro aos 98 minutos. Foi o último título mundial decidido por essa regra.",
+    foto: { credito: "historia2003", arquivo: "2003", legenda: "A Alemanha ergue a taça em Carson" },
   },
   {
     ano: 2007, sede: "China", datas: "10 a 30 de setembro", podio: ["de", "br", "us", "no"],
@@ -90,7 +94,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Marta, 7 gols", craque: "Marta",
     brasil: "Vice-campeão, a melhor campanha da história",
     texto: "O Brasil fez 4 a 0 nos Estados Unidos na semifinal e chegou à decisão. A Alemanha não sofreu nenhum gol na Copa inteira e foi a primeira a ganhar duas seguidas.",
-    foto: { credito: "historia2007", arquivo: "2007", legenda: "As campeãs na sacada da prefeitura de Frankfurt, em 2007" },
+    foto: { credito: "historia2007", arquivo: "2007", legenda: "A Alemanha ergue a taça em Xangai" },
   },
   {
     ano: 2011, sede: "Alemanha", datas: "26 de junho a 17 de julho", podio: ["jp", "us", "se", "fr"],
@@ -99,7 +103,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Homare Sawa, 5 gols", craque: "Homare Sawa",
     brasil: "Parou nas quartas, nos pênaltis, contra os Estados Unidos",
     texto: "O Japão ficou atrás duas vezes e buscou o empate nas duas. O segundo gol saiu aos 117 minutos, com Sawa. É o único título de uma seleção asiática.",
-    foto: { credito: "historia2011", arquivo: "2011", legenda: "O Japão recebe a taça em Frankfurt, em 17 de julho de 2011" },
+    foto: { credito: "historia2011", arquivo: "2011", legenda: "O Japão ergue a taça em Frankfurt" },
   },
   {
     ano: 2015, sede: "Canadá", datas: "6 de junho a 5 de julho", podio: ["us", "jp", "gb-eng", "de"],
@@ -108,6 +112,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Célia Šašić e Carli Lloyd, 6 gols", craque: "Carli Lloyd",
     brasil: "Caiu nas oitavas, contra a Austrália",
     texto: "Carli Lloyd fez três gols em 16 minutos, um deles do meio de campo. Foi a primeira Copa com 24 seleções e a primeira toda em grama sintética.",
+    foto: { credito: "historia2015", arquivo: "2015", legenda: "Os Estados Unidos erguem a taça em Vancouver" },
   },
   {
     ano: 2019, sede: "França", datas: "7 de junho a 7 de julho", podio: ["us", "nl", "se", "gb-eng"],
@@ -116,7 +121,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Rapinoe, Morgan e Ellen White, 6 gols", craque: "Megan Rapinoe",
     brasil: "Caiu nas oitavas, na prorrogação, contra a França",
     texto: "Quarto título dos Estados Unidos, que começaram a campanha com 13 a 0 na Tailândia. Marta chegou a 17 gols e passou o alemão Klose, que tinha 16 na Copa masculina.",
-    foto: { credito: "historia2019", arquivo: "2019", legenda: "Os Estados Unidos erguem a taça em Lyon, em 7 de julho de 2019" },
+    foto: { credito: "historia2019", arquivo: "2019", legenda: "Os Estados Unidos erguem a taça em Lyon" },
   },
   {
     ano: 2023, sede: "Austrália e Nova Zelândia", datas: "20 de julho a 20 de agosto", podio: ["es", "gb-eng", "se", "au"],
@@ -125,7 +130,7 @@ const EDICOES: Edicao[] = [
     artilheira: "Hinata Miyazawa, 5 gols", craque: "Aitana Bonmatí",
     brasil: "Caiu na fase de grupos",
     texto: "Primeira Copa com 32 seleções e quase dois milhões de torcedores. A Espanha tinha perdido de 4 a 0 para o Japão na fase de grupos e terminou campeã.",
-    foto: { credito: "historia2023", arquivo: "2023", legenda: "A Espanha com a taça em Sydney, em 20 de agosto de 2023" },
+    foto: { credito: "historia2023", arquivo: "2023", legenda: "A Espanha com a taça em Sydney" },
   },
 ];
 

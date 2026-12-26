@@ -69,6 +69,15 @@ export const FOTOS = {
   ary: { titulo: "Ary Borges, Alemanha x Brasil, 2023", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023-04-11_Fussball%2C_Frauen%2C_L%C3%A4nderspiel%2C_Deutschland_-_Brasilien_1DX_0105_by_Stepro.jpg" },
 
   // História da Copa Feminina
+  historia1991: { titulo: "Os Estados Unidos erguem a taça na China", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/1991.webp" },
+  historia1995: { titulo: "A Noruega ergue a taça na Suécia", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/1995.webp" },
+  historia1999: { titulo: "Os Estados Unidos erguem a taça em Pasadena", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/1999.webp" },
+  historia2003: { titulo: "A Alemanha ergue a taça em Carson", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2003.webp" },
+  historia2007: { titulo: "A Alemanha ergue a taça em Xangai", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2007.webp" },
+  historia2011: { titulo: "O Japão ergue a taça em Frankfurt", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2011.webp" },
+  historia2015: { titulo: "Os Estados Unidos erguem a taça em Vancouver", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2015.webp" },
+  historia2019: { titulo: "Os Estados Unidos erguem a taça em Lyon", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2019.webp" },
+  historia2023: { titulo: "A Espanha com a taça em Sydney", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/2023.webp" },
   historiaM1930: { titulo: "Uruguaios comemoram o título em Montevidéu", autor: "Th35nak35aja", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Uruguay_1930_festejando_su_victoria.jpg" },
   historiaM1934: { titulo: "A Itália comemora o título em Roma", autor: "Autor desconhecido", licenca: "Domínio público", url: "https://commons.wikimedia.org/wiki/File:Italy_celebrating_1934.jpg" },
   historiaM1938: { titulo: "A Itália com a taça em 1938", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/m1938.webp" },
@@ -94,10 +103,6 @@ export const FOTOS = {
   historiaM2026: { titulo: "A Espanha ergue a taça em Nova Jersey", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/historia/m2026.webp" },
   tacaRimet: { titulo: "Taça Jules Rimet (fundo recortado)", autor: "Reindertot", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Jules_Rimet_Cup.jpg" },
   tacaMasculina: { titulo: "Taça da Copa do Mundo (fundo recortado)", autor: "Djuradj Vujcic", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg" },
-  historia2007: { titulo: "Recepção às campeãs em Frankfurt, 2007", autor: "dontworry", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Roemerbalkon-weltmeisterinnen-empfang2007-001.jpg" },
-  historia2011: { titulo: "Japão campeão, 2011", autor: "Flight abilita", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Japan_team_wins_the_2011_FIFA_Women%27s_World_Cup_and_receives_an_award.jpg" },
-  historia2019: { titulo: "Estados Unidos campeões, 2019", autor: "Holly Cheng", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:FIFA_Women%27s_World_Cup_2019_Final_-_US_team_on_podium_%284%29.jpg" },
-  historia2023: { titulo: "Espanha campeã, 2023", autor: "Storm machine", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023FWWC_Final_%28celebration%29.jpg" },
 
   // Artilharia e estaduais
   artilharia_mcburnie: { titulo: "Oli McBurnie", autor: "Timmy96", licenca: "CC0", url: "https://commons.wikimedia.org/wiki/File:Oli_McBurnie_17102026_%283%29.jpg" },
