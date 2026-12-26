@@ -564,7 +564,7 @@ dialog[open] {
   }
 }
 
-/* História da Copa Feminina: corredor, pódio de títulos e galeria. */
+/* História das Copas: corredor e pódio de títulos. */
 @layer components {
   .corredor {
     --p: min(82vw, 46rem);
@@ -693,6 +693,17 @@ dialog[open] {
     perspective: calc(var(--c) * 9);
     perspective-origin: 50% 20%;
   }
+  .podio-largo {
+    --c: min(8.25rem, 9.6vw);
+    height: calc(var(--c) * 5.2);
+  }
+  .podio-largo .bloco-tacas {
+    height: calc(var(--c) * 0.95);
+    gap: 0;
+  }
+  .podio-largo .bloco-tacas img + img {
+    margin-left: calc(var(--c) * -0.08);
+  }
   .podio-balanco,
   .podio-mundo {
     position: absolute;
@@ -777,41 +788,6 @@ dialog[open] {
     gap: calc(var(--c) * 0.02);
   }
 
-  .moldura {
-    perspective: 900px;
-    aspect-ratio: 4 / 6.2;
-  }
-  @media (min-width: 64rem) {
-    .moldura {
-      aspect-ratio: 4 / 5.5;
-    }
-  }
-  .cartao-craque {
-    position: relative;
-    height: 100%;
-    background: var(--color-preto);
-    transform-style: preserve-3d;
-    transform: rotateX(calc(var(--py, 0) * -14deg)) rotateY(calc(var(--px, 0) * 18deg));
-    transition: transform 0.35s var(--ease-suave);
-    box-shadow: calc(var(--px, 0) * -1.6rem) calc(0.9rem + var(--py, 0) * -1.2rem) 1.8rem rgb(0 0 0 / 0.32);
-  }
-  .cartao-ano {
-    position: absolute;
-    left: -0.4rem;
-    top: 0.75rem;
-    padding: 0 0.7rem;
-    background: var(--color-amarelo);
-    color: var(--color-preto);
-    font-size: 1.9rem;
-    line-height: 1.35;
-    transform: translateZ(2.6rem);
-  }
-  .cartao-texto {
-    position: absolute;
-    inset: auto 0 0;
-    padding: 0.9rem;
-    transform: translateZ(1.6rem);
-  }
   @keyframes gira-podio {
     from {
       transform: rotateY(-13deg);
@@ -823,8 +799,7 @@ dialog[open] {
   @media (prefers-reduced-motion: reduce) {
     .corredor-mundo,
     .estacao,
-    .quadro,
-    .cartao-craque {
+    .quadro {
       transition: none;
     }
     .podio-balanco,

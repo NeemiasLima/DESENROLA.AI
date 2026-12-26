@@ -5,7 +5,9 @@ import { Artilheiros } from "@/features/artilharia/Artilheiros";
 import { listarCompeticoes } from "@/features/competicoes/servico";
 import { CaminhoDaSelecao } from "@/features/copa/CaminhoDaSelecao";
 import { ComoFunciona } from "@/features/copa/ComoFunciona";
+import { COPA_FEMININA } from "@/features/copa/historia";
 import { HistoriaDaCopa } from "@/features/copa/HistoriaDaCopa";
+import { COPA_MASCULINA } from "@/features/copa/historiaMasculina";
 import { CopaInterativa } from "@/features/copa/CopaInterativa";
 import { Emblema, temEmblema } from "@/features/competicoes/Emblema";
 import { AGENDA } from "@/features/competicoes/datas";
@@ -85,9 +87,10 @@ export default async function PaginaDaCompeticao({ params }: Props) {
           <ComoFunciona />
           <CopaInterativa />
           <CaminhoDaSelecao />
-          <HistoriaDaCopa />
+          <HistoriaDaCopa copa={COPA_FEMININA} />
         </>
       )}
+      {c.id === "copa-2026" && <HistoriaDaCopa copa={COPA_MASCULINA} />}
       {!ehCopa && daCompeticao.length > 0 && (
         <div className="claro emenda bg-branco text-preto">
           <div className="conteiner py-14">

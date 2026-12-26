@@ -48,13 +48,22 @@ const EXPERIENCIAS: Experiencia[] = [
     className: "lg:col-span-5",
   },
   {
+    href: "/competicoes/copa-2026#historia",
+    nome: "História da Copa masculina",
+    frase: "De 1930 a 2026: 23 edições e as oito campeãs em um corredor 3D.",
+    chamada: "Entrar no corredor",
+    fundo: "/imagens/competicoes/copa-2026.webp",
+    cor: "#1c5a8a",
+    className: "lg:col-span-6",
+  },
+  {
     href: "/competicoes/copa-feminina-2027#historia",
-    nome: "A história das Copas",
-    frase: "Um corredor em 3D por nove edições e suas campeãs.",
+    nome: "História da Copa feminina",
+    frase: "De 1991 a 2023: nove edições e as cinco campeãs.",
     chamada: "Entrar no corredor",
     fundo: "/imagens/historia/2023.webp",
     cor: "#8a6a00",
-    className: "lg:col-span-4",
+    className: "lg:col-span-6",
   },
   {
     href: "/competicoes/formula-1",
@@ -64,7 +73,7 @@ const EXPERIENCIAS: Experiencia[] = [
     fundo: "/imagens/noticias/antonelli.webp",
     cor: "#0b7d70",
     posicao: "50% 30%",
-    className: "lg:col-span-4",
+    className: "lg:col-span-6",
   },
   {
     href: "/jogos",
@@ -73,7 +82,7 @@ const EXPERIENCIAS: Experiencia[] = [
     chamada: "Abrir o calendário",
     fundo: "/imagens/competicoes/paranaense.webp",
     cor: "#7a1220",
-    className: "lg:col-span-4",
+    className: "lg:col-span-6",
   },
 ];
 
