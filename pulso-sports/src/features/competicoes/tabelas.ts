@@ -310,7 +310,7 @@ Gabriel Rossetto | North | 5 | rossetto-2026.webp
 Gabriel Moysés | URT | 5 | moyses-2026.webp`;
 
 export const GOLS_GAUCHO = `
-Wellisson | Avenida | 6
+Wellisson | Avenida | 6 | wellisson-2026.webp
 Fabinho Polhão | Monsoon | 6`;
 
 export const GOLS_PARANAENSE = `
@@ -319,7 +319,7 @@ Bruno Santos | Londrina | 5 | brunosantos-2026.webp
 Lucas Alves | Foz do Iguaçu | 5 | lucasalves-2026.webp`;
 
 export const GOLS_BAIANO = `
-Tiago Recife | Jequié | 7`;
+Tiago Recife | Jequié | 7 | tiago-2026.webp`;
 
 export const GOLS_CEARENSE = `
 Vina | Ceará | 6 | vina-2026.webp
