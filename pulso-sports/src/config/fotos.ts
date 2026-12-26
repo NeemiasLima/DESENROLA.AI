@@ -96,8 +96,6 @@ export const FOTOS = {
   artilharia_roord: { titulo: "Jill Roord", autor: "Hans Reefman", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Jill_Roord_in_2025_%28cropped%29.JPG" },
   artilharia_popp: { titulo: "Alexandra Popp", autor: "Steffen Prößdorf", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:2023_Alexandra_Popp_%28cropped%29.jpg" },
   artilharia_ilestedt: { titulo: "Amanda Ilestedt", autor: "Mikael Hervestad", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Sweden_-_Serbia_25_%28cropped2%29.jpg" },
-  artilharia_douglas: { titulo: "Douglas Souza", autor: "Fernando Frazão/Agência Brasil", licenca: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Douglas_Souza_Rio_2016.jpg" },
-  artilharia_brunolima: { titulo: "Bruno Lima", autor: "Secretaría de Deportes", licenca: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Bruno_Lima_-_Volleyball_at_the_2020_Summer_Olympics_-_Argentine_men_%28cropped%29.jpg" },
   artilharia_e_paulista: { titulo: "Arena do Corinthians", autor: "Alexandre Breveglieri", licenca: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:ARENA_CORINTHIANS.jpg" },
   artilharia_e_mineiro: { titulo: "Mineirão", autor: "Governo Federal Brasileiro", licenca: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Mineir%C3%A3o_%28Top_View%29.jpg" },
   artilharia_e_paranaense: { titulo: "Arena da Baixada, 2014", autor: "Luiz Carlos Volpato", licenca: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Arena-fifa-wc-2014_%289%29.jpg" },
@@ -191,6 +189,8 @@ export const FOTOS = {
   artilharia_jackson: { titulo: "Nicolas Jackson, no Aston Villa", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/jackson-2026.webp" },
   artilharia_wellisson: { titulo: "Wellisson, no Avenida", autor: "Folha da Terra, enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/wellisson-2026.webp" },
   artilharia_tiago: { titulo: "Tiago Recife, no Jequié", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/tiago-2026.webp" },
+  artilharia_douglas: { titulo: "Douglas Souza, ainda no Sada Cruzeiro", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/douglas-2026.webp" },
+  artilharia_brunolima: { titulo: "Bruno Lima, no Vôlei Renata", autor: "enviada pelo cliente", licenca: "licença a confirmar", url: "/imagens/jogadores/brunolima-2026.webp" },
 } satisfies Record<string, FotoCreditada>;
 
 export const creditoDe = ({ autor, licenca, url }: FotoCreditada) => ({ texto: `${autor}, ${licenca}`, url });

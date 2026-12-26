@@ -5,7 +5,7 @@ import { timePorNome } from "@/features/jogos/escudos";
 import { Camisa } from "./Camisa";
 
 /** Líderes com foto aberta, para o quadro grande: haaland.webp vira haaland-largo.webp. */
-const COM_FOTO_LARGA = new Set(["haaland-2026", "raphinha-2026", "pedro-2026", "robson-2026", "chiqueti-2026", "wellisson-2026", "dellatorre-2026", "jhuan-2026", "kaiojorge-2026", "viveros-2026", "calleri-2026", "gabigol-2026", "mbappe-26", "mbappe-franca", "doncic-2026", "antonelli", "douglas", "miyazawa", "vina-2026"]);
+const COM_FOTO_LARGA = new Set(["haaland-2026", "raphinha-2026", "pedro-2026", "robson-2026", "chiqueti-2026", "wellisson-2026", "dellatorre-2026", "jhuan-2026", "kaiojorge-2026", "viveros-2026", "calleri-2026", "gabigol-2026", "mbappe-26", "mbappe-franca", "doncic-2026", "antonelli", "douglas-2026", "miyazawa", "vina-2026"]);
 
 /** Aceita o nome do arquivo ou o endereço de uma imagem enviada pelo painel. */
 const endereco = (foto: string) => (foto.startsWith("/") ? foto : `/imagens/jogadores/${foto}`);

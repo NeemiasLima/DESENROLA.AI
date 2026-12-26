@@ -274,9 +274,9 @@ Lewis Hamilton | Ferrari | 1 | hamilton-clube.webp
 Charles Leclerc | Ferrari | 1 | leclerc-clube.webp`;
 
 export const PONTOS_SUPERLIGA = `
-Douglas Souza | Vôlei Renata | 149 | douglas.webp
+Douglas Souza | Vôlei Renata | 149 | douglas-2026.webp
 Oppenkoski | Sada Cruzeiro | 119 | oppenkoski-2026.webp
-Bruno Lima | Vôlei Renata | 117 | brunolima.webp`;
+Bruno Lima | Vôlei Renata | 117 | brunolima-2026.webp`;
 
 export const GOLS_COPINHA = `
 Jhuan Nunes | Bragantino | 6 | jhuan-2026.webp
