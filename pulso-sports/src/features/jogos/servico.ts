@@ -23,6 +23,7 @@ const SELECOES_POR_NOME: Record<string, Time> = Object.fromEntries(
       nome: s.nome,
       cor: COR_DA_SELECAO[s.bandeiras[0]] ?? "#1f3a5f",
       escudo: s.bandeiras.length === 1 ? `/imagens/bandeiras/${s.bandeiras[0]}.webp` : undefined,
+      jogador: s.bandeiras.join() === "br" ? { nome: "Geyse", foto: "geyse.webp" } : undefined,
     },
   ]),
 );
