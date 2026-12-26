@@ -311,7 +311,7 @@ Gabriel Moysés | URT | 5 | moyses-2026.webp`;
 
 export const GOLS_GAUCHO = `
 Wellisson | Avenida | 6 | wellisson-2026.webp
-Fabinho Polhão | Monsoon | 6`;
+Fabinho Polhão | Monsoon | 6 | fabinho-2026.webp`;
 
 export const GOLS_PARANAENSE = `
 Chiqueti | Athletico-PR | 5 | chiqueti-2026.webp
