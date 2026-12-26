@@ -221,7 +221,7 @@ export const GOLS_LALIGA = `
 Raphinha | Barcelona | 24 | raphinha-2026.webp
 Kylian Mbappé | Real Madrid | 17 | mbappe-26.webp
 Yassir Zabiri | Racing | 13 | zabiri-2026.webp
-Lamine Yamal | Barcelona | 12 | yamal-clube.webp
+Lamine Yamal | Barcelona | 12 | yamal-2026.webp
 Ante Budimir | Osasuna | 10 | budimir-2026.webp
 Fermín López | Barcelona | 10 | fermin-2026.webp
 Roberto Fernández | Espanyol | 9 | roberto-2026.webp
