@@ -1,3 +1,6 @@
+/** Sem nome quando a foto chegou sem a identificação. */
+export type Atleta = { nome?: string; foto: string };
+
 export type Time = {
   nome: string;
   /** Cor de fundo do time na faixa do jogo. */
@@ -10,7 +13,9 @@ export type Time = {
   /** Nome completo, para buscas em outros sites. */
   oficial?: string;
   /** Atleta do elenco atual; a foto sem fundo fica em /imagens/recortes. */
-  jogador?: { nome: string; foto: string };
+  jogador?: Atleta;
+  /** Vários do mesmo time: um por partida, em rodízio. */
+  elenco?: Atleta[];
 };
 
 /** Registro bruto, como vem da base aberta ou do cadastro manual. */

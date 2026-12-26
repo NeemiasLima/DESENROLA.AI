@@ -134,7 +134,7 @@ function Jogador({ time, lado }: { time: Time; lado: "casa" | "fora" }) {
       <Image
         key={time.jogador.foto}
         src={`/imagens/recortes/${time.jogador.foto}`}
-        alt={`${time.jogador.nome}, do ${time.nome}`}
+        alt={`${time.jogador.nome ?? "Jogador"}, do ${time.nome}`}
         fill
         sizes="14rem"
         className="object-contain object-bottom drop-shadow-[0_2px_5px_rgb(0_0_0/.45)]"

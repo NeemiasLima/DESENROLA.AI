@@ -36,8 +36,8 @@ export function empacotar(jogos: Jogo[], geradoEm = Date.now()): Pacote {
       indice(competicoes, `c|${j.competicao}`, { nome: j.competicao, modalidade: j.modalidade }),
       j.rodada ?? 0,
       j.inicio / 60_000,
-      indice(times, `t|${j.casa.oficial ?? j.casa.nome}`, j.casa),
-      indice(times, `t|${j.fora.oficial ?? j.fora.nome}`, j.fora),
+      indice(times, `t|${j.casa.oficial ?? j.casa.nome}|${j.casa.jogador?.foto}`, j.casa),
+      indice(times, `t|${j.fora.oficial ?? j.fora.nome}|${j.fora.jogador?.foto}`, j.fora),
     ];
     if (Object.keys(extras).length) linha.push(extras);
     return linha;
