@@ -3,8 +3,8 @@ import { unstable_cache } from "next/cache";
 import type { Jogo, Time } from "./tipos";
 
 /**
- * Futebol da agenda do ge (ge.globo.com/agenda): jogos de anteontem a depois de
- * amanhã, com canal de transmissão. Os dados vêm dentro da própria página, que o
+ * Agenda do ge (ge.globo.com/agenda), futebol e outros esportes: jogos de anteontem
+ * a depois de amanhã, com canal de transmissão. Os dados vêm dentro da própria página, que o
  * robots.txt deles permite ler. Não é um serviço aberto nem licenciado: se o
  * formato mudar ou o acesso for bloqueado, o site segue só com as outras fontes.
  */
@@ -24,7 +24,12 @@ type Evento = {
     liveWatchSources?: { name: string }[];
   };
 };
-type Dia = { championshipsAgenda: { championship: { name: string }; past?: Evento[]; now?: Evento[]; future?: Evento[] }[] | null };
+type Campeonatos = { championship: { name: string }; past?: Evento[]; now?: Evento[]; future?: Evento[] }[] | null;
+type Dia = { championshipsAgenda: Campeonatos; multisportTabAgenda?: { sport: { name: string }; championshipsAgenda: Campeonatos }[] | null };
+
+/** Nomes do ge → nomes que o site já usa. */
+const NOMES: Record<string, string> = { "Superliga Masculina de Vôlei": "Superliga", "Futebol Americano": "Futebol americano" };
+const nomeNoSite = (nome: string) => NOMES[nome] ?? nome;
 
 /** O objeto JSON que começa em `inicio`, contando as chaves. */
 function recortar(texto: string, inicio: number) {
@@ -44,17 +49,27 @@ function recortar(texto: string, inicio: number) {
 
 const CANAIS: Record<string, string> = { sportv: "sportv", globoplay: "Globoplay", premiere: "Premiere", globo: "Globo", tvglobo: "Globo", getv: "ge tv", cazetv: "CazéTV" };
 
+/** Um dos blocos da agenda: `sport` é o futebol, `multisport` os outros esportes. */
+function bloco(pagina: string, nome: "sport" | "multisport") {
+  const variavel = pagina.indexOf("window.dataSportsSchedule");
+  const chave = pagina.slice(Math.max(variavel, 0)).search(new RegExp(`\\b${nome}:`));
+  if (variavel < 0 || chave < 0) throw new Error("Agenda do ge em formato inesperado");
+  return Object.values(JSON.parse(recortar(pagina, pagina.indexOf("{", variavel + chave))) as Record<string, Dia>);
+}
+
 async function ler(): Promise<Jogo[]> {
   const resposta = await fetch(AGENDA, { cache: "no-store", signal: AbortSignal.timeout(15_000), headers: { "User-Agent": "PulsoSports/1.0" } });
   if (!resposta.ok) throw new Error(`ge respondeu ${resposta.status}`);
   const pagina = await resposta.text();
-  const variavel = pagina.indexOf("window.dataSportsSchedule");
-  const futebol = pagina.indexOf("sport:", variavel);
-  if (variavel < 0 || futebol < 0) throw new Error("Agenda do ge em formato inesperado");
-  const dias = JSON.parse(recortar(pagina, pagina.indexOf("{", futebol))) as Record<string, Dia>;
+  const futebol = bloco(pagina, "sport").map((d) => ({ modalidade: "Futebol", campeonatos: d.championshipsAgenda }));
+  const outros = bloco(pagina, "multisport").flatMap((d) =>
+    (d.multisportTabAgenda ?? []).map((a) => ({ modalidade: nomeNoSite(a.sport.name), campeonatos: a.championshipsAgenda })),
+  );
+  return [...futebol, ...outros].flatMap(({ modalidade, campeonatos }) => jogosDe(modalidade, campeonatos));
+}
 
-  return Object.values(dias).flatMap((dia) =>
-    (dia.championshipsAgenda ?? []).flatMap(({ championship, past = [], now = [], future = [] }) =>
+function jogosDe(modalidade: string, campeonatos: Campeonatos): Jogo[] {
+  return (campeonatos ?? []).flatMap(({ championship, past = [], now = [], future = [] }) =>
       [...past, ...now, ...future].flatMap(({ match }, n): Jogo[] => {
         if (!match?.firstContestant || !match.secondContestant) return [];
         // Horário de Brasília.
@@ -69,8 +84,8 @@ async function ler(): Promise<Jogo[]> {
         const canais = [...new Set((match.liveWatchSources ?? []).map((s) => CANAIS[s.name.toLowerCase().replace(/\s/g, "")] ?? s.name))];
         return [{
           id: `ge|${match.id}`,
-          competicao: championship.name,
-          modalidade: "Futebol",
+          competicao: nomeNoSite(championship.name),
+          modalidade,
           inicio,
           aDefinir: !match.startHour || undefined,
           casa,
@@ -83,7 +98,6 @@ async function ler(): Promise<Jogo[]> {
           extra: true,
         }];
       }),
-    ),
   );
 }
 
@@ -92,19 +106,23 @@ const previa = process.env.NEXT_PUBLIC_PREVIA === "1";
 
 const diaDe = (instante: number) => Math.floor((instante - 3 * 3_600_000) / 86_400_000);
 
+/** Palavras que vários times dividem: não bastam para dizer que é o mesmo time. */
+const COMUNS = ["manchester", "angeles", "york", "city", "united", "real", "atletico", "athletic"];
+
 const palavras = (t: Time) =>
-  new Set(
-    `${t.nome} ${t.oficial ?? ""}`
-      .normalize("NFD")
-      .replace(/\p{M}/gu, "")
-      .toLowerCase()
-      .split(/[^a-z0-9]+/)
-      .filter((p) => p.length > 3 && !["club", "clube", "futebol", "football", "esporte", "sport"].includes(p)),
-  );
-const parecidos = (a: Time, b: Time) => {
-  const de = palavras(b);
-  return a.nome.toLowerCase() === b.nome.toLowerCase() || [...palavras(a)].some((p) => de.has(p));
+  `${t.nome} ${t.oficial ?? ""}`
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((p) => p.length > 3 && !["club", "clube", "futebol", "football", "esporte", "sport"].includes(p));
+/** Com `forte`, só vale palavra que identifica o time sozinha. */
+const parecidos = (a: Time, b: Time, forte = false) => {
+  const de = new Set(palavras(b));
+  return a.nome.toLowerCase() === b.nome.toLowerCase() || palavras(a).some((p) => de.has(p) && !(forte && COMUNS.includes(p)));
 };
+/** "Futebol feminino" conta como futebol; o americano é outro esporte. */
+const esporte = (modalidade: string) => (modalidade === "Futebol americano" ? modalidade : modalidade.split(" ")[0]);
 
 /** O ge dá o canal dos jogos que o site já tem e acrescenta os que faltam. */
 export async function juntarComGe(jogos: Jogo[]): Promise<Jogo[]> {
@@ -113,9 +131,9 @@ export async function juntarComGe(jogos: Jogo[]): Promise<Jogo[]> {
   for (const g of doGe) {
     // O mesmo jogo: os dois times no mesmo dia (os horários às vezes divergem) ou um deles no mesmo horário.
     const i = lista.findIndex((j) => {
-      if (!j.modalidade.startsWith("Futebol")) return false;
-      const [casa, fora] = [parecidos(j.casa, g.casa), parecidos(j.fora, g.fora)];
-      return (casa && fora && diaDe(j.inicio) === diaDe(g.inicio)) || ((casa || fora) && Math.abs(j.inicio - g.inicio) <= 20 * 60_000);
+      if (esporte(j.modalidade) !== esporte(g.modalidade)) return false;
+      if (diaDe(j.inicio) === diaDe(g.inicio) && parecidos(j.casa, g.casa) && parecidos(j.fora, g.fora)) return true;
+      return Math.abs(j.inicio - g.inicio) <= 20 * 60_000 && (parecidos(j.casa, g.casa, true) || parecidos(j.fora, g.fora, true));
     });
     if (i >= 0) {
       if (g.transmissao) lista[i] = { ...lista[i], transmissao: g.transmissao };
