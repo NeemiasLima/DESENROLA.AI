@@ -41,7 +41,7 @@ export const LINHAS = [
     aderecos: [['cerejas', 'a'], ['mecha-amarela', 'b']],
   },
   {
-    id: 'chocolate', novo: true, nome: 'Banho de Chocolate', palavras: ['Banho de', 'Chocolate'], preco: 39.9, peso: '1 kg',
+    id: 'chocolate', novo: true, foto: true, nome: 'Banho de Chocolate', palavras: ['Banho de', 'Chocolate'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos macios e cheios de brilho.',
     descricao: 'Creme de pentear encorpado, inspirado em chocolate derretido.',
     textura: 'Cremosa e envolvente.',
