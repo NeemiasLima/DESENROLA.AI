@@ -24,6 +24,16 @@
 .com-3d canvas{opacity:1}
 .compra__foto{position:absolute;left:50%;top:8%;height:80%;width:auto;transform:translateX(-50%)}
 .com-3d .compra__foto{display:none}
+.compra__modelo{display:none}
+.na-modelo .compra__modelo{display:block}
+.compra__modelo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:16% 0;animation:surge .6s var(--sai)}
+@keyframes surge{from{transform:translateY(5%);opacity:0}}
+.compra__palco{overflow:hidden}
+.na-modelo canvas,.na-modelo .compra__foto,.na-modelo .compra__controles{visibility:hidden}
+.modos{position:absolute;z-index:2;top:18px;left:18px;display:flex;gap:4px;padding:4px;border-radius:17px;background:#fff}
+.modos[hidden]{display:none}
+.modos button{min-height:42px;padding:0 16px;border-radius:13px;font-weight:600;font-size:14px}
+.modos [aria-pressed=true]{background:var(--tinta);color:#fff}
 .compra__controles{position:absolute;inset:auto 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
 .compra__controles button{pointer-events:auto}
 .compra__controles span{font-size:14px;font-weight:500;background:#fff;border-radius:12px;padding:6px 12px}
@@ -63,7 +73,7 @@
   .fila__pote{bottom:68px}
   .fila strong{font-size:16px}
   .compra{grid-template-columns:1fr;border-radius:28px}
-  .compra__palco{min-height:min(520px,112vw)}
+  .compra__palco{min-height:min(560px,128vw)}
 }
 @media(max-width:600px){.fila em{right:12px;font-size:12px;padding:5px 10px}}
 @media(max-width:480px){.fila button{height:214px}.fila__pote{bottom:84px}.textura{grid-template-columns:104px 1fr;gap:12px}.compra__acao .botao{min-width:0}}

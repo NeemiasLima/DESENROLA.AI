@@ -36,7 +36,7 @@ Celulares e aparelhos modestos recebem menos nitidez, plástico mais simples, me
 
 - **3D em tempo real:** os oito potes (GLB próprio, com tampa que abre), as mechas do seletor, as molinhas e as presilhas da abertura.
 - **Render 2D feito a partir de cenas 3D próprias:** cenários, cerejas, morango, chocolate, coco, abacate, gota, estrela, bolha, mechas soltas, escova, nuvens e porção de creme. As versões `perto-*` são desfocadas e ficam em primeiro plano, para dar profundidade.
-- **Fotos geradas por IA (Higgsfield, modelo Soul 2):** a modelo da abertura e o trio do final. São pessoas fictícias. O balanço do cabelo é uma distorção da foto, limitada pela máscara `modelo-mapa.webp`; não é cabelo 3D.
+- **Fotos geradas por IA (Higgsfield, modelo Soul 2):** a modelo da abertura e o trio do final. São pessoas fictícias. As fotos de morango, coco e abacate na compra foram geradas no ChatGPT e enviadas pelo dono do projeto; para incluir outro sabor, prepare `modelo-<id>.webp` e marque `foto: true` em `src/dados/linhas.js`. O balanço do cabelo é uma distorção da foto, limitada pela máscara `modelo-mapa.webp`; não é cabelo 3D.
 
 ## Refazer os ativos
 
@@ -52,6 +52,7 @@ python ferramentas/montar-imagens.py <potes> <objetos> assets/img           # ki
 node   ferramentas/compactar-glb.mjs <glb-do-blender> ferramentas/modelos-completos
 node   ferramentas/separar-pote.mjs <glb-do-blender>/power.glb assets/modelos
 python ferramentas/fotos/recortar-croma.py <foto-fundo-verde.png> <recorte.png>
+python ferramentas/fotos/preparar-sabores.py <recortes> assets/img coco
 python ferramentas/fotos/preparar.py <modelo.png> <trio.png> assets/img
 ```
 

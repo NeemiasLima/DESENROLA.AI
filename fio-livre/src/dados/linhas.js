@@ -5,6 +5,7 @@
  *   midia.modelo   opcional: GLB/GLTF exclusivo do produto, já pintado, com os nós "corpo", "tampa", "rotulo" e "creme"
  *   midia.recorte  imagem com fundo transparente, usada antes do 3D carregar ou sem WebGL
  *   midia.textura  recorte do creme
+ *   foto: true     há fotos da modelo com o pote: assets/img/modelo-<id>.webp e modelo-<id>-celular.webp
  */
 export const LINHAS = [
   {
@@ -48,7 +49,7 @@ export const LINHAS = [
     aderecos: [['chocolate', 'a'], ['mecha-amarela', 'b']],
   },
   {
-    id: 'morango', novo: true, nome: 'Beijo de Morango', palavras: ['Beijo de', 'Morango'], preco: 39.9, peso: '1 kg',
+    id: 'morango', novo: true, foto: true, nome: 'Beijo de Morango', palavras: ['Beijo de', 'Morango'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos leves e soltinhos.',
     descricao: 'Creme de pentear leve, inspirado em morango com leite.',
     textura: 'Leve como chantili.',
@@ -56,7 +57,7 @@ export const LINHAS = [
     aderecos: [['morango', 'a'], ['mecha-castanha', 'b']],
   },
   {
-    id: 'coco', novo: true, nome: 'Brisa de Coco', palavras: ['Brisa de', 'Coco'], preco: 39.9, peso: '1 kg',
+    id: 'coco', novo: true, foto: true, nome: 'Brisa de Coco', palavras: ['Brisa de', 'Coco'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos leves, com movimento.',
     descricao: 'Creme de pentear bem leve, inspirado em água e leite de coco.',
     textura: 'Fresca e levinha.',
@@ -64,7 +65,7 @@ export const LINHAS = [
     aderecos: [['coco', 'a'], ['mecha-castanha', 'b']],
   },
   {
-    id: 'abacate', novo: true, nome: 'Toque de Abacate', palavras: ['Toque de', 'Abacate'], preco: 39.9, peso: '1 kg',
+    id: 'abacate', novo: true, foto: true, nome: 'Toque de Abacate', palavras: ['Toque de', 'Abacate'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos nutridos e encorpados.',
     descricao: 'Creme de pentear encorpado, inspirado em abacate batido.',
     textura: 'Amanteigada.',

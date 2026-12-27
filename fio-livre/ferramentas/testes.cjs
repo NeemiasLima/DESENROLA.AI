@@ -11,7 +11,7 @@ const cenaEm = (p, i) => p.waitForFunction(i => document.querySelector('.cena.at
 const G = {
   async sacola() {
     const { b, p } = await abrir({ reducedMotion: 'reduce' }), n = () => p.textContent('#abrir-sacola [data-contador]'), sub = async () => (await p.textContent('.passo--itens [data-subtotal]')).replace(/\s/g, ' ');
-    await p.evaluate(() => document.querySelector('#comprar').scrollIntoView()); await p.click('#qtd-mais'); ok((await p.textContent('#compra-preco')).includes('79,80'), 'quantidade 2 mostra R$ 79,80');
+    await p.evaluate(() => document.querySelector('#comprar').scrollIntoView()); await p.click('#fila [data-linha=power]'); await p.click('#qtd-mais'); ok((await p.textContent('#compra-preco')).includes('79,80'), 'quantidade 2 mostra R$ 79,80');
     await p.click('#comprar-agora'); ok(await n() === '2', 'adiciona 2 unidades'); await p.click('#fila [data-linha=brilho]'); ok(await p.textContent('#compra-nome') === 'Brilho Extremo', 'troca o produto'); await p.click('#comprar-agora');
     await p.click('#abrir-sacola'); ok(await sub() === 'R$ 119,70', 'subtotal de 3 itens R$ 119,70'); await p.click('[data-foco=mais-power]'); ok(await n() === '4', 'aumenta'); ok(await p.evaluate(() => document.activeElement.dataset.foco) === 'mais-power', 'foco continua no botão');
     await p.click('[data-foco=menos-power]'); await p.click('[data-foco=menos-power]'); ok(await sub() === 'R$ 79,80', 'diminui e recalcula'); await p.click('[data-acao=tirar][data-id=brilho]'); ok(await n() === '1', 'remove item');
@@ -28,6 +28,7 @@ const G = {
     ok(mc > 3 && mr < mc / 4, `balançar mexe o cabelo (${mc.toFixed(1)}) e poupa o rosto (${mr.toFixed(1)})`);
     await p.evaluate(() => document.querySelector('#filtros').scrollIntoView({ behavior: 'instant' })); const n = () => p.locator('#fila li:visible').count();
     ok(await n() === 10, 'loja mostra 10 produtos'); await p.click('#filtros >> text=Kits'); ok(await n() === 2, 'filtro Kits'); await p.click('#filtros >> text=Lançamentos'); ok(await n() === 4, 'filtro Lançamentos'); await p.click('#filtros >> text=Tudo');
+    await p.click('#fila [data-linha=coco]'); await p.waitForSelector('.com-3d'); const foto = () => p.isVisible('#compra-modelo'); ok(await foto() && (await p.getAttribute('#compra-modelo', 'alt')).includes('Coco'), 'coco mostra a modelo com o pote'); await p.click('#modos >> text=Em 3D'); ok(!(await foto()) && await p.isVisible('#abrir-pote'), 'alterna para o 3D'); await p.click('#fila [data-linha=brilho]'); ok(!(await foto()) && !(await p.isVisible('#modos')), 'sabor sem foto fica só no 3D');
     await p.click('#fila [data-linha=kit-doce]'); await p.click('#comprar-agora'); await p.click('#abrir-sacola'); await p.waitForTimeout(700); ok((await p.textContent('.passo--itens [data-subtotal]')).includes('69,90'), 'kit entra na sacola por R$ 69,90');
     await p.reload(); await p.waitForSelector('html.pronto'); ok(await p.textContent('#abrir-sacola b') === '1', 'kit persiste'); ok(!p.erros.length, 'sem erros ' + p.erros.join('|')); await b.close();
   },

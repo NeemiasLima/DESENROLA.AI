@@ -86,5 +86,5 @@ Promise.race([Promise.all([palcoPronto, document.fonts.ready, espera(reduzido ? 
 });
 new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); pacote3d.then(async m => {
   const v = m.criarVisualizador($('#compra-3d'), { reduzido }); await compra.usarVisor(v);
-  new IntersectionObserver(x => v.ligar(x[0].isIntersecting)).observe($('#compra-3d'));
+  new IntersectionObserver(x => compra.visivel(x[0].isIntersecting)).observe($('#compra'));
 }).catch(() => {}); }, { rootMargin: '60% 0px' }).observe($('#compra'));
