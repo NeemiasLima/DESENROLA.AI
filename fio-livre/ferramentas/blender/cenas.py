@@ -90,6 +90,23 @@ elif cena == 'morango':
     respingo((X(-.96), 1.6, 1.0), 1.5*k, le, 2, 1); respingo((X(.96), 1.6, .9), 1.5*k, le, 5, -1); respingo((X(-1.04), 3, 5.2), 1.1*k, ro, 8, 1); respingo((X(1.04), 3, 5.4), 1.1*k, ro, 11, -1)
     for x, y, z, r, q in ((-.86, .4, 6.6, 1.05, .4), (.88, .4, 6.9, .95, -.45), (-.93, -.4, 2.5, 1.2, -.35), (.91, -.4, 2.3, 1.3, .3), (-.52, 2.6, 8.2, .55, .6), (.55, 2.6, 8.1, .5, -.7)): morango((X(x), y, z), r*k, mv, ms, mf, (.15, q, x * 2))
     for i in range(22): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(-1, 4), rnd.uniform(1.2, 8.7)), rnd.uniform(.06, .24)*k, (le, ro, le, mv)[i % 4])
+elif cena == 'coco':
+    mundo('#e8fbff', .75); parede('#35bfdf'); luzes(.68, centro='#d8f8ff')
+    mc, me, mb, fo, le = brilho('#7a4424', rug=.6, verniz=.1), brilho('#4a2612', rug=.6, verniz=.1), brilho('#fffdf6', rug=.3, sss=.15), brilho('#3f9a3a', rug=.4, verniz=.4), material('leite', '#fffaf2', .14, .8, sss=.15); ag = brilho('#7fdcf2', rug=.1)
+    onda(material('creme', '#fff6e6', .22, .7, sss=.2), -.5, 34, 9, -4, .55, 7.3, sobe=.4)
+    for x, z, ry, rz, e in ((-1.12, 8.3, .1, .15, 1.0), (-1.10, 9.6, .45, -.25, .95), (-1.08, 7.0, -.25, .3, .8)): folha_palmeira((X(x), 2.4, z), e*k, fo, (.35, ry, rz)); folha_palmeira((X(-x), 2.4, z), e*k, fo, (.35, ry, math.pi - rz))
+    respingo((X(-.98), 1.8, 1.2), 1.45*k, le, 3, 1); respingo((X(.98), 1.8, 1.0), 1.45*k, le, 6, -1)
+    coco_metade((X(-.86), -.2, 1.9), 1.35*k, mc, mb, (.95, .30, .2)); coco_inteiro((X(-1.02), 1.8, 3.9), 1.0*k, mc, me, (.9, .4, 0))
+    coco_metade((X(.88), -.2, 2.1), 1.45*k, mc, mb, (.9, -.35, -.2)); coco_inteiro((X(1.02), 1.9, 4.3), 1.0*k, mc, me, (1.0, -.5, .4))
+    for i in range(26): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(-1, 4), rnd.uniform(1.4, 8.2)), rnd.uniform(.06, .22)*k, (le, ag, le)[i % 3])
+elif cena == 'abacate':
+    mundo('#fbffe0', .7); parede('#b4d94a'); luzes(.64, (1, 1, .92), centro='#f6ffc0')
+    mc, mk, fo, am_ = brilho('#2f5a14', rug=.38, verniz=.5), brilho('#7a4320', rug=.3), brilho('#4f9a24', rug=.4, verniz=.4), brilho('#ffcf24'); cr = brilho('#8cc63a', rug=.16); cl = brilho('#d6ec7c', rug=.2); mp = lambda: brilho('#e6e68a', rug=.3, verniz=.5)
+    onda(material('creme', '#cfe86c', .2, .8, sss=.15), -.5, 34, 9, -4, .55, 9.1, sobe=.4)
+    respingo((X(-.98), 2.0, 1.0), 1.5*k, cr, 2, 1); respingo((X(.98), 2.0, .9), 1.5*k, cr, 7, -1); respingo((X(-1.04), 3, 5.0), 1.0*k, cl, 9, 1); respingo((X(1.04), 3, 5.2), 1.0*k, cl, 4, -1)
+    abacate_metade((X(-.86), -.3, 2.3), 1.5*k, mc, mp(), mk, (.05, -.30, .35)); abacate_metade((X(.88), -.3, 2.5), 1.55*k, mc, mp(), None, (.05, .32, -.35))
+    abacate_inteiro((X(-.90), .8, 6.6), 1.05*k, mc, (.2, .75, .2)); abacate_metade((X(.90), .8, 6.7), 1.0*k, mc, mp(), mk, (.05, -.55, -.2)); abacate_inteiro((X(1.04), 1.8, 4.3), .8*k, mc, (.2, -.6, 0))
+    for i in range(24): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(-1, 4), rnd.uniform(1.4, 8.6)), rnd.uniform(.06, .22)*k, (cr, cl, am_, cl)[i % 4])
 elif cena == 'fio':
     mundo('#ffe6ff', .75); parede('#d79bff', 4.2, rug=.85); luzes(.62, centro=None)
     pk = brilho('#ff1f8f', rug=.25); pe = brilho('#e4006d', rug=.25); am_ = brilho('#ffb800'); ci = brilho('#8a35e6')

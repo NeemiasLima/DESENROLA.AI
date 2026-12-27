@@ -11,6 +11,8 @@ const LINHAS = [
   { id: 'definicao', nome: ['Definição', 'Total'],   frase: ['Cachos definidos', 'por mais tempo'],    base: '#cf0b2f', claro: '#f5475c', fundo: '#97031f', logo: '#fff6ea', texto: '#fff6ea', extra: '#ffcf24' },
   { id: 'chocolate', nome: ['Banho de', 'Chocolate'], frase: ['Cachos macios', 'e cheios de brilho'],  base: '#5b2a17', claro: '#8d4a2b', fundo: '#3b180c', logo: '#fff6ea', texto: '#fff6ea', extra: '#ffb45c' },
   { id: 'morango',   nome: ['Beijo de', 'Morango'],   frase: ['Cachos leves', 'e soltinhos'],          base: '#ff8fab', claro: '#ffc0cf', fundo: '#f7567c', logo: '#c4062f', texto: '#8a0528', extra: '#4f9a24', pilula: '#fff6ea' },
+  { id: 'coco',      nome: ['Brisa de', 'Coco'],      frase: ['Cachos leves', 'com movimento'],        base: '#fffaf0', claro: '#c4edf7', fundo: '#57cbe6', logo: '#0f8fb3', texto: '#5a2e16', extra: '#8a4b22', pilula: '#fff6ea' },
+  { id: 'abacate',   nome: ['Toque de', 'Abacate'],   frase: ['Cachos nutridos', 'e encorpados'],      base: '#4f8f22', claro: '#a8d15a', fundo: '#2f6414', logo: '#fff6ea', texto: '#fff6ea', extra: '#ffcf24' },
 ];
 const W = 3072, H = 954;
 // mecha ilustrada: fios paralelos ondulando juntos e afinando na ponta

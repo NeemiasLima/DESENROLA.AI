@@ -26,7 +26,7 @@ Loja-conceito de creme de pentear. HTML, CSS e JavaScript, com Three.js carregad
 
 ### Criar um sabor ou trocar um pote
 
-Todas as linhas usam a mesma forma (`assets/modelos/pote.glb` e `creme.glb`). Um sabor novo é um bloco em `src/dados/linhas.js` com `cores.pote`, `cores.tampa` e a arte em `assets/img/rotulo-<id>.webp`, mais as imagens de cenário. Para um pote com forma própria, preencha `midia.modelo` com um GLB que tenha os nós `corpo` e `rotulo` (`tampa` e `creme` são opcionais). Os seis potes completos, já pintados, estão em `ferramentas/modelos-completos/`.
+Todas as linhas usam a mesma forma (`assets/modelos/pote.glb` e `creme.glb`). Um sabor novo é um bloco em `src/dados/linhas.js` com `cores.pote`, `cores.tampa` e a arte em `assets/img/rotulo-<id>.webp`, mais as imagens de cenário. Para um pote com forma própria, preencha `midia.modelo` com um GLB que tenha os nós `corpo` e `rotulo` (`tampa` e `creme` são opcionais). Os oito potes completos, já pintados, estão em `ferramentas/modelos-completos/`.
 
 ### Modo leve
 
@@ -34,8 +34,8 @@ Celulares e aparelhos modestos recebem menos nitidez, plástico mais simples, me
 
 ## O que é 3D de verdade e o que é imagem
 
-- **3D em tempo real:** os seis potes (GLB próprio, com tampa que abre), as mechas do seletor, as molinhas e as presilhas da abertura.
-- **Render 2D feito a partir de cenas 3D próprias:** cenários, cerejas, morango, chocolate, gota, estrela, bolha, mechas soltas, escova, nuvens e porção de creme. As versões `perto-*` são desfocadas e ficam em primeiro plano, para dar profundidade.
+- **3D em tempo real:** os oito potes (GLB próprio, com tampa que abre), as mechas do seletor, as molinhas e as presilhas da abertura.
+- **Render 2D feito a partir de cenas 3D próprias:** cenários, cerejas, morango, chocolate, coco, abacate, gota, estrela, bolha, mechas soltas, escova, nuvens e porção de creme. As versões `perto-*` são desfocadas e ficam em primeiro plano, para dar profundidade.
 - **Fotos geradas por IA (Higgsfield, modelo Soul 2):** a modelo da abertura e o trio do final. São pessoas fictícias. O balanço do cabelo é uma distorção da foto, limitada pela máscara `modelo-mapa.webp`; não é cabelo 3D.
 
 ## Refazer os ativos

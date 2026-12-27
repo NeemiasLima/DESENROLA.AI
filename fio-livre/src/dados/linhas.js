@@ -55,6 +55,22 @@ export const LINHAS = [
     cores: { pote: '#ff8fab', tampa: '#ff86a5', palco: '#c4062f', fundo: '#ffb0c2', forte: '#ff8fab', escura: '#8a0528', titulo: '#8a0528', letras: '#d3072f', texto: '#5a0620', mecha: ['#ff7f9f', '#ffd9e1', '#d93a62'] },
     aderecos: [['morango', 'a'], ['mecha-castanha', 'b']],
   },
+  {
+    id: 'coco', novo: true, nome: 'Brisa de Coco', palavras: ['Brisa de', 'Coco'], preco: 39.9, peso: '1 kg',
+    frase: 'Cachos leves, com movimento.',
+    descricao: 'Creme de pentear bem leve, inspirado em água e leite de coco.',
+    textura: 'Fresca e levinha.',
+    cores: { pote: '#fdf6ea', tampa: '#fffaf2', palco: '#4cc7e3', fundo: '#8fdff0', forte: '#22b3d6', escura: '#0b6f8c', titulo: '#063b4a', texto: '#06303d', mecha: ['#38c3e2', '#e2f9ff', '#0f86a6'] },
+    aderecos: [['coco', 'a'], ['mecha-castanha', 'b']],
+  },
+  {
+    id: 'abacate', novo: true, nome: 'Toque de Abacate', palavras: ['Toque de', 'Abacate'], preco: 39.9, peso: '1 kg',
+    frase: 'Cachos nutridos e encorpados.',
+    descricao: 'Creme de pentear encorpado, inspirado em abacate batido.',
+    textura: 'Amanteigada.',
+    cores: { pote: '#579824', tampa: '#5fa329', palco: '#f3e27a', fundo: '#b4d94a', forte: '#4f8f22', escura: '#28520f', titulo: '#6b3a1e', letras: '#2f6414', mecha: ['#5c9f28', '#d4ec7e', '#2f6414'] },
+    aderecos: [['abacate', 'a'], ['mecha-amarela', 'b']],
+  },
 ].map(l => ({
   ...l,
   midia: {

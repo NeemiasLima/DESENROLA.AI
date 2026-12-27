@@ -10,6 +10,8 @@ CORES = {  # corpo, tampa, creme (sRGB); o creme tem a cor do pote
     'definicao': ('#cf0b2f', '#d80e34', '#cf0b2f'),
     'chocolate': ('#5b2a17', '#66301b', '#5b2a17'),
     'morango':   ('#ff8fab', '#ff86a5', '#ff8fab'),
+    'coco':      ('#fdf6ea', '#fffaf2', '#fdf6ea'),
+    'abacate':   ('#579824', '#5fa329', '#579824'),
 }
 ROT_Z0, ROT_Z1, ROT_R = .27, 2.22, 1.006   # faixa do rótulo
 

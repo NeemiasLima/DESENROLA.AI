@@ -67,9 +67,9 @@ html:not(.pronto) .abertura__texto,html:not(.pronto) .topo{opacity:0}
 .ficha__acao{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .ativa .ficha,.ativa .troca,.ativa .creme{animation:chega .7s var(--sai) .1s both}
 @keyframes chega{from{transform:translateY(60px)}}
-.troca{right:var(--margem);bottom:clamp(16px,3.6svh,36px);display:flex;align-items:center;gap:4px;padding:7px;border-radius:22px;background:#fff}
+.troca{right:var(--margem);bottom:clamp(16px,3.6svh,36px);display:flex;align-items:center;gap:2px;padding:7px;border-radius:22px;background:#fff}
 .troca__seta{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--tinta);color:#fff}
-.troca__cor{flex:0 1 38px;min-width:26px;height:48px;display:grid;place-items:center}
+.troca__cor{flex:0 1 36px;min-width:22px;height:48px;display:grid;place-items:center}
 .troca__cor::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);transition:transform .3s var(--sai)}
 .troca__cor[aria-current]::before{transform:scale(1.25);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c)}
 .creme{right:calc(var(--margem) + 12px);bottom:calc(clamp(16px,3.6svh,36px) + 66px);width:min(250px,20vw)}

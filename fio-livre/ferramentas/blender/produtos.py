@@ -31,6 +31,9 @@ elif op == 'adereco':
     if n == 'gota': gota((0, 0, 1.2), .95, b('#ff9d00', rug=.08), 1.5, (0, .25, 0))
     if n == 'favo': cilindro((0, 0, 1.4), 1.3, .7, b('#ffb300', rug=.3), .12, (math.pi/2, .3, .35), 6); 
     if n == 'bolha': esfera((0, 0, 1.4), 1.3, b('#ff4fa8', rug=.08)); esfera((1.25, -.5, 2.5), .32, b('#ff4fa8', rug=.08))
+    casca, fibra = b('#7a4424', rug=.6, verniz=.1), b('#2f5a14', rug=.38, verniz=.5)
+    if n == 'coco': coco_metade((0, 0, 1.35), 1.42, casca, b('#fffdf6', rug=.3, sss=.15), (.95, .28, .2))
+    if n == 'abacate': abacate_metade((0, 0, 1.45), 1.2, fibra, b('#e6e68a', rug=.3, verniz=.5), b('#7a4320', rug=.3), (.05, -.32, -.42))
     if n == 'morango': morango((0, 0, 1.45), 1.15, b('#d3072f', rug=.18), b('#ffc94a', rug=.35), b('#4f9a24', rug=.45, verniz=.3), (.22, -.32, .3))
     if n == 'chocolate': barra((0, 0, 1.4), .98, b('#4a2010', rug=.28, verniz=.55), 2, 3, (.12, .38, .42))
     if n.startswith('presilha'):

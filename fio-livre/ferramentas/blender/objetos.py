@@ -249,3 +249,64 @@ def escova(pos, k, mat, mb, mp, rot=(0, 0, 0)):
             if (x / .66) ** 2 + (z / .95) ** 2 < 1:
                 g.append(tubo([(x, -.25, z), (x * 1.08, -.72, z * 1.04)], .014, mp)); g.append(esfera((x * 1.08, -.73, z * 1.04), .032, mp, seg=12))
     return _grupo('escova', g, pos, k, rot)
+
+def _torno_simples(nome, perfil, mat, seg=96, ruido=0, arco=1.0, ini=0.0):
+    v, f = [], []; n = len(perfil); fecha = arco >= 1; col = seg if fecha else seg + 1
+    for i, (r, z) in enumerate(perfil):
+        for j in range(col):
+            a = ini + j / seg * 2 * math.pi * arco; k = 1 + ruido * (math.sin(a * 23 + z * 31) * .5 + math.sin(a * 41 - z * 17) * .35 + math.sin(a * 7 + z * 61) * .4)
+            v.append((r * k * math.cos(a), r * k * math.sin(a), z))
+    for i in range(n - 1):
+        for j in range(seg): q = (j + 1) % col if fecha else j + 1; f.append((i*col+j, i*col+q, (i+1)*col+q, (i+1)*col+j))
+    return _obj(nome, v, f, mat)
+
+def coco_metade(pos, r, mc, mb, rot=(0, 0, 0)):
+    """Meio coco com a abertura para cima: casca fibrosa por fora, polpa branca por dentro."""
+    q = [i / 40 * math.pi / 2 for i in range(41)]
+    casca = [(max(.001, math.sin(a)), -math.cos(a)) for a in q] + [(.985, .03), (.94, .035), (.925, .0)]
+    polpa = [(.93, .012), (.90, .03), (.78, .03), (.755, .012)] + [(max(.001, .755 * math.sin(a)), -.755 * math.cos(a)) for a in reversed(q)]
+    return _grupo('coco', [_torno_simples('casca', casca, mc, 140, .012), _torno_simples('polpa', polpa, mb, 120)], pos, r, rot)
+
+def coco_inteiro(pos, r, mc, me, rot=(0, 0, 0)):
+    q = [i / 70 * math.pi for i in range(71)]; g = [_torno_simples('casca', [(max(.001, math.sin(a)), 1.06 * math.cos(a)) for a in q], mc, 150, .014)]
+    for k in range(3): a = k / 3 * 2 * math.pi; g.append(esfera((.27 * math.cos(a), .27 * math.sin(a), 1.0), .115, me, (1, 1, .5), 24))
+    return _grupo('coco', g, pos, r, rot)
+
+def folha_palmeira(pos, k, mat, rot=(0, 0, 0), n=26):
+    """Folha de palmeira arqueada, com folíolos dos dois lados."""
+    esp = lambda t: Vector((t * 5.2, 0, 1.5 * math.sin(t * 1.9) - 2.1 * t * t)); g = [tubo([esp(i / 6) for i in range(7)], .06, mat, [1.3, 1.1, 1, .85, .7, .5, .25])]; v, f = [], []
+    for i in range(n):
+        t = .08 + .92 * i / (n - 1); p = esp(t); d = (esp(min(1, t + .02)) - esp(t - .02)).normalized(); comp = 1.9 * math.sin(math.pi * (t * .86 + .10)) ** .7 + .25
+        for s in (-1, 1):
+            b = len(v); dirc = (Vector((0, s, 0)) * .86 + d * .62).normalized(); m = 7
+            for j in range(m + 1):
+                u = j / m; c = p + dirc * comp * u + Vector((0, 0, -.62 * comp * u * u)); w = .105 * math.sin(math.pi * min(1, u * .84 + .14)) ** .8 * (1 - u ** 6)
+                v += [c - d * w, c + d * w + Vector((0, 0, .03))]
+            for j in range(m): f.append((b+j*2, b+j*2+1, b+j*2+3, b+j*2+2))
+    o = _obj('foliolos', v, f, mat); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .02; g.append(o); return _grupo('palmeira', g, pos, k, rot)
+
+def _pera(t): return .80 * math.sin(t) * (1 - .34 * (.5 + .5 * math.cos(t)) ** 1.25), 1.18 * math.cos(t)
+
+def abacate_metade(pos, r, mc, mp, mk=None, rot=(0, 0, 0)):
+    """Meio abacate de frente para -Y. A polpa vai do verde na borda ao amarelo no centro (atributo de cor)."""
+    q = [.0005 + i / 60 * (math.pi - .001) for i in range(61)]
+    casca = _torno_simples('casca', [_pera(t) for t in q], mc, 80, .010, .5, 0)          # metade de trás (+Y)
+    v, f, cor = [], [], []; A, S = 26, 120; b, m, c = [Vector(hexlin(h)[:3]) for h in ('#6fa52c', '#d9e57a', '#fbf0a4')]
+    for i in range(A + 1):
+        k = 1 - i / A
+        for j in range(S):
+            a = j / S * 2 * math.pi; x, z = _pera(a if a <= math.pi else 2 * math.pi - a); x = x if a <= math.pi else -x
+            z0 = -.38; y = -.045 * (1 - k ** 5) + (.17 * max(0, 1 - ((x*k) ** 2 + ((z - z0) * k) ** 2) / .115) ** .5 if mk is None else 0)
+            v.append((x * k * .985, y, (z0 + (z - z0) * k) * .985)); u = 1 - k; cc = b.lerp(m, min(1, u * 5.5)) if u < .18 else m.lerp(c, min(1, (u - .18) * 2)); cor.append((*cc, 1))
+    for i in range(A):
+        for j in range(S): n = (j + 1) % S; f.append((i*S+j, i*S+n, (i+1)*S+n, (i+1)*S+j))
+    o = _obj('polpa', v, f, mp); at = o.data.color_attributes.new('cor', 'FLOAT_COLOR', 'POINT')
+    for i, cc in enumerate(cor): at.data[i].color = cc
+    nt = mp.node_tree; no = nt.nodes.new('ShaderNodeVertexColor'); no.layer_name = 'cor'; nt.links.new(no.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    g = [casca, o]
+    if mk: g.append(esfera((0, -.04, -.38), .335, mk, (1, .82, 1.05)))
+    return _grupo('abacate', g, pos, r, rot)
+
+def abacate_inteiro(pos, r, mc, rot=(0, 0, 0)):
+    q = [.0005 + i / 90 * (math.pi - .001) for i in range(91)]; g = [_torno_simples('casca', [_pera(t) for t in q], mc, 160, .013), cilindro((0, 0, 1.2), .07, .12, mc, .02, seg=24)]
+    return _grupo('abacate', g, pos, r, rot)

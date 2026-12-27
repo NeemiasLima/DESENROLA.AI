@@ -4,9 +4,9 @@
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .filtros button{min-height:46px;padding:0 20px;border-radius:14px;background:#fff;font-weight:600;font-size:15px}
 .filtros [aria-pressed=true]{background:var(--tinta);color:#fff}
-.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(96px,8.5vw,130px) clamp(12px,1.6vw,26px);margin-top:clamp(96px,9vw,130px)}
+.fila{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(96px,8.5vw,130px) clamp(12px,1.3vw,22px);margin-top:clamp(96px,9vw,130px)}
 .fila li[hidden]{display:none}
-.fila button{position:relative;display:grid;align-content:end;gap:3px;width:100%;height:clamp(240px,21vw,310px);padding:16px 20px;border-radius:26px;background:var(--forte);color:var(--sobre);text-align:left}
+.fila button{position:relative;display:grid;align-content:end;gap:3px;width:100%;height:clamp(230px,18.5vw,290px);padding:15px 18px;border-radius:26px;background:var(--forte);color:var(--sobre);text-align:left}
 .fila img{position:absolute;pointer-events:none;transition:transform .5s var(--sai)}
 .fila__pote{left:50%;bottom:78px;height:calc(100% - 6px);width:auto;max-width:112%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 16px 12px #2a071855)}
 .fila__mecha{left:56%;bottom:44%;width:44%;height:auto;transform:rotate(-84deg)}
