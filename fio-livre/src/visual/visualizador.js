@@ -1,17 +1,21 @@
 import * as THREE from 'three';
 import { potesDe } from '../dados/linhas.js';
+import { LEVE, criarRegulador } from './aparelho.js';
 import { criarPote, criarRenderer, criarSombra, ambienteEstudio } from './pote3d.js';
 
 /** Visualizador da compra: gira ao arrastar ou pelas setas e abre a tampa. */
 export function criarVisualizador(canvas, { reduzido }) {
-  const r = criarRenderer(canvas, Math.min(devicePixelRatio, 2)), cena = new THREE.Scene(); cena.environment = ambienteEstudio(r);
+  const r = criarRenderer(canvas, Math.min(devicePixelRatio, LEVE ? 1.5 : 2)), cena = new THREE.Scene(); cena.environment = ambienteEstudio(r);
   const luz = new THREE.DirectionalLight('#fff', 1.1); luz.position.set(-.6, .8, 1); cena.add(luz);
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 50), prontos = new Map();
   let atual = null, pedido = 0, giro = -.35, alvo = -.35, abre = 0, abrir = false, pega = null, ligado = false, id = 0, ant = 0, t = 0;
   const medir = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   new ResizeObserver(medir).observe(canvas); medir();
+  const regular = criarRegulador(r.getPixelRatio(), .9, v => { r.setPixelRatio(v); medir(); });
   function quadro(agora) {
-    id = requestAnimationFrame(quadro); const dt = Math.min(.05, (agora - ant) / 1000); ant = agora; if (document.hidden || !atual) return; t += dt;
+    id = requestAnimationFrame(quadro);
+    const parado = !pega && Math.abs(alvo - giro) < .01 && Math.abs((abrir ? 1 : 0) - abre) < .01; if (LEVE && agora - ant < (parado ? 30 : 14)) return;
+    if (!parado) regular((agora - ant) / 1000); const dt = Math.min(.05, (agora - ant) / 1000); ant = agora; if (document.hidden || !atual) return; t += dt;
     const k = reduzido ? 1 : 1 - Math.exp(-7 * dt); giro += (alvo - giro) * k; abre += ((abrir ? 1 : 0) - abre) * (reduzido ? 1 : 1 - Math.exp(-4.5 * dt));
     const kit = atual.length > 1, dist = Math.max(3.15, (kit ? 3.7 : 2.6) / Math.min(1, cam.aspect * 1.05)) + abre * 1.0;
     cam.position.set(0, .22 + abre * .62, dist); cam.lookAt(0, -.07 + abre * .22, 0);
@@ -33,7 +37,7 @@ export function criarVisualizador(canvas, { reduzido }) {
   return {
     async linha(l) {
       const meu = ++pedido;
-      if (!prontos.has(l.id)) prontos.set(l.id, Promise.all(potesDe(l).map(async p => ({ ...await criarPote(p), sombra: criarSombra() }))));
+      if (!prontos.has(l.id)) prontos.set(l.id, Promise.all(potesDe(l).map(async p => ({ ...await criarPote(p, { creme: true }), sombra: criarSombra() }))));
       const novos = await prontos.get(l.id); if (meu !== pedido) return;
       atual?.forEach(p => cena.remove(p.raiz, p.sombra)); atual = novos; novos.forEach(p => cena.add(p.raiz, p.sombra)); if (!reduzido) giro = alvo - 2.4; abre = 0;
     },

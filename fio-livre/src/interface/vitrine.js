@@ -6,12 +6,12 @@ const seta = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" s
 export function montarVitrine(raiz) {
   raiz.outerHTML = LINHAS.map((l, i) => `
   <section class="cena cena--linha" data-cena="${i + 1}" data-linha="${l.id}" aria-labelledby="t-${l.id}" style="--forte:${l.cores.forte};--titulo:${l.cores.titulo};--letras:${l.cores.letras ?? 'var(--creme)'}">
-    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/${l.id}-alto.webp" width="828" height="1472"><img src="assets/img/${l.id}-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
+    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" data-srcset="assets/img/${l.id}-alto.webp" width="828" height="1472"><img data-src="assets/img/${l.id}-largo.webp" alt="" width="1766" height="993"></picture>
     <div class="nome" aria-hidden="true"><p class="nome__menor">${l.palavras[0]}</p><p data-letras class="nome__maior">${l.palavras[1].toUpperCase()}</p></div>
-    ${l.aderecos.map(([a, p]) => `<img class="adereco adereco--${p}" src="assets/img/ad-${a}.webp" alt="" width="400" height="400" loading="lazy">`).join('')}
-    <img class="perto perto--a" src="assets/img/perto-${l.aderecos[0][0]}.webp" alt="" width="400" height="400" loading="lazy"><img class="perto perto--b" src="assets/img/perto-${l.aderecos[0][0]}.webp" alt="" width="400" height="400" loading="lazy">
-    <div class="reserva reserva--linha"><img src="${l.midia.recorte}" alt="Pote ${l.nome}" width="386" height="614" loading="lazy"></div>
-    <img class="frente creme" src="${l.midia.textura}" alt="" width="549" height="420" loading="lazy">
+    ${l.aderecos.map(([a, p]) => `<img class="adereco adereco--${p}" data-src="assets/img/ad-${a}.webp" alt="" width="400" height="400">`).join('')}
+    <img class="perto perto--a" data-src="assets/img/perto-${l.aderecos[0][0]}.webp" alt="" width="400" height="400"><img class="perto perto--b" data-src="assets/img/perto-${l.aderecos[0][0]}.webp" alt="" width="400" height="400">
+    <div class="reserva reserva--linha"><img data-src="${l.midia.recorte}" alt="Pote ${l.nome}" width="386" height="614"></div>
+    <img class="frente creme" data-src="${l.midia.textura}" alt="" width="549" height="420">
     <div class="frente cartao ficha"><h2 id="t-${l.id}">${l.nome}</h2><p>${l.frase}</p><div class="ficha__acao"><b class="preco">${reais(l.preco)}</b><button type="button" class="botao" data-adicionar="${l.id}" aria-label="Adicionar ${l.nome} à sacola">Adicionar</button></div></div>
     <nav class="frente troca" aria-label="Trocar de linha">
       <button type="button" class="troca__seta" data-ir="${i}" ${i ? '' : 'disabled'} aria-label="Linha anterior">${seta('M15 5l-7 7 7 7')}</button>

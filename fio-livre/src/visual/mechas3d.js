@@ -36,8 +36,8 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
-export function criarCortina(quantas = 24, detalhe = 1) {
-  const SEG = Math.round(300 * detalhe), LADO = 10, pos = [], idx = [];
+export function criarCortina(quantas = 24, leve = false) {
+  const SEG = leve ? 216 : 300, LADO = leve ? 6 : 10, pos = [], idx = [];
   for (let i = 0; i <= SEG; i++) for (let j = 0; j <= LADO; j++) pos.push(j / LADO, i / SEG, 0);
   for (let i = 0; i < SEG; i++) for (let j = 0; j < LADO; j++) { const a = i * (LADO + 1) + j, b = a + LADO + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.instanceCount = quantas;

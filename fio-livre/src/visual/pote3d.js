@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { embutido } from './recurso.js';
+import { embutido, imagem } from './recurso.js';
+import { LEVE } from './aparelho.js';
 
 /** Estúdio: painéis de luz que aparecem refletidos no plástico (faixa vertical, recorte e topo). */
 export function ambienteEstudio(renderer) {
@@ -20,13 +21,25 @@ export function carregarGLB(caminho) {
   return cache.get(caminho);
 }
 
-/** Pote centrado na origem, com altura 1. */
-export async function criarPote(linha, anis = 8) {
-  const cena = (await carregarGLB(linha.midia.modelo)).clone(true), eixo = new THREE.Group(), partes = {};
-  cena.traverse(o => {
-    const n = o.name.split('.')[0].replace(/_?\d+$/, ''); if (['corpo', 'tampa', 'rotulo', 'creme'].includes(n)) partes[n] = o;
-    if (o.isMesh) { o.frustumCulled = false; if (o.material.map) { o.material.map.anisotropy = anis; } o.material.roughness = Math.max(.3, o.material.roughness); }
-  });
+const rotulos = new Map();
+function rotulo(caminho, anis) {
+  if (!rotulos.has(caminho)) rotulos.set(caminho, imagem(caminho).then(i => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = anis; t.needsUpdate = true; return t; }));
+  return rotulos.get(caminho);
+}
+/** Plástico: no modo leve, sem a camada extra de verniz, que dobra o custo por pixel. */
+const plastico = (cor, rug, map = null) => LEVE ? new THREE.MeshStandardMaterial({ color: cor, map, roughness: rug * .72 }) : new THREE.MeshPhysicalMaterial({ color: cor, map, roughness: rug, clearcoat: .7, clearcoatRoughness: .06 });
+
+/** Pote centrado na origem, com altura 1. `creme` só é carregado onde o pote abre. */
+export async function criarPote(linha, { anis = 8, creme = false } = {}) {
+  const { modelo, rotulo: arte } = linha.midia, eixo = new THREE.Group(), partes = {};
+  const [molde, textura, monte] = await Promise.all([carregarGLB(modelo ?? 'assets/modelos/pote.glb'), modelo ? null : rotulo(arte, anis), creme && !modelo ? carregarGLB('assets/modelos/creme.glb') : null]);
+  const cena = molde.clone(true); if (monte) cena.add(...monte.clone(true).children);
+  cena.traverse(o => { const n = o.name.split('.')[0].replace(/_?\d+$/, ''); if (['corpo', 'tampa', 'rotulo', 'creme'].includes(n) && !partes[n]) partes[n] = o; });
+  if (!modelo) {
+    const c = linha.cores, pinta = (n, m) => partes[n]?.traverse(o => { if (o.isMesh) o.material = m; });
+    pinta('corpo', plastico(c.pote, .3)); pinta('tampa', plastico(c.tampa, .3)); pinta('rotulo', plastico('#fff', .34, textura)); pinta('creme', plastico(c.pote, .34));
+  }
+  cena.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material.map) o.material.map.anisotropy = anis; } });
   // cada parte ganha um eixo próprio na origem do pote: a escala da compactação fica no nó de dentro
   for (const n in partes) { const g = new THREE.Group(); partes[n].parent.add(g); g.add(partes[n]); partes[n] = g; }
   if (partes.creme) partes.creme.visible = false;

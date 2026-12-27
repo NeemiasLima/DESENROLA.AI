@@ -158,3 +158,10 @@ html:not(.pronto) .abertura__texto,html:not(.pronto) .topo{opacity:0}
   .ficha,.troca{bottom:10px}.ficha{width:290px;padding:12px 16px}
   .abertura__texto p{display:none}
 }
+
+/* modo leve (celular): menos camadas grandes para compor */
+.leve .perto,.leve .adereco{transition:none}
+.leve .perto--b,.leve .adereco--b{display:none}
+.leve .fila__pote{filter:none}
+.leve .fila__mecha{display:none}
+.leve .loja__fundo{content-visibility:auto}

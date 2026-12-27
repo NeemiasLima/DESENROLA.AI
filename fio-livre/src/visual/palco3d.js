@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { carregarGLB, criarPote, criarRenderer, criarSombra, ambienteEstudio } from './pote3d.js';
+import { LEVE, criarRegulador } from './aparelho.js';
 import { potesDe, produtoPorId } from '../dados/linhas.js';
 import { criarCortina } from './mechas3d.js';
 
@@ -13,27 +14,27 @@ const FOV = 26, suave = (k, dt) => 1 - Math.exp(-k * dt), mistura = (a, b, t) =>
  * Unidade da cena = 1 px no plano z=0, então as poses abaixo são frações da tela.
  */
 export async function criarPalco(canvas, linhas, { reduzido }) {
-  const celular = matchMedia('(max-width: 760px)').matches;
-  const r = criarRenderer(canvas, Math.min(devicePixelRatio, celular ? 1.75 : 2));
+  const r = criarRenderer(canvas, Math.min(devicePixelRatio, LEVE ? 1.5 : 2));
   const cena = new THREE.Scene(); cena.environment = ambienteEstudio(r);
   const cam = new THREE.PerspectiveCamera(FOV, 1, 10, 12000);
   const luz = new THREE.DirectionalLight('#fff', 1.1); luz.position.set(-.6, .8, 1); cena.add(luz);
-  const anis = Math.min(8, r.capabilities.getMaxAnisotropy());
+  const anis = Math.min(LEVE ? 4 : 8, r.capabilities.getMaxAnisotropy());
   const FIO = linhas.length + 1;
   const potes = linhas.map(l => ({ linha: l, id: l.id, raiz: null, s: { x: 0, y: 0, z: 0, a: 300, rx: 0, ry: 0, rz: 0 }, queda: 1, vq: 0, alvoQueda: 1, vez: 0 }));   // vez: 0 = destaque, 1 = segundo pote do kit
-  const carregar = async p => { const m = await criarPote(p.linha, anis); p.sombra = criarSombra(); p.raiz = m.raiz; m.raiz.visible = p.sombra.visible = false; cena.add(p.sombra, p.raiz); };
-  await Promise.all(potes.filter(p => DA_ABERTURA.includes(p.id)).map(carregar));
-  const cortina = criarCortina(celular ? 15 : 25, celular ? .75 : 1); cena.add(cortina.malha); cortina.malha.visible = false;
+  const carregar = async p => { const m = await criarPote(p.linha, { anis }); p.sombra = criarSombra(); p.raiz = m.raiz; m.raiz.visible = p.sombra.visible = false; cena.add(p.sombra, p.raiz); };
+  const retrato = innerWidth / innerHeight < .82;
+  await Promise.all(potes.filter(p => DA_ABERTURA.slice(0, retrato ? 2 : 4).includes(p.id)).map(carregar));
+  const cortina = criarCortina(LEVE ? 14 : 25, LEVE); cena.add(cortina.malha); cortina.malha.visible = false;
 
   // Molinhas que saltam de trás da modelo na abertura e caem
   const molas = new THREE.Group(); cena.add(molas);
   class Helice extends THREE.Curve { getPoint(t, v = new THREE.Vector3()) { const a = t * Math.PI * 9; return v.set(Math.cos(a) * .16, t - .5, Math.sin(a) * .16); } }
-  const gm = new THREE.TubeGeometry(new Helice(), 150, .055, 8);
-  const mm = ['#f0107d', '#ffb800', '#4a1d14', '#7427d2', '#4a1d14'].map(c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .24, clearcoat: 1, clearcoatRoughness: .1 }));
+  const gm = new THREE.TubeGeometry(new Helice(), LEVE ? 90 : 150, .055, LEVE ? 6 : 8);
+  const mm = ['#f0107d', '#ffb800', '#4a1d14', '#7427d2', '#4a1d14'].map(c => LEVE ? new THREE.MeshStandardMaterial({ color: c, roughness: .2 }) : new THREE.MeshPhysicalMaterial({ color: c, roughness: .24, clearcoat: 1, clearcoatRoughness: .1 }));
 
   let presilha = null; carregarGLB('assets/modelos/presilha.glb').then(m => { presilha = m; }).catch(() => {});
   function soltar() {
-    molas.clear(); const qt = alto ? 11 : 18;
+    molas.clear(); const qt = LEVE ? 8 : alto ? 11 : 18; agir();
     for (let i = 0; i < qt; i++) {
       const f = i / (qt - 1) - .5, clipe = presilha && i % 3 === 1, m = clipe ? presilha.clone(true) : new THREE.Mesh(gm, mm[i % mm.length]);
       if (clipe) m.traverse(o => { if (o.isMesh) o.material = mm[[0, 1, 3][i % 3]]; });
@@ -98,9 +99,15 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
     r.render(cena, cam);
   }
 
-  // laço: só desenha com o palco na tela e a aba ativa
-  let ligado = false, id = 0, ant = 0;
-  const volta = t => { id = requestAnimationFrame(volta); const dt = (t - ant) / 1000; ant = t; if (!document.hidden) quadro(dt); };
+  // laço: só desenha com o palco na tela e a aba ativa. No modo leve, cena parada cai para 30 quadros por segundo.
+  let ligado = false, id = 0, ant = 0, acao = 0, pausado = false;
+  function agir() { acao = performance.now(); }
+  const regular = criarRegulador(r.getPixelRatio(), LEVE ? .85 : 1, v => { r.setPixelRatio(v); r.setSize(W, H, false); });
+  const volta = t => {
+    id = requestAnimationFrame(volta); if (document.hidden || pausado) { ant = t; return; }
+    const ativo = t - acao < 1400; if (LEVE && t - ant < (ativo ? 14 : 30)) return;
+    const dt = (t - ant) / 1000; ant = t; quadro(dt); if (ativo) regular(dt);
+  };
   medir(); new ResizeObserver(medir).observe(canvas);
   await r.compileAsync(cena, cam).catch(() => {});
   potes.filter(p => !p.raiz).forEach(p => carregar(p).catch(e => console.info('Fio Livre: pote sem 3D', p.id, e?.message)));
@@ -108,12 +115,15 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
   return {
     ligar(sim) { if (sim === ligado) return; ligado = sim; if (sim) { ant = performance.now(); id = requestAnimationFrame(volta); } else cancelAnimationFrame(id); },
     cena(i) {
-      if (i === atual) return; atual = i;
+      agir(); if (i === atual) return; atual = i;
       potes.forEach((p, j) => { Object.assign(p.s, pose(p, j)); if (!reduzido && i > 0 && i < FIO) { p.s.y -= H * .10; p.s.ry -= .9; p.s.a *= .92; } });
       if (i === FIO && fio) potes.forEach((p, j) => { p.vq = 0; p.queda = p.alvoQueda = eleitos.includes(p.id) ? 0 : 1; Object.assign(p.s, pose(p, j)); });
     },
-    progresso(p) { prog = p; },
+    progresso(p) { if (p !== prog) agir(); prog = p; },
+    /** Congela o desenho enquanto as mechas da transição cobrem a tela. */
+    pausar(sim) { pausado = sim && LEVE; agir(); },
     fio(f) {
+      agir();
       fio = f; eleitos = potesDe(produtoPorId(f.linha)).map(l => l.id);
       potes.forEach((p, j) => {
         const eleito = eleitos.includes(p.id), vez = Math.max(0, eleitos.indexOf(p.id));
@@ -123,7 +133,7 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
       });
     },
     painel(px) { alturaPainel = px + 8; },
-    ponteiro(x, y) { if (!reduzido) { mouse.x = x; mouse.y = y; } },
+    ponteiro(x, y) { if (!reduzido) { agir(); mouse.x = x; mouse.y = y; } },
     balancar() { if (!reduzido && atual === 0) soltar(); },
     /** Entrada: potes e molinhas saem de trás da modelo. */
     abrir() {

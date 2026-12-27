@@ -8,6 +8,7 @@
 <meta name="description" content="Fio Livre: creme de pentear em seis linhas para fios lisos, ondulados, cacheados e crespos. Loja-conceito.">
 <meta name="theme-color" content="#e60a78">
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/js/cena3d.js" as="script">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/palco.css">
 <link rel="stylesheet" href="css/loja.css">
@@ -36,7 +37,7 @@
     <div class="titulo" aria-hidden="true"><p data-letras class="titulo__linha titulo__linha--unica">SOLTA O CABELO</p><p data-letras class="titulo__linha titulo__linha--a">SOLTA O</p><p data-letras class="titulo__linha titulo__linha--b">CABELO</p></div>
     <div class="reserva reserva--abertura" aria-hidden="true"><img src="assets/img/pote-nutricao.webp" alt="" width="386" height="614"><img src="assets/img/pote-brilho.webp" alt="" width="386" height="614"></div>
     <img class="perto perto--topo" src="assets/img/perto-presilha-roxa.webp" alt="" width="400" height="400"><img class="perto perto--base" src="assets/img/perto-mecha-rosa.webp" alt="" width="400" height="400">
-    <div class="modelo"><div class="modelo__corpo" id="modelo"><img src="assets/img/modelo.webp" data-mapa="assets/img/modelo-mapa.webp" alt="Modelo rindo com as mãos no cabelo, cachos castanhos enormes com mechas rosa" width="1600" height="1200" fetchpriority="high"></div></div>
+    <div class="modelo"><div class="modelo__corpo" id="modelo"><picture><source media="(max-width: 760px)" srcset="assets/img/modelo-celular.webp"><img src="assets/img/modelo.webp" data-mapa="assets/img/modelo-mapa.webp" alt="Modelo rindo com as mãos no cabelo, cachos castanhos enormes com mechas rosa" width="1600" height="1200" fetchpriority="high"></picture></div></div>
     <div class="frente abertura__texto"><p>Seu fio, seu jeito.</p><a class="botao botao--sol" href="#produtos" data-ir="1">Conheça a linha</a></div>
     <button type="button" class="frente botao botao--claro balancar" id="balancar" hidden>Balançar o cabelo</button>
   </section>
@@ -45,8 +46,8 @@
   <div id="vitrine" class="contents"></div>
 
   <section class="cena cena--fio" data-cena="fio" aria-labelledby="t-fio">
-    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/fio-alto.webp" width="828" height="1472"><img src="assets/img/fio-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
-    <img class="adereco fio__escova" src="assets/img/ad-escova.webp" alt="" width="237" height="400" loading="lazy"><img class="adereco fio__presilha" src="assets/img/ad-presilha-amarela.webp" alt="" width="408" height="400" loading="lazy">
+    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" data-srcset="assets/img/fio-alto.webp" width="828" height="1472"><img data-src="assets/img/fio-largo.webp" alt="" width="1766" height="993"></picture>
+    <img class="adereco fio__escova" data-src="assets/img/ad-escova.webp" alt="" width="237" height="400"><img class="adereco fio__presilha" data-src="assets/img/ad-presilha-amarela.webp" alt="" width="408" height="400">
     <div class="reserva reserva--fio"><div id="fio-reserva-mechas" aria-hidden="true"></div><img id="fio-reserva-pote" alt="" width="386" height="614"></div>
     <div class="frente fio">
       <div class="fio__titulo"><h2 id="t-fio">Qual é o <br>seu fio?</h2>

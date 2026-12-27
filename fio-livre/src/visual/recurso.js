@@ -7,5 +7,5 @@ export async function embutido(caminho) {
 }
 export async function imagem(caminho) {
   const bytes = await embutido(caminho), blob = bytes ? new Blob([bytes], { type: 'image/webp' }) : await (await fetch(caminho)).blob();
-  const i = new Image(); i.src = URL.createObjectURL(blob); await i.decode(); return i;
+  const i = new Image(); i.src = URL.createObjectURL(blob); await i.decode(); URL.revokeObjectURL(i.src); return i;
 }

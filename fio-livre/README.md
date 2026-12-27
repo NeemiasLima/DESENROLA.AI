@@ -24,9 +24,13 @@ Loja-conceito de creme de pentear. HTML, CSS e JavaScript, com Three.js carregad
 | Mechas 3D do seletor | `src/visual/mechas3d.js` |
 | Pote 3D da compra | `src/visual/visualizador.js` |
 
-### Trocar um pote por outro modelo 3D
+### Criar um sabor ou trocar um pote
 
-Coloque o arquivo em `assets/modelos/` e aponte `midia.modelo` em `src/dados/linhas.js`. O GLB deve ter os nós `corpo` e `rotulo`; `tampa` e `creme` são opcionais e habilitam o "Abrir o pote". O tamanho é ajustado sozinho. `midia.recorte` é a imagem usada antes do 3D carregar ou sem WebGL.
+Todas as linhas usam a mesma forma (`assets/modelos/pote.glb` e `creme.glb`). Um sabor novo é um bloco em `src/dados/linhas.js` com `cores.pote`, `cores.tampa` e a arte em `assets/img/rotulo-<id>.webp`, mais as imagens de cenário. Para um pote com forma própria, preencha `midia.modelo` com um GLB que tenha os nós `corpo` e `rotulo` (`tampa` e `creme` são opcionais). Os seis potes completos, já pintados, estão em `ferramentas/modelos-completos/`.
+
+### Modo leve
+
+Celulares e aparelhos modestos recebem menos nitidez, plástico mais simples, menos mechas e menos camadas, e a nitidez cai sozinha se os quadros atrasarem (`src/visual/aparelho.js`). Para comparar, abra com `?qualidade=leve` ou `?qualidade=alta`.
 
 ## O que é 3D de verdade e o que é imagem
 
@@ -45,7 +49,8 @@ python ferramentas/blender/produtos.py pote morango <rotulos> <png>/pote-morango
 python ferramentas/blender/cenas.py morango largo <png>/morango-largo.png 92 36
 python ferramentas/converter-imagens.py <png> - assets/img
 python ferramentas/montar-imagens.py <potes> <objetos> assets/img           # kits e primeiro plano
-node   ferramentas/compactar-glb.mjs <glb-do-blender> assets/modelos
+node   ferramentas/compactar-glb.mjs <glb-do-blender> ferramentas/modelos-completos
+node   ferramentas/separar-pote.mjs <glb-do-blender>/power.glb assets/modelos
 python ferramentas/fotos/recortar-croma.py <foto-fundo-verde.png> <recorte.png>
 python ferramentas/fotos/preparar.py <modelo.png> <trio.png> assets/img
 ```
@@ -56,8 +61,7 @@ Testes: com o site no ar, `node ferramentas/testes.cjs http://localhost:5173/`.
 
 1. **Aparelhos reais:** medir fluidez em celulares de entrada, Safari e Firefox. Até aqui só houve teste em Chromium.
 2. **Fotos:** se a loja for ao ar, decidir entre manter as imagens de IA ou fazer um ensaio próprio.
-3. **Carregamento:** os seis potes somam cerca de 2,4 MB; dá para reduzir com compressão Meshopt.
-4. **Venda:** nomes, preços, descontos e recomendações são demonstrativos; faltam estoque, frete e pagamento.
+3. **Venda:** nomes, preços, descontos e recomendações são demonstrativos; faltam estoque, frete e pagamento.
 
 ## Licenças
 

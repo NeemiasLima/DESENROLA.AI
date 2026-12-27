@@ -29,6 +29,7 @@ void main(){
   }
   gl_FragColor=vec4(o.rgb*o.a,o.a);
 }`;
+import { LEVE } from './aparelho.js';
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 export function criarVarredura(canvas, { reduzido }) {
@@ -54,7 +55,7 @@ export function criarVarredura(canvas, { reduzido }) {
         const fixo = canvas.parentElement; fixo.classList.add('dissolve');
         return new Promise(ok => setTimeout(() => { aoCobrir(); fixo.classList.remove('dissolve'); setTimeout(() => { rodando = false; ok(); }, 160); }, 160));
       }
-      const e = .75 * Math.min(devicePixelRatio, 1.5); canvas.width = canvas.clientWidth * e; canvas.height = canvas.clientHeight * e;
+      const e = LEVE ? .7 : .75 * Math.min(devicePixelRatio, 1.5); canvas.width = canvas.clientWidth * e; canvas.height = canvas.clientHeight * e;
       gl.viewport(0, 0, canvas.width, canvas.height); canvas.style.transform = sentido < 0 ? 'scaleX(-1)' : '';
       gl.uniform1f(u.A, canvas.width / canvas.height); gl.uniform1f(u.N, canvas.width > canvas.height ? 4.6 : 6.4); gl.uniform1f(u.S, Math.random() * 6);
       gl.uniform3fv(u.C1, rgb(cores[0])); gl.uniform3fv(u.C2, rgb(cores[1])); gl.uniform3fv(u.C3, rgb(cores[2]));

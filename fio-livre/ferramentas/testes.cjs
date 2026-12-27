@@ -49,7 +49,7 @@ const G = {
   async reservas() {
     { const { b, p } = await abrir({ reducedMotion: 'reduce', viewport: { width: 1024, height: 640 } }); await p.click('text=Conheça a linha'); ok(await cenaEm(p, 1), 'movimento reduzido: troca por dissolução'); await b.close(); }
     { const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }, url, ['--disable-gpu', '--disable-3d-apis']); ok(!(await p.evaluate(() => document.documentElement.classList.contains('tem-3d'))), 'sem WebGL: usa imagens'); await p.click('text=Conheça a linha'); ok(await cenaEm(p, 1) && await p.isVisible('.cena.ativa .reserva img'), 'sem WebGL: pote em imagem visível'); await b.close(); }
-    { const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }, 'file://' + require('path').resolve(__dirname, '../index.html')); ok(await p.waitForSelector('html.tem-3d', { timeout: 20000, state: 'attached' }).then(() => true, () => false), 'duplo clique no arquivo: 3D carrega'); console.log('   ', p.erros.join('\n    ')); await b.close(); }
+    { const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }, 'file://' + require('path').resolve(__dirname, '../index.html') + '?qualidade=leve'); ok(await p.waitForSelector('html.tem-3d', { timeout: 20000, state: 'attached' }).then(() => true, () => false), 'duplo clique no arquivo: 3D carrega'); console.log('   ', p.erros.join('\n    ')); await b.close(); }
   },
   async larguras() {
     for (const [w, h] of [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [844, 390]]) {
