@@ -4,6 +4,9 @@
  *        quebra (0 = onda redonda, 1 = zigue-zague) e vao (espaço entre os fios da mecha).
  */
 export const FIOS = [
+  { id: '1A', tipo: 'Liso',     linha: 'kit-liso',  texto: 'Liso do começo ao fim, bem fininho. Combina com brilho e leveza.',      forma: { raio: .002, voltas: .35, larg: .023, comp: 1.04, quebra: 0,   vao: .05 } },
+  { id: '1B', tipo: 'Liso',     linha: 'kit-liso',  texto: 'Liso com corpo e movimento. Combina com brilho e leveza.',              forma: { raio: .005, voltas: .6,  larg: .024, comp: 1.03, quebra: 0,   vao: .06 } },
+  { id: '1C', tipo: 'Liso',     linha: 'kit-liso',  texto: 'Liso encorpado, com leve curva nas pontas. Combina com controle do frizz.', forma: { raio: .010, voltas: 1,  larg: .023, comp: 1.02, quebra: 0,   vao: .08 } },
   { id: '2A', tipo: 'Ondulado', linha: 'brilho',    texto: 'Onda bem aberta, quase lisa na raiz. Combina com brilho.',          forma: { raio: .016, voltas: 1.6, larg: .021, comp: 1.00, quebra: 0,   vao: .10 } },
   { id: '2B', tipo: 'Ondulado', linha: 'morango',   texto: 'Onda em S a partir do meio do fio. Combina com creme leve.',       forma: { raio: .025, voltas: 2.4, larg: .020, comp: .97,  quebra: 0,   vao: .16 } },
   { id: '2C', tipo: 'Ondulado', linha: 'definicao', texto: 'Onda marcada desde a raiz. Combina com mais fixação.', forma: { raio: .031, voltas: 3.4, larg: .019, comp: .93,  quebra: 0,   vao: .22 } },

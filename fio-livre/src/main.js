@@ -2,6 +2,7 @@ import { LINHAS, CENA_FIO, linhaPorId } from './dados/linhas.js';
 import { FIOS } from './dados/fios.js';
 import { criarRolagem, TRECHOS, TOTAL } from './animacao/rolagem.js';
 import { criarVarredura } from './visual/varredura.js';
+import { criarCabelo } from './visual/cabelo.js';
 import { letrasGigantes } from './interface/letras.js';
 import { montarVitrine } from './interface/vitrine.js';
 import { iniciarSacola } from './interface/sacola.js';
@@ -19,13 +20,13 @@ palcoEl.style.setProperty('--total', TOTAL + 1);
 document.querySelectorAll('[data-ancora]').forEach(a => { const i = +a.dataset.ancora; a.style.setProperty('--em', TRECHOS.slice(0, i).reduce((s, t) => s + t[1], 0) + (i ? .12 : 0)); });
 
 const sacola = iniciarSacola(), compra = iniciarCompra({ sacola }), varredura = criarVarredura($('#varredura'), { reduzido });
-let palco = null, alvo = 0, atual = 0, prog = 0, noPalco = true;
+let palco = null, cabelo = null, alvo = 0, atual = 0, prog = 0, noPalco = true;
 
 /* ---------- troca de cenas ---------- */
 const CORES = [['#f0107d', '#ff8ccb', '#a30052'], ...LINHAS.map(l => l.cores.mecha), ['#5a2616', '#d98a5c', '#1f0c08']];
 function mostrarCena(i) {
   atual = i; cenas.forEach((c, j) => { c.classList.toggle('ativa', j === i); c.inert = j !== i; });
-  topo.classList.toggle('topo--solto', i === 0); palco?.cena(i); aplicarProgresso();
+  topo.classList.toggle('topo--solto', i === 0); palco?.cena(i); cabelo?.ligar(noPalco && i === 0); aplicarProgresso();
 }
 async function trocar() {
   if (varredura.rodando) return;
@@ -37,7 +38,7 @@ function aplicarProgresso() {
 }
 const seletor = iniciarSeletor({ aoEscolher: f => palco?.fio(f), aoPedir: n => { rolagem.ir(CENA_FIO, (n + .5) / FIOS.length); seletor.mostrar(n); } });
 const rolagem = criarRolagem(palcoEl, (i, p, dentro) => {
-  prog = p; alvo = i; noPalco = dentro; palco?.ligar(dentro);
+  prog = p; alvo = i; noPalco = dentro; palco?.ligar(dentro); cabelo?.ligar(dentro && atual === 0);
   topo.classList.toggle('topo--solto', atual === 0 && dentro);
   if (dentro) { aplicarProgresso(); trocar(); } else if (alvo !== atual && !varredura.rodando) mostrarCena(alvo);
 });
@@ -52,7 +53,14 @@ document.addEventListener('click', e => {
 });
 function focarTroca(i) { const espera = () => { if (varredura.rodando || atual !== i) return requestAnimationFrame(espera); (cenas[i].querySelector('.troca [aria-current]') ?? cenas[i].querySelector('[aria-checked=true]'))?.focus({ preventScroll: true }); }; requestAnimationFrame(espera); }
 $('#fio-adicionar').onclick = () => sacola.adicionar(seletor.linha);
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') palco?.ponteiro(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+const fixo = palcoEl.firstElementChild;
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reduzido || !noPalco) return; const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1;
+  palco?.ponteiro(x, y); if (atual === 0) cabelo?.puxar(e.movementX * .0012); fixo.style.setProperty('--mx', x.toFixed(3)); fixo.style.setProperty('--my', y.toFixed(3));
+}, { passive: true });
+if (!reduzido) criarCabelo($('#modelo'), $('#modelo img')).then(c => {
+  cabelo = c; c.ligar(noPalco && atual === 0); const b = $('#balancar'); b.hidden = false; b.onclick = () => { c.balancar(); palco?.balancar(); };
+}).catch(e => console.info('Fio Livre: cabelo parado.', e?.message ?? e));
 
 /* ---------- 3D sob demanda ---------- */
 const temWebGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
@@ -67,7 +75,7 @@ const palcoPronto = pacote3d.then(async m => {
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
 Promise.race([Promise.all([palcoPronto, document.fonts.ready, espera(reduzido ? 0 : 650)]), espera(4000)]).then(async () => {
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
-  rolagem.ler(); raiz.classList.add('pronto'); await espera(reduzido ? 0 : 620); if (atual === 0) palco?.abrir(); else return;
+  rolagem.ler(); raiz.classList.add('pronto'); await espera(reduzido ? 0 : 620); if (atual === 0) { palco?.abrir(); await espera(500); cabelo?.balancar(); }
 });
 new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); pacote3d.then(async m => {
   const v = m.criarVisualizador($('#compra-3d'), { reduzido }); await compra.usarVisor(v);

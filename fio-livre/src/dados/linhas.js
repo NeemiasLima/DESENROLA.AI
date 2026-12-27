@@ -11,7 +11,7 @@ export const LINHAS = [
     frase: 'Cachos definidos o dia todo.',
     descricao: 'Creme de pentear leve, que deixa os fios macios sem pesar.',
     textura: 'Leve e aveludada.',
-    cores: { fundo: '#ff3d9e', forte: '#e4006d', escura: '#8f0045', titulo: '#8f0045', mecha: ['#e4006d', '#ff7ac2', '#a30052'] },
+    cores: { palco: '#ffd23f', fundo: '#ff3d9e', forte: '#e4006d', escura: '#8f0045', titulo: '#8f0045', mecha: ['#e4006d', '#ff7ac2', '#a30052'] },
     aderecos: [['bolha', 'a'], ['mecha-castanha', 'b']],
   },
   {
@@ -19,7 +19,7 @@ export const LINHAS = [
     frase: 'Cachos mais fortes e saudáveis.',
     descricao: 'Creme de pentear encorpado, para fios com mais corpo.',
     textura: 'Densa e cremosa.',
-    cores: { fundo: '#ffc21a', forte: '#ffb300', escura: '#7c0b33', titulo: '#7c0b33', texto: '#2a0718', mecha: ['#ffb400', '#ffe169', '#d97f00'] },
+    cores: { palco: '#8a35e6', fundo: '#ffc21a', forte: '#ffb300', escura: '#7c0b33', titulo: '#7c0b33', texto: '#2a0718', mecha: ['#ffb400', '#ffe169', '#d97f00'] },
     aderecos: [['gota', 'a'], ['mecha-castanha', 'b']],
   },
   {
@@ -27,7 +27,7 @@ export const LINHAS = [
     frase: 'Cabelos radiantes e sem frizz.',
     descricao: 'Creme de pentear de acabamento luminoso.',
     textura: 'Sedosa, desliza fácil.',
-    cores: { fundo: '#5a14b4', forte: '#6a1fc4', escura: '#2c0763', titulo: '#ffcf24', mecha: ['#6f25cc', '#b98aff', '#3f0e8a'] },
+    cores: { palco: '#ffb3dc', fundo: '#5a14b4', forte: '#6a1fc4', escura: '#2c0763', titulo: '#ffcf24', mecha: ['#6f25cc', '#b98aff', '#3f0e8a'] },
     aderecos: [['estrela', 'a'], ['mecha-rosa', 'b']],
   },
   {
@@ -35,23 +35,23 @@ export const LINHAS = [
     frase: 'Cachos definidos por mais tempo.',
     descricao: 'Creme de pentear com mais fixação, para fitar os cachos.',
     textura: 'Firme, sem endurecer.',
-    cores: { fundo: '#d3102f', forte: '#cf0b2f', escura: '#6d0016', titulo: '#ffcf24', mecha: ['#cf0b2f', '#ff6b77', '#8a0019'] },
+    cores: { palco: '#ffd9a0', fundo: '#d3102f', forte: '#cf0b2f', escura: '#6d0016', titulo: '#ffcf24', mecha: ['#cf0b2f', '#ff6b77', '#8a0019'] },
     aderecos: [['cerejas', 'a'], ['mecha-amarela', 'b']],
   },
   {
-    id: 'chocolate', nome: 'Banho de Chocolate', palavras: ['Banho de', 'Chocolate'], preco: 39.9, peso: '1 kg',
+    id: 'chocolate', novo: true, nome: 'Banho de Chocolate', palavras: ['Banho de', 'Chocolate'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos macios e cheios de brilho.',
     descricao: 'Creme de pentear encorpado, inspirado em chocolate derretido.',
     textura: 'Cremosa e envolvente.',
-    cores: { fundo: '#a5623c', forte: '#5b2a17', escura: '#3b180c', titulo: '#ffcf24', mecha: ['#5b2a17', '#b8764a', '#2a1008'] },
+    cores: { palco: '#ffbfd0', fundo: '#a5623c', forte: '#5b2a17', escura: '#3b180c', titulo: '#ffcf24', mecha: ['#5b2a17', '#b8764a', '#2a1008'] },
     aderecos: [['chocolate', 'a'], ['mecha-amarela', 'b']],
   },
   {
-    id: 'morango', nome: 'Beijo de Morango', palavras: ['Beijo de', 'Morango'], preco: 39.9, peso: '1 kg',
+    id: 'morango', novo: true, nome: 'Beijo de Morango', palavras: ['Beijo de', 'Morango'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos leves e soltinhos.',
     descricao: 'Creme de pentear leve, inspirado em morango com leite.',
     textura: 'Leve como chantili.',
-    cores: { fundo: '#ffb0c2', forte: '#ff8fab', escura: '#8a0528', titulo: '#8a0528', letras: '#d3072f', texto: '#5a0620', mecha: ['#ff7f9f', '#ffd9e1', '#d93a62'] },
+    cores: { palco: '#c4062f', fundo: '#ffb0c2', forte: '#ff8fab', escura: '#8a0528', titulo: '#8a0528', letras: '#d3072f', texto: '#5a0620', mecha: ['#ff7f9f', '#ffd9e1', '#d93a62'] },
     aderecos: [['morango', 'a'], ['mecha-castanha', 'b']],
   },
 ].map(l => ({
@@ -62,6 +62,20 @@ export const LINHAS = [
     textura: `assets/img/creme-${l.id}.webp`,
   },
 }));
+
+/** Kits: dois potes pelo preço de `preco`; `itens` são ids de LINHAS. */
+export const KITS = [
+  { id: 'kit-liso', nome: 'Kit Liso Solto', itens: ['brilho', 'morango'], preco: 69.9, peso: '2 potes de 1 kg', frase: 'Brilho Extremo + Beijo de Morango.', descricao: 'Brilho para alinhar e leveza para soltar o fio liso.',
+    cores: { fundo: '#c79bff', palco: '#ffe08a', forte: '#b57bf2', escura: '#4a0f98', texto: '#2a0718' }, mecha: 'mecha-roxa', textura: 'Um pote de cada.' },
+  { id: 'kit-doce', nome: 'Kit Doce', itens: ['chocolate', 'morango'], preco: 69.9, peso: '2 potes de 1 kg', frase: 'Banho de Chocolate + Beijo de Morango.', descricao: 'Os dois lançamentos juntos.',
+    cores: { fundo: '#ffd9a0', palco: '#ffe9c9', forte: '#ffb45c', escura: '#5b2a17', texto: '#2a0718' }, mecha: 'mecha-castanha', textura: 'Um pote de cada.' },
+].map(k => ({ ...k, de: k.itens.reduce((t, i) => t + LINHAS.find(l => l.id === i).preco, 0), midia: { recorte: `assets/img/${k.id}.webp`, textura: `assets/img/creme-${k.itens[1]}.webp` } }));
+
+export const PRODUTOS = [...LINHAS, ...KITS];
+export const produtoPorId = id => PRODUTOS.find(p => p.id === id);
+/** Linhas que compõem um produto: a própria linha ou os potes do kit. */
+export const potesDe = p => (p.itens ? p.itens.map(linhaPorId) : [p]);
+export const precoHTML = (p, q = 1) => (p.de ? `<s>${reais(p.de * q)}</s> ` : '') + reais(p.preco * q);
 
 /** Posição da cena do seletor: abertura, uma cena por linha e, em seguida, o seletor. */
 export const CENA_FIO = LINHAS.length + 1;

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { criarPote, criarRenderer, criarSombra, ambienteEstudio } from './pote3d.js';
+import { carregarGLB, criarPote, criarRenderer, criarSombra, ambienteEstudio } from './pote3d.js';
+import { potesDe, produtoPorId } from '../dados/linhas.js';
 import { criarCortina } from './mechas3d.js';
 
 // Potes que cercam a modelo na abertura; os demais carregam logo depois, sem atrasar a entrada.
@@ -19,7 +20,7 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
   const luz = new THREE.DirectionalLight('#fff', 1.1); luz.position.set(-.6, .8, 1); cena.add(luz);
   const anis = Math.min(8, r.capabilities.getMaxAnisotropy());
   const FIO = linhas.length + 1;
-  const potes = linhas.map(l => ({ linha: l, id: l.id, raiz: null, s: { x: 0, y: 0, z: 0, a: 300, rx: 0, ry: 0, rz: 0 }, queda: 1, vq: 0, alvoQueda: 1 }));
+  const potes = linhas.map(l => ({ linha: l, id: l.id, raiz: null, s: { x: 0, y: 0, z: 0, a: 300, rx: 0, ry: 0, rz: 0 }, queda: 1, vq: 0, alvoQueda: 1, vez: 0 }));   // vez: 0 = destaque, 1 = segundo pote do kit
   const carregar = async p => { const m = await criarPote(p.linha, anis); p.sombra = criarSombra(); p.raiz = m.raiz; m.raiz.visible = p.sombra.visible = false; cena.add(p.sombra, p.raiz); };
   await Promise.all(potes.filter(p => DA_ABERTURA.includes(p.id)).map(carregar));
   const cortina = criarCortina(celular ? 15 : 25, celular ? .75 : 1); cena.add(cortina.malha); cortina.malha.visible = false;
@@ -30,7 +31,18 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
   const gm = new THREE.TubeGeometry(new Helice(), 150, .055, 8);
   const mm = ['#f0107d', '#ffb800', '#4a1d14', '#7427d2', '#4a1d14'].map(c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .24, clearcoat: 1, clearcoatRoughness: .1 }));
 
-  let W = 1, H = 1, alto = false, atual = 0, prog = 0, fio = null, tempo = 0, soltou = false; const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  let presilha = null; carregarGLB('assets/modelos/presilha.glb').then(m => { presilha = m; }).catch(() => {});
+  function soltar() {
+    molas.clear(); const qt = alto ? 11 : 18;
+    for (let i = 0; i < qt; i++) {
+      const f = i / (qt - 1) - .5, clipe = presilha && i % 3 === 1, m = clipe ? presilha.clone(true) : new THREE.Mesh(gm, mm[i % mm.length]);
+      if (clipe) m.traverse(o => { if (o.isMesh) o.material = mm[[0, 1, 3][i % 3]]; });
+      const peca = new THREE.Group(); peca.add(m); peca.scale.setScalar(H * (clipe ? .032 : .10 + .05 * ((i * 7) % 5) / 5)); peca.position.set(f * W * .22, -H * .05, H * .05); peca.rotation.set(i, i * 2, i);
+      peca.userData = { vx: f * W * 1.15, vy: H * (1.05 + .4 * ((i * 3) % 5) / 5), g: 2.4 + (i % 4) * 1.4 }; molas.add(peca);
+    }
+  }
+
+  let W = 1, H = 1, alto = false, atual = 0, prog = 0, fio = null, eleitos = [], tempo = 0, soltou = false; const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 
   function medir() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; alto = W / H < .82;
@@ -43,7 +55,7 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
     const n = tempo * .8 + i * 1.7, v = reduzido ? 0 : 1;
     if (atual === 0) {
       const e = prog;           // 0..1 enquanto a abertura sai de cena
-      const L = alto ? { brilho: [.27, -.225, .265, -.12, .4], nutricao: [-.29, -.245, .205, .16, .3], }
+      const L = alto ? { brilho: [.315, -.262, .225, -.12, .4], nutricao: [-.335, -.275, .185, .16, .3], }
                      : { brilho: [.365, -.065, .46, -.13, .3], nutricao: [-.365, -.045, .42, .14, .3], chocolate: [-.268, -.30, .31, .22, -.8], morango: [.292, -.315, .33, -.20, -.8] };
       const [x, y, a, rz, z] = L[p.id] ?? [2, 0, .1, 0, 0], lado = Math.sign(x);
       return { x: x * W * (1 - e * .42) + mouse.sx * 14 * (1 + z), y: y * H + e * H * (.16 + .10 * lado) + Math.sin(n) * H * .009 * v, z: z * H * .12, a: a * H * (1 + e * .16),
@@ -54,6 +66,7 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
       return { x: alto ? 0 : W * .012, y: alto ? H * .045 : -H * .05, z: 0, a, rx: .07 + mouse.sy * .05, ry: mistura(-.42, .42, prog) + mouse.sx * .22 + Math.sin(n * .6) * .05 * v, rz: -.055 + Math.sin(n * .8) * .006 * v };
     }
     const a = alto ? Math.min(H * .32, W * .66) : Math.min(.52 * H, W * .36), base = alto ? -H * .5 + alturaPainel : -H * .5 + H * .115;
+    if (p.vez) { const m = a * .84; return { x: (alto ? W * .22 : W * .175) - a * (alto ? .46 : .55), y: base + m / 2 + H * .012, z: -H * .05, a: m, rx: .05, ry: .28 + mouse.sx * .25 + Math.sin(n * .6) * .07 * v, rz: 0 }; }
     return { x: alto ? W * .22 : W * .175, y: base + a / 2, z: H * .06, a, rx: .05, ry: mouse.sx * .25 + Math.sin(n * .6) * .07 * v, rz: 0 };
   }
   let alturaPainel = 280;
@@ -97,26 +110,26 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
     cena(i) {
       if (i === atual) return; atual = i;
       potes.forEach((p, j) => { Object.assign(p.s, pose(p, j)); if (!reduzido && i > 0 && i < FIO) { p.s.y -= H * .10; p.s.ry -= .9; p.s.a *= .92; } });
-      if (i === FIO && fio) potes.forEach(p => { p.vq = 0; p.queda = p.alvoQueda = p.id === fio.linha ? 0 : 1; });
+      if (i === FIO && fio) potes.forEach((p, j) => { p.vq = 0; p.queda = p.alvoQueda = eleitos.includes(p.id) ? 0 : 1; Object.assign(p.s, pose(p, j)); });
     },
     progresso(p) { prog = p; },
     fio(f) {
-      fio = f; potes.forEach(p => {
-        const eleito = p.id === f.linha;
-        if (eleito && p.alvoQueda !== 0) { if (Math.abs(p.queda) >= .97 || p.queda < 0) { p.queda = 1; p.vq = 0; } p.alvoQueda = 0; }
-        else if (!eleito && p.alvoQueda === 0) p.alvoQueda = -1;
+      fio = f; eleitos = potesDe(produtoPorId(f.linha)).map(l => l.id);
+      potes.forEach((p, j) => {
+        const eleito = eleitos.includes(p.id), vez = Math.max(0, eleitos.indexOf(p.id));
+        if (eleito && p.alvoQueda !== 0) { p.vez = vez; if (Math.abs(p.queda) >= .97 || p.queda < 0) { p.queda = 1; p.vq = 0; if (atual === FIO) Object.assign(p.s, pose(p, j)); } p.alvoQueda = 0; }
+        else if (eleito) p.vez = vez;
+        else if (p.alvoQueda === 0) p.alvoQueda = -1;
       });
     },
     painel(px) { alturaPainel = px + 8; },
     ponteiro(x, y) { if (!reduzido) { mouse.x = x; mouse.y = y; } },
+    balancar() { if (!reduzido && atual === 0) soltar(); },
     /** Entrada: potes e molinhas saem de trás da modelo. */
     abrir() {
       if (reduzido || soltou) return; soltou = true;
       potes.forEach(p => Object.assign(p.s, { x: p.s.x * .15, y: -H * .12, a: p.s.a * .4, ry: p.s.ry + 3.5 * Math.sign(p.s.x) }));
-      for (let i = 0; i < (alto ? 9 : 15); i++) {
-        const m = new THREE.Mesh(gm, mm[i % mm.length]), f = i / 14 - .5; m.scale.setScalar(H * (.10 + .05 * ((i * 7) % 5) / 5)); m.position.set(f * W * .22, -H * .05, H * .05);
-        m.userData = { vx: f * W * 1.15, vy: H * (1.05 + .4 * ((i * 3) % 5) / 5), g: 3 + (i % 4) * 1.6 }; molas.add(m);
-      }
+      soltar();
     },
   };
 }

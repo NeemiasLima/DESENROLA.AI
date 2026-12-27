@@ -1,4 +1,4 @@
-import { LINHAS, linhaPorId } from '../dados/linhas.js';
+import { PRODUTOS, produtoPorId } from '../dados/linhas.js';
 
 const CHAVE = 'fio-livre:sacola';
 const MAX = 20;
@@ -8,7 +8,7 @@ let itens = ler();
 function ler() {
   try {
     const bruto = JSON.parse(localStorage.getItem(CHAVE) || '{}');
-    return Object.fromEntries(LINHAS.map(l => [l.id, Math.trunc(bruto[l.id])]).filter(([, q]) => q > 0).map(([id, q]) => [id, Math.min(q, MAX)]));
+    return Object.fromEntries(PRODUTOS.map(l => [l.id, Math.trunc(bruto[l.id])]).filter(([, q]) => q > 0).map(([id, q]) => [id, Math.min(q, MAX)]));
   } catch { return {}; }
 }
 function mudou(salvar = true) {
@@ -19,7 +19,7 @@ function mudou(salvar = true) {
 export const carrinho = {
   max: MAX,
   definir(id, qtd) {
-    if (!linhaPorId(id)) return;
+    if (!produtoPorId(id)) return;
     const q = Math.max(0, Math.min(MAX, Math.trunc(qtd) || 0));
     if (q) itens[id] = q; else delete itens[id];
     mudou();
@@ -28,7 +28,7 @@ export const carrinho = {
   remover(id) { this.definir(id, 0); },
   esvaziar() { itens = {}; mudou(); },
   resumo() {
-    const lista = Object.entries(itens).map(([id, qtd]) => { const linha = linhaPorId(id); return { linha, qtd, total: linha.preco * qtd }; });
+    const lista = Object.entries(itens).map(([id, qtd]) => { const linha = produtoPorId(id); return { linha, qtd, total: linha.preco * qtd }; });
     return { itens: lista, quantidade: lista.reduce((s, i) => s + i.qtd, 0), subtotal: lista.reduce((s, i) => s + i.total, 0) };
   },
   observar(f) { ouvintes.add(f); f(this.resumo()); return () => ouvintes.delete(f); },

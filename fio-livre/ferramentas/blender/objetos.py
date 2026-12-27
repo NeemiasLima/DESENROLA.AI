@@ -204,3 +204,48 @@ def barra(pos, k, mat, cols=2, lins=3, rot=(0, 0, 0)):
             b = o.modifiers.new('b', 'BEVEL'); b.width = .035; b.segments = 4; o.data.shade_smooth(); o.modifiers.new('w', 'WEIGHTED_NORMAL'); g.append(o)
     for o in g: o.parent = p
     p.location = pos; p.scale = (k,) * 3; p.rotation_euler = rot; return p
+
+def _grupo(nome, g, pos, k, rot):
+    p = bpy.data.objects.new(nome, None); bpy.context.scene.collection.objects.link(p)
+    for o in g: o.parent = p
+    p.location = pos; p.scale = (k,) * 3; p.rotation_euler = rot; return p
+
+def presilha(pos, k, mat, rot=(0, 0, 0), leve=False):
+    """Presilha piranha: duas conchas curvas com dentes e pegadores no topo."""
+    g = []; esp = 7 if not leve else 5
+    for lado in (-1, 1):
+        v, f = [], []; nu, nv = (28, 14) if not leve else (16, 8)
+        for i in range(nu + 1):
+            u = i / nu * 2 - 1
+            for j in range(nv + 1):
+                t = j / nv; larg = 1.25 - .10 * t; a = .25 + t * 1.45
+                v.append((u * larg, lado * (.10 + .74 * math.sin(a)), .62 - 1.15 * t * (1 - .10 * u * u) + .10 * math.cos(a)))
+        for i in range(nu):
+            for j in range(nv): a = i*(nv+1)+j; f.append((a, a+1, a+nv+2, a+nv+1))
+        o = _obj('concha', v, f, mat); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .11; s.offset = 0
+        b = o.modifiers.new('b', 'BEVEL'); b.width = .04; b.segments = 2 if leve else 3; b.limit_method = 'ANGLE'; g.append(o)
+        for i in range(esp):
+            u = (i / (esp - 1) * 2 - 1) * 1.06; z0 = -.44 + .10 * u * u
+            g.append(tubo([(u, lado * .82, z0 + .12), (u, lado * .74, z0 - .28), (u * .98, lado * .34, z0 - .62), (u * .96, lado * .02, z0 - .70)], .105, mat, [1.05, 1, .8, .45]))
+        g.append(tubo([(0, lado * .16, .55), (0, lado * .34, .92), (0, lado * .78, 1.22)],   .26, mat, [.8, 1.1, 1.0])); g.append(esfera((0, lado * .78, 1.22), .26, mat, seg=16 if leve else 40))
+    g.append(cilindro((0, 0, .60), .13, 1.5, mat, .03, (0, math.pi / 2, 0), 32))
+    if leve:
+        for o in g:
+            if o.type == 'CURVE': o.data.bevel_resolution = 2; o.data.splines[0].resolution_u = 5
+    return _grupo('presilha', g, pos, k, rot)
+
+def escova(pos, k, mat, mb, mp, rot=(0, 0, 0)):
+    """Escova raquete com almofada e pinos."""
+    g = []; v, f = [], []; n = 72
+    def cont(t, e=1):   # contorno: raquete arredondada
+        a = t * 2 * math.pi; return .92 * e * math.copysign(abs(math.cos(a)) ** .75, math.cos(a)), 1.25 * e * math.copysign(abs(math.sin(a)) ** .75, math.sin(a))
+    base = _obj('raquete', [(*(lambda q: (q[0], 0, q[1]))(cont(i / n)),) for i in range(n)], [tuple(range(n))], mat); s = base.modifiers.new('s', 'SOLIDIFY'); s.thickness = .30; s.offset = 0
+    b = base.modifiers.new('b', 'BEVEL'); b.width = .13; b.segments = 6; g.append(base)
+    g.append(esfera((0, -.12, 0), 1, mb, (.74, .22, 1.04)))
+    g.append(tubo([(0, 0, -1.1), (0, 0, -1.7), (0, 0, -2.6), (0, 0, -3.3)], .24, mat, [1.0, .78, 1.12, .95])); g.append(esfera((0, 0, -3.3), .228, mat))
+    for i in range(-4, 5):
+        for j in range(-6, 7):
+            x, z = i * .145 + (.07 if j % 2 else 0), j * .15
+            if (x / .66) ** 2 + (z / .95) ** 2 < 1:
+                g.append(tubo([(x, -.25, z), (x * 1.08, -.72, z * 1.04)], .014, mp)); g.append(esfera((x * 1.08, -.73, z * 1.04), .032, mp, seg=12))
+    return _grupo('escova', g, pos, k, rot)

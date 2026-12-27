@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { embutido } from './recurso.js';
 
 /** Estúdio: painéis de luz que aparecem refletidos no plástico (faixa vertical, recorte e topo). */
 export function ambienteEstudio(renderer) {
@@ -12,28 +13,22 @@ export function ambienteEstudio(renderer) {
 const loader = new GLTFLoader(), cache = new Map();
 // Texturas por <img>: o caminho padrão usa fetch(blob:), que políticas de segurança restritas bloqueiam.
 loader.register(parser => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: 'texturas-por-img' }; });
-function script(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
 
-/** Carrega o GLB uma vez. Aberto direto do disco (file://), usa o pacote embutido, pois o navegador bloqueia fetch. */
-function carregar(linha) {
-  if (!cache.has(linha.id)) cache.set(linha.id, (async () => {
-    if (location.protocol === 'file:') {
-      await (window.__pacoteModelos ??= script('assets/js/modelos-offline.js'));
-      const b = window.MODELOS_OFFLINE?.[linha.midia.modelo];
-      if (b) return (await loader.parseAsync(Uint8Array.from(atob(b), ch => ch.charCodeAt(0)).buffer, '')).scene;
-    }
-    return (await loader.loadAsync(linha.midia.modelo)).scene;
-  })());
-  return cache.get(linha.id);
+/** Carrega um GLB uma vez e devolve sua cena. */
+export function carregarGLB(caminho) {
+  if (!cache.has(caminho)) cache.set(caminho, embutido(caminho).then(async b => (b ? await loader.parseAsync(b.buffer, '') : await loader.loadAsync(caminho)).scene));
+  return cache.get(caminho);
 }
 
 /** Pote centrado na origem, com altura 1. */
 export async function criarPote(linha, anis = 8) {
-  const cena = (await carregar(linha)).clone(true), eixo = new THREE.Group(), partes = {};
+  const cena = (await carregarGLB(linha.midia.modelo)).clone(true), eixo = new THREE.Group(), partes = {};
   cena.traverse(o => {
     const n = o.name.split('.')[0].replace(/_?\d+$/, ''); if (['corpo', 'tampa', 'rotulo', 'creme'].includes(n)) partes[n] = o;
     if (o.isMesh) { o.frustumCulled = false; if (o.material.map) { o.material.map.anisotropy = anis; } o.material.roughness = Math.max(.3, o.material.roughness); }
   });
+  // cada parte ganha um eixo próprio na origem do pote: a escala da compactação fica no nó de dentro
+  for (const n in partes) { const g = new THREE.Group(); partes[n].parent.add(g); g.add(partes[n]); partes[n] = g; }
   if (partes.creme) partes.creme.visible = false;
   const cx = new THREE.Box3().setFromObject(partes.corpo ?? cena); if (partes.tampa) cx.expandByObject(partes.tampa);
   const tam = cx.getSize(new THREE.Vector3()), meio = cx.getCenter(new THREE.Vector3());

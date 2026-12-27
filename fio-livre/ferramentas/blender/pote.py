@@ -65,6 +65,14 @@ def torno(nome, perfil, seg=96, uv=False, mat=None):
     if mat: me.materials.append(mat)
     return o
 
+def nervuras(o, z0=2.655, z1=2.965, prof=.0085):
+    """Relevo da tampa: nervuras verticais finas na faixa de pega."""
+    for v in o.data.vertices:
+        x, y, z = v.co; r = math.hypot(x, y)
+        if r > .94 and z0 < z < z1:
+            a = math.atan2(y, x); k = 1 - prof * (1 - math.cos(a * 48)); v.co.x, v.co.y = x * k, y * k
+    return o
+
 def espiral_creme(mat, r=.80, z=2.50, alt=.62, seg=168, an=44):
     """Bico de creme: superfície com sulcos torcidos, como na manga de confeiteiro."""
     v, f = [], []
@@ -90,10 +98,10 @@ def criar_pote(linha, rotulo_png, aberto=False, seg=96):
     pc = curva_perfil([(0, .05, 0), (.80, .05, .05), (.86, 0, .04), (.965, 0, .14), (1, .20, .10), (1, 2.27, .10), (.985, 2.40, .16), (.90, 2.475, .05),
                        (.885, 2.50, .02), (.885, 2.80, .03), (.835, 2.80, .03), (.82, 2.40, .05), (0, 2.38, 0)], q)
     pt = curva_perfil([(0, 2.90, 0), (.86, 2.90, .02), (.86, 2.50, .02), (.955, 2.495, .025), (.962, 2.60, .012), (.945, 2.612, .008), (.945, 2.628, .008),
-                       (.962, 2.64, .012), (.955, 3.02, .085), (.80, 3.045, .04), (.775, 3.018, .03), (0, 3.02, 0)], q)
+                       (.962, 2.64, .012), (.962, 2.66, 0), (.961, 2.80, 0), (.959, 2.955, 0), (.955, 3.02, .055), (.80, 3.045, .04), (.775, 3.018, .03), (0, 3.02, 0)], q)
     pr = [(ROT_R, ROT_Z0 + (ROT_Z1 - ROT_Z0) * i / 4) for i in range(5)]
     pai = bpy.data.objects.new('pote_' + linha, None); bpy.context.scene.collection.objects.link(pai)
-    objs = [torno('corpo', pc, seg, mat=mc), torno('tampa', pt, seg, mat=mt), torno('rotulo', pr, seg, True, mr), espiral_creme(mk, .78, 2.50, .50, *((168, 44) if seg > 96 else (96, 26)))]
+    objs = [torno('corpo', pc, seg, mat=mc), nervuras(torno('tampa', pt, 384 if seg > 96 else 192, mat=mt)), torno('rotulo', pr, seg, True, mr), espiral_creme(mk, .78, 2.50, .50, *((168, 44) if seg > 96 else (96, 26)))]
     for o in objs: o.parent = pai
     if aberto: objs[1].location = (1.35, -.5, -1.98); objs[1].rotation_euler = (math.radians(-62), math.radians(12), 0)
     return pai, objs

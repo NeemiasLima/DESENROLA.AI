@@ -14,6 +14,8 @@ Loja-conceito de creme de pentear. HTML, CSS e JavaScript, com Three.js carregad
 | Quero mudar | Arquivo |
 |---|---|
 | Nome, preço, texto, cores e mídia de um produto | `src/dados/linhas.js` |
+| Kits (quais potes, preço) | `KITS`, em `src/dados/linhas.js` |
+| Balanço do cabelo na abertura | `src/visual/cabelo.js` |
 | Curvaturas, textos e produto sugerido | `src/dados/fios.js` |
 | Regras da sacola | `src/estado/carrinho.js` |
 | Duração de cada cena na rolagem | `src/animacao/rolagem.js` |
@@ -28,9 +30,9 @@ Coloque o arquivo em `assets/modelos/` e aponte `midia.modelo` em `src/dados/lin
 
 ## O que é 3D de verdade e o que é imagem
 
-- **3D em tempo real:** os seis potes (GLB próprio, com tampa que abre), as mechas do seletor e as molinhas da abertura.
-- **Render 2D feito a partir de cenas 3D próprias:** cenários, cerejas, gota, estrela, bolha, mechas soltas e porção de creme.
-- **Foto recortada:** a modelo. O recorte veio de `campanha.png`, que cortava o topo da cabeça, tinha marcadores de carrossel e o pote na frente do cabelo. O topo do cabelo e as partes cobertas foram reconstruídos com os cachos da própria imagem. É uma solução provisória até haver uma foto inteira em alta resolução.
+- **3D em tempo real:** os seis potes (GLB próprio, com tampa que abre), as mechas do seletor, as molinhas e as presilhas da abertura.
+- **Render 2D feito a partir de cenas 3D próprias:** cenários, cerejas, morango, chocolate, gota, estrela, bolha, mechas soltas, escova, nuvens e porção de creme. As versões `perto-*` são desfocadas e ficam em primeiro plano, para dar profundidade.
+- **Fotos geradas por IA (Higgsfield, modelo Soul 2):** a modelo da abertura e o trio do final. São pessoas fictícias. O balanço do cabelo é uma distorção da foto, limitada pela máscara `modelo-mapa.webp`; não é cabelo 3D.
 
 ## Refazer os ativos
 
@@ -42,17 +44,20 @@ python ferramentas/blender/produtos.py glb <rotulos> assets/modelos   # pede os 
 python ferramentas/blender/produtos.py pote morango <rotulos> <png>/pote-morango.png
 python ferramentas/blender/cenas.py morango largo <png>/morango-largo.png 92 36
 python ferramentas/converter-imagens.py <png> - assets/img
+python ferramentas/montar-imagens.py <potes> <objetos> assets/img           # kits e primeiro plano
+node   ferramentas/compactar-glb.mjs <glb-do-blender> assets/modelos
+python ferramentas/fotos/recortar-croma.py <foto-fundo-verde.png> <recorte.png>
+python ferramentas/fotos/preparar.py <modelo.png> <trio.png> assets/img
 ```
 
 Testes: com o site no ar, `node ferramentas/testes.cjs http://localhost:5173/`.
 
 ## Falta fazer
 
-1. **Ativos 3D:** acabamento fino dos potes (textura do plástico, relevo na tampa) e transformar cerejas, morango, chocolate, estrela e gota em GLB.
-2. **Recortes:** foto original da modelo, inteira, com 3000 px ou mais e fundo transparente. De preferência também em 2 ou 3 poses.
-3. **Transições:** ajustar ritmo e desenho das mechas vendo em aparelhos reais; dar movimento ao cabelo da modelo.
-4. **Desempenho:** medir em celulares de entrada e comprimir os GLBs (cerca de 400 KB cada).
-5. **Loja:** os textos, preços e recomendações são demonstrativos; falta ligar estoque, frete e pagamento.
+1. **Aparelhos reais:** medir fluidez em celulares de entrada, Safari e Firefox. Até aqui só houve teste em Chromium.
+2. **Fotos:** se a loja for ao ar, decidir entre manter as imagens de IA ou fazer um ensaio próprio.
+3. **Carregamento:** os seis potes somam cerca de 2,4 MB; dá para reduzir com compressão Meshopt.
+4. **Venda:** nomes, preços, descontos e recomendações são demonstrativos; faltam estoque, frete e pagamento.
 
 ## Licenças
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fio Livre · Solta o cabelo</title>
-<meta name="claude:search" content="Loja-conceito Fio Livre de creme de pentear, com abertura de campanha, vitrine de seis linhas com potes 3D, seletor de curvatura do fio (2A a 4C) e sacola demonstrativa. Visual rosa, amarelo, cereja e roxo com letras gigantes. Também: site de cosméticos, landing page de cabelo, e-commerce de beleza.">
-<meta name="description" content="Fio Livre: creme de pentear em seis linhas para fios ondulados, cacheados e crespos. Loja-conceito.">
+<meta name="claude:search" content="Loja-conceito Fio Livre de creme de pentear, com abertura de campanha, vitrine de seis linhas com potes 3D, kits, seletor de curvatura do fio (1A a 4C) e sacola demonstrativa. Visual rosa, amarelo, cereja e roxo com letras gigantes. Também: site de cosméticos, landing page de cabelo, e-commerce de beleza.">
+<meta name="description" content="Fio Livre: creme de pentear em seis linhas para fios lisos, ondulados, cacheados e crespos. Loja-conceito.">
 <meta name="theme-color" content="#e60a78">
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
@@ -35,8 +35,10 @@
     <h1 id="t-abertura" class="vh">Solta o cabelo</h1>
     <div class="titulo" aria-hidden="true"><p data-letras class="titulo__linha titulo__linha--unica">SOLTA O CABELO</p><p data-letras class="titulo__linha titulo__linha--a">SOLTA O</p><p data-letras class="titulo__linha titulo__linha--b">CABELO</p></div>
     <div class="reserva reserva--abertura" aria-hidden="true"><img src="assets/img/pote-nutricao.webp" alt="" width="386" height="614"><img src="assets/img/pote-brilho.webp" alt="" width="386" height="614"></div>
-    <div class="modelo"><img src="assets/img/modelo.webp" alt="Modelo sorrindo, de cachos volumosos e soltos" width="1500" height="1202" fetchpriority="high"></div>
+    <img class="perto perto--topo" src="assets/img/perto-presilha-roxa.webp" alt="" width="400" height="400"><img class="perto perto--base" src="assets/img/perto-mecha-rosa.webp" alt="" width="400" height="400">
+    <div class="modelo"><div class="modelo__corpo" id="modelo"><img src="assets/img/modelo.webp" data-mapa="assets/img/modelo-mapa.webp" alt="Modelo rindo com as mãos no cabelo, cachos castanhos enormes com mechas rosa" width="1600" height="1200" fetchpriority="high"></div></div>
     <div class="frente abertura__texto"><p>Seu fio, seu jeito.</p><a class="botao botao--sol" href="#produtos" data-ir="1">Conheça a linha</a></div>
+    <button type="button" class="frente botao botao--claro balancar" id="balancar" hidden>Balançar o cabelo</button>
   </section>
 
   <!-- as cenas de produto são montadas a partir de src/dados/linhas.js -->
@@ -44,6 +46,7 @@
 
   <section class="cena cena--fio" data-cena="fio" aria-labelledby="t-fio">
     <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/fio-alto.webp" width="828" height="1472"><img src="assets/img/fio-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
+    <img class="adereco fio__escova" src="assets/img/ad-escova.webp" alt="" width="237" height="400" loading="lazy"><img class="adereco fio__presilha" src="assets/img/ad-presilha-amarela.webp" alt="" width="408" height="400" loading="lazy">
     <div class="reserva reserva--fio"><div id="fio-reserva-mechas" aria-hidden="true"></div><img id="fio-reserva-pote" alt="" width="386" height="614"></div>
     <div class="frente fio">
       <div class="fio__titulo"><h2 id="t-fio">Qual é o <br>seu fio?</h2>
@@ -62,7 +65,7 @@
 
 <section class="loja" id="comprar" aria-labelledby="t-loja">
   <img class="loja__fundo" src="assets/img/loja-largo.webp" alt="" width="1766" height="993" loading="lazy">
-  <div class="loja__topo"><h2 id="t-loja">Leva o pote. <br>Solta o cabelo.</h2></div>
+  <div class="loja__topo"><h2 id="t-loja">Leva o pote. <br>Solta o cabelo.</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div></div>
   <ul class="fila" id="fila"></ul>
   <div class="compra" id="compra">
     <div class="compra__palco">
@@ -72,7 +75,7 @@
     </div>
     <div class="compra__info" aria-live="polite">
       <h3 id="compra-nome"></h3><p id="compra-descricao"></p>
-      <div class="textura"><img id="compra-textura" alt="" width="549" height="420" loading="lazy"><p><strong>Textura</strong><span id="compra-texto-textura"></span></p></div>
+      <div class="textura"><img id="compra-textura" alt="" width="549" height="420" loading="lazy"><p><strong id="compra-rotulo">Textura</strong><span id="compra-texto-textura"></span></p></div>
       <p class="compra__preco"><b class="preco" id="compra-preco"></b><span id="compra-peso"></span></p>
       <div class="compra__acao"><div class="qtd qtd--grande" role="group" aria-label="Quantidade"><button type="button" id="qtd-menos" aria-label="Diminuir quantidade">−</button><output id="qtd">1</output><button type="button" id="qtd-mais" aria-label="Aumentar quantidade">+</button></div>
         <button type="button" class="botao botao--grande" id="comprar-agora">Adicionar à sacola</button></div>
@@ -84,7 +87,8 @@
   <picture><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/final-alto.webp" width="828" height="1472"><img class="final__fundo" src="assets/img/final-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
   <h2 id="t-final" class="vh">Todo cabelo é livre</h2>
   <div class="final__letras" aria-hidden="true"><p data-letras>TODO CABELO</p><p data-letras>É LIVRE</p></div>
-  <img class="final__modelo" src="assets/img/modelo.webp" alt="" width="1500" height="1202" loading="lazy">
+  <img class="final__trio" src="assets/img/trio.webp" alt="Três amigas rindo juntas: uma de cabelo liso preto, uma de black power e uma ruiva cacheada" width="1700" height="760" loading="lazy">
+  <img class="final__nuvens" src="assets/img/nuvens.webp" alt="" width="1800" height="520" loading="lazy">
 </section>
 </main>
 <footer class="rodape">

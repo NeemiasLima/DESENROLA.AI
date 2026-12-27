@@ -14,6 +14,9 @@ if op == 'glb':
         bpy.ops.object.select_all(action='SELECT')
         bpy.ops.export_scene.gltf(filepath=f'{saida}/{l}.glb', export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
                                   export_image_format='WEBP', export_image_quality=82, export_cameras=False, export_lights=False, export_animations=False)
+    novo(64, 64); mundo('#ffffff', 1); presilha((0, 0, 0), 1, material('presilha', '#ffb800', .18, .9), leve=True)
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.export_scene.gltf(filepath=f'{saida}/presilha.glb', export_format='GLB', use_selection=True, export_apply=True, export_yup=True, export_cameras=False, export_lights=False, export_animations=False)
 elif op == 'pote':
     l, rot, png = sys.argv[2:5]; novo(800, 1200, 72, True); mundo('#ffffff', .30)
     p, o = criar_pote(l, f'{rot}/rotulo-{l}.png', seg=160); estudio(.62); camera((0, -13, 2.35), (0, 0, 1.52), 72); render(png)
@@ -30,7 +33,18 @@ elif op == 'adereco':
     if n == 'bolha': esfera((0, 0, 1.4), 1.3, b('#ff4fa8', rug=.08)); esfera((1.25, -.5, 2.5), .32, b('#ff4fa8', rug=.08))
     if n == 'morango': morango((0, 0, 1.45), 1.15, b('#d3072f', rug=.18), b('#ffc94a', rug=.35), b('#4f9a24', rug=.45, verniz=.3), (.22, -.32, .3))
     if n == 'chocolate': barra((0, 0, 1.4), .98, b('#4a2010', rug=.28, verniz=.55), 2, 3, (.12, .38, .42))
+    if n.startswith('presilha'):
+        c = {'presilha-amarela': '#ffb800', 'presilha-rosa': '#f0107d', 'presilha-roxa': '#7427d2'}[n]
+        presilha((0, 0, 1.45), 1.0, b(c, rug=.16), (.35, .32, .55))
+    if n == 'escova': escova((-.35, 0, 1.95), .72, b('#f0107d', rug=.2), b('#7427d2', rug=.35), b('#2a0718', rug=.3), (.1, -.42, -.35))
     if n.startswith('mecha'):
         cor = {'mecha-castanha': '#3a1712', 'mecha-rosa': '#f0107d', 'mecha-amarela': '#ffb800', 'mecha-roxa': '#7427d2'}[n]
         cacho((-1.15, 0, 2.55), 3.3, .42, 4.2, .30, b(cor, rug=.26), (.7, 0, -.7), 0, ponta=(.03, .10), sulcos=16)
     estudio(.62); camera((0, -13, 1.7), (0, 0, 1.4), 98); render(png)
+elif op == 'nuvens':
+    png = sys.argv[2]; novo(1800, 520, 40, True); mundo('#fff2ff', .8)
+    nu = material('nuvem', '#f0c2ff', .8, 0, sss=.5); nr = material('nuvem2', '#ffb4e2', .8, 0, sss=.5)
+    for i, (x, z, k) in enumerate(((-9.2, .2, 1.45), (-5.6, -.7, 1.15), (-2, -1.1, 1.0), (1.8, -1.15, 1.0), (5.4, -.7, 1.15), (9.2, .2, 1.45))): nuvem((x, i % 2, z), k, nu if i % 2 else nr, i + 20)
+    for i, x in enumerate((-9, -6, -3, 0, 3, 6, 9)): nuvem((x, .8, -1.1 if abs(x) > 5 else -2.0), 1.35, nr if i % 2 else nu, i + 40)
+    area((-12, -9, 11), (0, 0, 1), 6, 2600, tam_y=9); area((12, -7, 8), (0, 0, 1), 5, 1500, tam_y=9); area((0, -6, 14), (0, 0, 1), 9, 1500)
+    c = camera((0, -30, 2.0), (0, 0, 1.55), 50); c.data.sensor_fit = 'HORIZONTAL'; c.data.sensor_width = 36; c.data.lens = 36 * 30 / 20.5; render(png)

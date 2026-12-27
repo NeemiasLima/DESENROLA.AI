@@ -3,7 +3,7 @@
  * nada intercepta roda, toque ou teclado.
  */
 import { LINHAS } from '../dados/linhas.js';
-export const TRECHOS = [['abertura', 1.1], ...LINHAS.map(l => [l.id, .8]), ['fio', 3.0]];   // duração de cada cena, em alturas de tela
+export const TRECHOS = [['abertura', 1.1], ...LINHAS.map(l => [l.id, .8]), ['fio', 3.8]];   // duração de cada cena, em alturas de tela
 const INICIO = TRECHOS.map((_, i) => TRECHOS.slice(0, i).reduce((s, t) => s + t[1], 0));
 export const TOTAL = TRECHOS.reduce((s, t) => s + t[1], 0);
 

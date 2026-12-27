@@ -18,7 +18,7 @@ export function iniciarSacola() {
     const foco = dlg.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
     lista.innerHTML = itens.map(({ linha, qtd, total }) => `
       <li class="item" style="--forte:${linha.cores.forte}">
-        <span class="item__foto"><img src="${linha.midia.recorte}" alt="" width="64" height="96"></span>
+        <span class="item__foto"><img src="${linha.midia.recorte}" alt=""></span>
         <div class="item__info"><strong>${linha.nome}</strong><span>${linha.peso} · ${reais(linha.preco)}</span>
           <div class="qtd" role="group" aria-label="Quantidade de ${linha.nome}">
             <button type="button" data-acao="menos" data-id="${linha.id}" data-foco="menos-${linha.id}" aria-label="Diminuir ${linha.nome}">−</button>
