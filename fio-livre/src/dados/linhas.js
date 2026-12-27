@@ -9,11 +9,11 @@
  */
 export const LINHAS = [
   {
-    id: 'power', nome: 'Hidratação Power', palavras: ['Hidratação', 'Power'], preco: 39.9, peso: '1 kg',
+    id: 'power', foto: true, nome: 'Hidratação Power', palavras: ['Hidratação', 'Power'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos definidos o dia todo.',
     descricao: 'Creme de pentear leve, que deixa os fios macios sem pesar.',
     textura: 'Leve e aveludada.',
-    cores: { pote: '#e4006d', tampa: '#f0107d', palco: '#ffd23f', fundo: '#ff3d9e', forte: '#e4006d', escura: '#8f0045', titulo: '#8f0045', mecha: ['#e4006d', '#ff7ac2', '#a30052'] },
+    cores: { pote: '#e4006d', tampa: '#f0107d', palco: '#c9a2ff', fundo: '#ff3d9e', forte: '#e4006d', escura: '#8f0045', titulo: '#8f0045', mecha: ['#e4006d', '#ff7ac2', '#a30052'] },
     aderecos: [['bolha', 'a'], ['mecha-castanha', 'b']],
   },
   {
@@ -25,7 +25,7 @@ export const LINHAS = [
     aderecos: [['gota', 'a'], ['mecha-castanha', 'b']],
   },
   {
-    id: 'brilho', nome: 'Brilho Extremo', palavras: ['Brilho', 'Extremo'], preco: 39.9, peso: '1 kg',
+    id: 'brilho', foto: true, nome: 'Brilho Extremo', palavras: ['Brilho', 'Extremo'], preco: 39.9, peso: '1 kg',
     frase: 'Cabelos radiantes e sem frizz.',
     descricao: 'Creme de pentear de acabamento luminoso.',
     textura: 'Sedosa, desliza fácil.',
@@ -33,7 +33,7 @@ export const LINHAS = [
     aderecos: [['estrela', 'a'], ['mecha-rosa', 'b']],
   },
   {
-    id: 'definicao', nome: 'Definição Total', palavras: ['Definição', 'Total'], preco: 39.9, peso: '1 kg',
+    id: 'definicao', foto: true, nome: 'Definição Total', palavras: ['Definição', 'Total'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos definidos por mais tempo.',
     descricao: 'Creme de pentear com mais fixação, para fitar os cachos.',
     textura: 'Firme, sem endurecer.',
