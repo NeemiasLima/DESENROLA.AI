@@ -3,13 +3,13 @@ Nós: corpo, tampa, rotulo, creme  -> os mesmos nomes chegam ao GLB e o site os 
 import bpy, math
 from mathutils import Vector
 
-CORES = {  # corpo, tampa, creme (sRGB)
-    'power':     ('#e4006d', '#f0107d', '#ffc2de'),
-    'nutricao':  ('#ffb800', '#ffb300', '#fff0c2'),
-    'brilho':    ('#6a1fc4', '#7427d2', '#e6d2ff'),
-    'definicao': ('#cf0b2f', '#d80e34', '#ffccd2'),
-    'chocolate': ('#5b2a17', '#66301b', '#b06a3f'),
-    'morango':   ('#ff8fab', '#ff86a5', '#ffd3dc'),
+CORES = {  # corpo, tampa, creme (sRGB); o creme tem a cor do pote
+    'power':     ('#e4006d', '#f0107d', '#e4006d'),
+    'nutricao':  ('#ffb800', '#ffb300', '#ffb800'),
+    'brilho':    ('#6a1fc4', '#7427d2', '#6a1fc4'),
+    'definicao': ('#cf0b2f', '#d80e34', '#cf0b2f'),
+    'chocolate': ('#5b2a17', '#66301b', '#5b2a17'),
+    'morango':   ('#ff8fab', '#ff86a5', '#ff8fab'),
 }
 ROT_Z0, ROT_Z1, ROT_R = .27, 2.22, 1.006   # faixa do rótulo
 
