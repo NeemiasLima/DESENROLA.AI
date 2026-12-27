@@ -17,7 +17,7 @@ export function criarVisualizador(canvas, { reduzido }) {
     const parado = !pega && Math.abs(alvo - giro) < .01 && Math.abs((abrir ? 1 : 0) - abre) < .01; if (LEVE && agora - ant < (parado ? 30 : 14)) return;
     if (!parado) regular((agora - ant) / 1000); const dt = Math.min(.05, (agora - ant) / 1000); ant = agora; if (document.hidden || !atual) return; t += dt;
     const k = reduzido ? 1 : 1 - Math.exp(-7 * dt); giro += (alvo - giro) * k; abre += ((abrir ? 1 : 0) - abre) * (reduzido ? 1 : 1 - Math.exp(-4.5 * dt));
-    const kit = atual.length > 1, dist = Math.max(3.15, (kit ? 3.7 : 2.6) / Math.min(1, cam.aspect * 1.05)) + abre * 1.0;
+    const kit = atual.length > 1, dist = Math.max(3.15, (kit ? 3.7 : cam.aspect < 1 ? 3.05 : 2.6) / Math.min(1, cam.aspect * 1.05)) + abre * 1.0;
     cam.position.set(0, .22 + abre * .62, dist); cam.lookAt(0, -.07 + abre * .22, 0);
     atual.forEach(({ raiz, partes, repousoTampa, sombra }, i) => {
       const dir = kit && !i ? -1 : 1, x = kit ? dir * .37 : 0, z = kit && !i ? -.16 : 0;
