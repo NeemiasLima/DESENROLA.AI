@@ -3,7 +3,7 @@ import { carrinho } from '../estado/carrinho.js';
 
 export function iniciarCompra({ sacola }) {
   const $ = s => document.querySelector(s), fila = $('#fila'), caixa = $('#compra'); let linha = null, qtd = 1, visor = null;
-  fila.innerHTML = LINHAS.map(l => `<li style="--forte:${l.cores.forte};--escura:${l.cores.escura}"><button type="button" data-linha="${l.id}" aria-pressed="false"><img src="${l.midia.recorte}" alt="" width="386" height="614" loading="lazy"><strong>${l.nome}</strong><span>${reais(l.preco)}</span></button></li>`).join('');
+  fila.innerHTML = LINHAS.map(l => `<li style="--forte:${l.cores.forte};--sobre:${l.cores.texto ?? '#fff'}"><button type="button" data-linha="${l.id}" aria-pressed="false"><img src="${l.midia.recorte}" alt="" width="386" height="614" loading="lazy"><strong>${l.nome}</strong><span>${reais(l.preco)}</span></button></li>`).join('');
   const quantia = q => { qtd = Math.max(1, Math.min(carrinho.max, q)); $('#qtd').textContent = qtd; $('#qtd-menos').disabled = qtd <= 1; $('#qtd-mais').disabled = qtd >= carrinho.max; $('#compra-preco').textContent = reais(linha.preco * qtd); };
   function tampa(aberta) { const b = $('#abrir-pote'); b.setAttribute('aria-pressed', aberta); b.textContent = aberta ? 'Fechar o pote' : 'Abrir o pote'; visor?.abrir(aberta); }
   function escolher(id) {

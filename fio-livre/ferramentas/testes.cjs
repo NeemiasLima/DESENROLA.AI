@@ -24,16 +24,16 @@ const G = {
   async navegacao() {
     const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }); await p.click('text=Conheça a linha'); ok(await cenaEm(p, 1), 'CTA leva à vitrine');
     await p.click('.cena.ativa .troca [aria-label="Próxima linha"]'); ok(await cenaEm(p, 2), 'seta troca de linha'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.activeElement.closest('.cena')?.dataset.cena) === '2', 'foco acompanha a cena');
-    await p.click('.cena.ativa .troca [aria-label="Definição Total"]'); ok(await cenaEm(p, 4), 'cor leva à linha'); await p.click('.cena.ativa [data-adicionar]'); ok(await p.textContent('#abrir-sacola b') === '1', 'compra na vitrine');
-    await p.click('.topo >> text=Descubra seu fio'); ok(await cenaEm(p, 5), 'menu leva ao seletor'); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); ok(await cenaEm(p, 0), 'volta ao topo pela rolagem');
+    await p.click('.cena.ativa .troca [aria-label="Definição Total"]'); ok(await cenaEm(p, 4), 'cor leva à linha'); await p.click('.cena.ativa .troca [aria-label="Beijo de Morango"]'); ok(await cenaEm(p, 6), 'morango abre pela vitrine'); await p.click('.cena.ativa [data-adicionar]'); ok(await p.textContent('#abrir-sacola b') === '1', 'compra na vitrine');
+    await p.click('.topo >> text=Descubra seu fio'); ok(await cenaEm(p, 7), 'menu leva ao seletor'); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); ok(await cenaEm(p, 0), 'volta ao topo pela rolagem');
     ok(!p.erros.length, 'sem erros ' + p.erros.join('|')); await b.close();
   },
   async seletor() {
-    const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }); await p.click('.topo >> text=Descubra seu fio'); await cenaEm(p, 5); const y0 = await p.evaluate(() => scrollY), prod = new Set();
+    const { b, p } = await abrir({ viewport: { width: 1024, height: 640 } }); await p.click('.topo >> text=Descubra seu fio'); await cenaEm(p, 7); const y0 = await p.evaluate(() => scrollY), prod = new Set();
     for (const f of ['2A', '2B', '2C', '3A', '3B', '3C', '4A', '4B', '4C']) { await p.click(`#fio-opcoes >> text=${f}`); await p.waitForTimeout(120); prod.add(await p.textContent('#fio-produto')); if (await p.textContent('#fio-codigo') !== f || await p.getAttribute('#fio-opcoes [aria-checked=true]', 'aria-label').then(x => !x.startsWith(f))) ok(false, f); }
-    ok(true, 'nove curvaturas por clique'); ok(prod.size === 4, 'as quatro linhas são sugeridas: ' + [...prod].join(', '));
+    ok(true, 'nove curvaturas por clique'); ok(prod.size === 6, 'as seis linhas são sugeridas: ' + [...prod].join(', '));
     await p.keyboard.press('Home'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(200); ok(await p.textContent('#fio-codigo') === '2B', 'setas do teclado trocam'); ok(await p.evaluate(() => document.activeElement.textContent) === '2B', 'foco no selecionado');
-    await p.click('#fio-adicionar'); ok(await p.textContent('#abrir-sacola b') === '1' && await cenaEm(p, 5), 'compra sem sair da cena');
+    await p.click('#fio-adicionar'); ok(await p.textContent('#abrir-sacola b') === '1' && await cenaEm(p, 7), 'compra sem sair da cena');
     await p.mouse.move(500, 300); await p.mouse.wheel(0, 640 * 1.4); await p.waitForTimeout(700); ok(await p.evaluate(() => scrollY) > y0 && await p.textContent('#fio-codigo') !== '2B', 'rolagem nativa percorre as curvaturas'); ok(!p.erros.length, 'sem erros ' + p.erros.join('|')); await b.close();
   },
   async reservas() {
@@ -43,7 +43,7 @@ const G = {
   },
   async larguras() {
     for (const [w, h] of [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [844, 390]]) {
-      const { b, p } = await abrir({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const r = await p.evaluate(async () => { const T = [0, 1.4, 2.4, 3.3, 4.3, 5.2, 7.5], f = document.querySelector('.palco__fixo'), ruins = [];
+      const { b, p } = await abrir({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const r = await p.evaluate(async () => { const T = [0, 1.4, 2.2, 3, 3.8, 4.6, 5.4, 6.2, 8.5], f = document.querySelector('.palco__fixo'), ruins = [];
         for (const t of T) { scrollTo({ top: t * f.offsetHeight, behavior: 'instant' }); await new Promise(r => setTimeout(r, 750)); await Promise.all(document.getAnimations().filter(a => a.effect.getComputedTiming().iterations < 9).map(a => a.finished.catch(() => {}))); document.querySelectorAll('.cena.ativa .cartao, .cena.ativa .cartao button, .cena.ativa .troca, .cena.ativa .botao, .topo *').forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.left < -1 || q.right > innerWidth + 1 || q.bottom > innerHeight + 1 || q.top < -1)) ruins.push(e.className || e.tagName); });
           const topoB = document.querySelector('.topo').getBoundingClientRect().bottom, a = document.querySelector('.cena.ativa'), c = [...a.querySelectorAll('.cartao,.troca')].map(e => e.getBoundingClientRect()); c.forEach((x, i) => { if (x.top < topoB) ruins.push('cartão sob o topo'); c.slice(i + 1).forEach(y => { if (x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) ruins.push('cartões sobrepostos na cena ' + a.dataset.cena); }); }); }
         return { sobra: document.documentElement.scrollWidth - innerWidth, ruins: [...new Set(ruins)] }; });

@@ -71,6 +71,25 @@ elif cena == 'definicao':
     cerejas((X(-.86), .8, 5.6), .95*k, ce, ha, fo, .25); cerejas((X(.88), 1, 2.4), 1.05*k, ce, ha, fo, -.2); cerejas((X(-.97), -1, 1.4), .75*k, ce, ha, None, -.35); cerejas((X(.99), 2.4, 6.6), .7*k, ce, ha, fo, .3)
     cacho((X(.72), 3, 10), 4.6*k, .6*k, 4, .3*k, am_, (.12, 0, -1), 0, ponta=(0, .12)); cacho((X(-.62), 3.4, 10), 3.6*k, .5*k, 4, .26*k, ve, (-.1, 0, -1), 1, ponta=(0, .12)); cacho((X(.98), 1.5, 10), 3*k, .8*k, 2, .36*k, ve, (-.05, 0, -1), 2, ponta=(0, .12))
     for i in range(18): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(0, 4), rnd.uniform(1.6, 8.6)), rnd.uniform(.05, .17)*k, (am_, ce, ve)[i % 3])
+elif cena == 'chocolate':
+    mundo('#ffe0c4', .6); parede('#8f5030'); luzes(.8, (1, .95, .88), centro='#d9a273')
+    ch = material('choco', '#4a2010', .14, .9); cl = material('leite', '#8a4a28', .18, .8); br = brilho('#4a2010', rug=.28, verniz=.55); be = brilho('#c98a5c', rug=.25); am_ = brilho('#ffb45c')
+    onda(material('creme', '#7a3f22', .16, .9, sss=.05), -.5, 34, 9, -4, .6, 3.3, sobe=.4)
+    x = -1.02
+    while x < 1.05:
+        c1 = 3.4 if abs(x) > .6 else 1.2; L = rnd.uniform(.25, 1) ** 1.4 * c1; r = rnd.uniform(.2, .5) * k
+        tubo([(X(x), 2.6, 10.5), (X(x), 2.6, 9.6 - L*.5), (X(x), 2.6, 9.4 - L)], r, ch, [1.5, .72, 1.15]); esfera((X(x), 2.6, 9.4 - L), r*1.2, ch, (1, 1, 1.15)); x += r*2.0/hw
+    tubo([(-hw-2, 2.8, 9.5), (0, 2.8, 9.7), (hw+2, 2.8, 9.5)], .7*k+.25, ch)
+    barra((X(-.88), .8, 2.0), 1.15*k, br, 2, 3, (.1, -.35, .35)); barra((X(.90), .8, 2.3), 1.2*k, br, 2, 3, (.1, .4, -.35)); barra((X(-.97), 2.4, 5.2), .7*k, br, 1, 2, (.3, .5, .4)); barra((X(.97), 2.4, 5.6), .72*k, br, 1, 2, (.2, -.5, -.4))
+    respingo((X(-1.0), 2.6, 3.4), 1.0*k, cl, 3, 1); respingo((X(1.0), 2.6, 3.8), 1.0*k, cl, 6, -1)
+    for i in range(20): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(-1, 4), rnd.uniform(1.2, 6.6)), rnd.uniform(.07, .26)*k, (br, be, cl, am_)[i % 4])
+elif cena == 'morango':
+    mundo('#fff0f3', .7); parede('#ffb0c2'); luzes(.66, centro='#fff0f3')
+    mv, ms, mf = brilho('#d3072f', rug=.18), brilho('#ffc94a', rug=.35), brilho('#4f9a24', rug=.45, verniz=.3); le = material('leite', '#fff3f0', .16, .8, sss=.15); ro = brilho('#ff5f85')
+    onda(material('creme', '#ffd3dc', .22, .7, sss=.2), -.5, 34, 9, -4, .55, 5.6, sobe=.4)
+    respingo((X(-.96), 1.6, 1.0), 1.5*k, le, 2, 1); respingo((X(.96), 1.6, .9), 1.5*k, le, 5, -1); respingo((X(-1.04), 3, 5.2), 1.1*k, ro, 8, 1); respingo((X(1.04), 3, 5.4), 1.1*k, ro, 11, -1)
+    for x, y, z, r, q in ((-.86, .4, 6.6, 1.05, .4), (.88, .4, 6.9, .95, -.45), (-.93, -.4, 2.5, 1.2, -.35), (.91, -.4, 2.3, 1.3, .3), (-.52, 2.6, 8.2, .55, .6), (.55, 2.6, 8.1, .5, -.7)): morango((X(x), y, z), r*k, mv, ms, mf, (.15, q, x * 2))
+    for i in range(22): esfera((X(rnd.choice((-1, 1))*rnd.uniform(.35, 1)), rnd.uniform(-1, 4), rnd.uniform(1.2, 8.7)), rnd.uniform(.06, .24)*k, (le, ro, le, mv)[i % 4])
 elif cena == 'fio':
     mundo('#ffe6ff', .75); parede('#d79bff', 4.2, rug=.85); luzes(.62, centro=None)
     pk = brilho('#ff1f8f', rug=.25); pe = brilho('#e4006d', rug=.25); am_ = brilho('#ffb800'); ci = brilho('#8a35e6')

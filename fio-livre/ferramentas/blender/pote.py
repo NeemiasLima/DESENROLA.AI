@@ -8,6 +8,8 @@ CORES = {  # corpo, tampa, creme (sRGB)
     'nutricao':  ('#ffb800', '#ffb300', '#fff0c2'),
     'brilho':    ('#6a1fc4', '#7427d2', '#e6d2ff'),
     'definicao': ('#cf0b2f', '#d80e34', '#ffccd2'),
+    'chocolate': ('#5b2a17', '#66301b', '#b06a3f'),
+    'morango':   ('#ff8fab', '#ff86a5', '#ffd3dc'),
 }
 ROT_Z0, ROT_Z1, ROT_R = .27, 2.22, 1.006   # faixa do rótulo
 
@@ -91,7 +93,7 @@ def criar_pote(linha, rotulo_png, aberto=False, seg=96):
                        (.962, 2.64, .012), (.955, 3.02, .085), (.80, 3.045, .04), (.775, 3.018, .03), (0, 3.02, 0)], q)
     pr = [(ROT_R, ROT_Z0 + (ROT_Z1 - ROT_Z0) * i / 4) for i in range(5)]
     pai = bpy.data.objects.new('pote_' + linha, None); bpy.context.scene.collection.objects.link(pai)
-    objs = [torno('corpo', pc, seg, mat=mc), torno('tampa', pt, seg, mat=mt), torno('rotulo', pr, seg, True, mr), espiral_creme(mk, .78, 2.50, .74, *((168, 44) if seg > 96 else (96, 26)))]
+    objs = [torno('corpo', pc, seg, mat=mc), torno('tampa', pt, seg, mat=mt), torno('rotulo', pr, seg, True, mr), espiral_creme(mk, .78, 2.50, .50, *((168, 44) if seg > 96 else (96, 26)))]
     for o in objs: o.parent = pai
     if aberto: objs[1].location = (1.35, -.5, -1.98); objs[1].rotation_euler = (math.radians(-62), math.radians(12), 0)
     return pai, objs

@@ -15,7 +15,7 @@ export function criarVisualizador(canvas, { reduzido }) {
     const { raiz, partes, repousoTampa } = atual, dist = Math.max(3.15, 2.6 / Math.min(1, cam.aspect * 1.05)) + abre * 1.0;
     cam.position.set(0, .22 + abre * .62, dist); cam.lookAt(0, -.07 + abre * .22, 0);
     raiz.rotation.y = giro + (reduzido ? 0 : Math.sin(t * .7) * .05); raiz.rotation.x = 0;
-    if (partes.creme) partes.creme.visible = abre > .02;
+    if (partes.creme) { const s = 1 + .5 * Math.min(1, abre * 1.6); partes.creme.visible = abre > .02; partes.creme.scale.y = s; partes.creme.position.y = 2.5 * (1 - s); }
     if (partes.tampa) { const e = abre, sobe = Math.min(1, e * 1.8), lado = Math.max(0, (e - .3) / .7); partes.tampa.position.copy(repousoTampa); partes.tampa.position.y += sobe * 1.25; partes.tampa.position.x += lado * 1.15; partes.tampa.rotation.set(0, e * 3.2, -lado * .55); }
     sombra.position.set(0, -.502, 0); sombra.rotation.x = -Math.PI / 2; sombra.scale.set(1.15, 1.15, 1);
     r.render(cena, cam);

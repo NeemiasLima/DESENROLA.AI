@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fio Livre · Solta o cabelo</title>
-<meta name="claude:search" content="Loja-conceito Fio Livre de creme de pentear, com abertura de campanha, vitrine de quatro linhas com potes 3D, seletor de curvatura do fio (2A a 4C) e sacola demonstrativa. Visual rosa, amarelo, cereja e roxo com letras gigantes. Também: site de cosméticos, landing page de cabelo, e-commerce de beleza.">
-<meta name="description" content="Fio Livre: creme de pentear em quatro linhas para fios ondulados, cacheados e crespos. Loja-conceito.">
+<meta name="claude:search" content="Loja-conceito Fio Livre de creme de pentear, com abertura de campanha, vitrine de seis linhas com potes 3D, seletor de curvatura do fio (2A a 4C) e sacola demonstrativa. Visual rosa, amarelo, cereja e roxo com letras gigantes. Também: site de cosméticos, landing page de cabelo, e-commerce de beleza.">
+<meta name="description" content="Fio Livre: creme de pentear em seis linhas para fios ondulados, cacheados e crespos. Loja-conceito.">
 <meta name="theme-color" content="#e60a78">
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
@@ -19,7 +19,7 @@
 
 <header class="topo" id="topo">
   <a class="logo" href="#inicio" data-ir="0">Fio Livre</a>
-  <nav aria-label="Principal"><a href="#produtos" data-ir="1">Produtos</a><a href="#fios" data-ir="5">Descubra seu fio</a><a class="so-largo" href="#comprar">Comprar</a></nav>
+  <nav aria-label="Principal"><a href="#produtos" data-ir="1">Produtos</a><a href="#fios" data-ir="fio">Descubra seu fio</a><a class="so-largo" href="#comprar">Comprar</a></nav>
   <button type="button" class="botao botao--sacola" id="abrir-sacola">
     <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h13l-.9 10H4.4zM7 7V5.5a3 3 0 0 1 6 0V7"/></svg>
     <span class="so-largo">Minha sacola</span><b data-contador>0</b></button>
@@ -39,10 +39,10 @@
     <div class="frente abertura__texto"><p>Seu fio, seu jeito.</p><a class="botao botao--sol" href="#produtos" data-ir="1">Conheça a linha</a></div>
   </section>
 
-  <!-- as quatro cenas de produto são montadas a partir de src/dados/linhas.js -->
+  <!-- as cenas de produto são montadas a partir de src/dados/linhas.js -->
   <div id="vitrine" class="contents"></div>
 
-  <section class="cena cena--fio" data-cena="5" aria-labelledby="t-fio">
+  <section class="cena cena--fio" data-cena="fio" aria-labelledby="t-fio">
     <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/fio-alto.webp" width="828" height="1472"><img src="assets/img/fio-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
     <div class="reserva reserva--fio"><div id="fio-reserva-mechas" aria-hidden="true"></div><img id="fio-reserva-pote" alt="" width="386" height="614"></div>
     <div class="frente fio">
@@ -57,7 +57,7 @@
 
   <canvas class="palco__varredura" id="varredura" aria-hidden="true" hidden></canvas>
 </div>
-<span class="ancora" id="inicio" data-ancora="0"></span><span class="ancora" id="produtos" data-ancora="1"></span><span class="ancora" id="fios" data-ancora="5"></span>
+<span class="ancora" id="inicio" data-ancora="0"></span><span class="ancora" id="produtos" data-ancora="1"></span><span class="ancora" id="fios" data-ancora="fio"></span>
 </div>
 
 <section class="loja" id="comprar" aria-labelledby="t-loja">
@@ -87,7 +87,18 @@
   <img class="final__modelo" src="assets/img/modelo.webp" alt="" width="1500" height="1202" loading="lazy">
 </section>
 </main>
-<footer class="rodape"><span class="logo">Fio Livre</span><p>Loja-conceito. Produtos, preços e pagamento são demonstrativos.</p><a href="#inicio" data-ir="0">Voltar ao topo</a></footer>
+<footer class="rodape">
+  <div class="rodape__marca"><span class="logo">Fio Livre</span><p>Loja-conceito, sem venda real.</p></div>
+  <section class="publikkar" aria-labelledby="t-publikkar">
+    <a class="publikkar__nome" href="https://agenciapublikkar.com.br/" target="_blank" rel="noreferrer"><img src="assets/img/publikkar.webp" alt="" width="72" height="72" loading="lazy"><span>Site criado por<strong id="t-publikkar">Agência Publikkar</strong></span></a>
+    <address>
+      <a href="https://wa.me/5524988045722" target="_blank" rel="noreferrer">WhatsApp (24) 98804-5722</a>
+      <a href="mailto:contato@agenciapublikkar.com.br">contato@agenciapublikkar.com.br</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+dos+Rouxin%C3%B3is+370+Jardim+Primavera+1+Resende+RJ" target="_blank" rel="noreferrer">Rua dos Rouxinóis, 370, Jardim Primavera 1, Resende, RJ</a>
+    </address>
+    <p class="publikkar__redes"><a href="https://www.instagram.com/agencia.publikkar/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/agenciapublikkar" target="_blank" rel="noreferrer">Facebook</a></p>
+  </section>
+</footer>
 
 <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo" data-passo="itens">
   <div class="sacola__caixa">

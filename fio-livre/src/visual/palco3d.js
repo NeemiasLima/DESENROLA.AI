@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { criarPote, criarRenderer, criarSombra, ambienteEstudio } from './pote3d.js';
 import { criarCortina } from './mechas3d.js';
 
+// Potes que cercam a modelo na abertura; os demais carregam logo depois, sem atrasar a entrada.
+const DA_ABERTURA = ['brilho', 'nutricao', 'chocolate', 'morango'];
+
 const FOV = 26, suave = (k, dt) => 1 - Math.exp(-k * dt), mistura = (a, b, t) => a + (b - a) * t;
 
 /**
@@ -15,10 +18,10 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
   const cam = new THREE.PerspectiveCamera(FOV, 1, 10, 12000);
   const luz = new THREE.DirectionalLight('#fff', 1.1); luz.position.set(-.6, .8, 1); cena.add(luz);
   const anis = Math.min(8, r.capabilities.getMaxAnisotropy());
-  const potes = await Promise.all(linhas.map(async l => {
-    const p = await criarPote(l, anis), sombra = criarSombra(); cena.add(sombra, p.raiz);
-    return { ...p, id: l.id, sombra, s: { x: 0, y: 0, z: 0, a: 300, rx: 0, ry: 0, rz: 0 }, queda: 1, vq: 0, alvoQueda: 1 };
-  }));
+  const FIO = linhas.length + 1;
+  const potes = linhas.map(l => ({ linha: l, id: l.id, raiz: null, s: { x: 0, y: 0, z: 0, a: 300, rx: 0, ry: 0, rz: 0 }, queda: 1, vq: 0, alvoQueda: 1 }));
+  const carregar = async p => { const m = await criarPote(p.linha, anis); p.sombra = criarSombra(); p.raiz = m.raiz; m.raiz.visible = p.sombra.visible = false; cena.add(p.sombra, p.raiz); };
+  await Promise.all(potes.filter(p => DA_ABERTURA.includes(p.id)).map(carregar));
   const cortina = criarCortina(celular ? 15 : 25, celular ? .75 : 1); cena.add(cortina.malha); cortina.malha.visible = false;
 
   // Molinhas que saltam de trás da modelo na abertura e caem
@@ -40,13 +43,13 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
     const n = tempo * .8 + i * 1.7, v = reduzido ? 0 : 1;
     if (atual === 0) {
       const e = prog;           // 0..1 enquanto a abertura sai de cena
-      const L = alto ? { brilho: [.27, -.225, .265, -.12, .4], nutricao: [-.29, -.245, .205, .16, .3], definicao: [-.8, .03, .15, .3, -1], power: [.8, .06, .15, -.3, -1] }
-                     : { brilho: [.365, -.065, .46, -.13, .3], nutricao: [-.365, -.045, .42, .14, .3], definicao: [-.255, -.255, .31, .34, -1], power: [.262, -.29, .31, -.34, -1] };
-      const [x, y, a, rz, z] = L[p.id], lado = Math.sign(x);
+      const L = alto ? { brilho: [.27, -.225, .265, -.12, .4], nutricao: [-.29, -.245, .205, .16, .3], }
+                     : { brilho: [.365, -.065, .46, -.13, .3], nutricao: [-.365, -.045, .42, .14, .3], chocolate: [-.268, -.30, .31, .22, -.8], morango: [.292, -.315, .33, -.20, -.8] };
+      const [x, y, a, rz, z] = L[p.id] ?? [2, 0, .1, 0, 0], lado = Math.sign(x);
       return { x: x * W * (1 - e * .42) + mouse.sx * 14 * (1 + z), y: y * H + e * H * (.16 + .10 * lado) + Math.sin(n) * H * .009 * v, z: z * H * .12, a: a * H * (1 + e * .16),
         rx: .10 - e * .25, ry: -lado * .30 + e * lado * 1.5 + Math.sin(n * .7) * .10 * v + mouse.sx * .12, rz: rz * (1 - e * .6) + Math.sin(n * .9) * .014 * v };
     }
-    if (atual <= 4) {
+    if (atual < FIO) {
       const a = alto ? Math.min(.47 * H, W * .98) : Math.min(.71 * H, W * .60);
       return { x: alto ? 0 : W * .012, y: alto ? H * .045 : -H * .05, z: 0, a, rx: .07 + mouse.sy * .05, ry: mistura(-.42, .42, prog) + mouse.sx * .22 + Math.sin(n * .6) * .05 * v, rz: -.055 + Math.sin(n * .8) * .006 * v };
     }
@@ -60,9 +63,10 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
     mouse.sx += (mouse.x - mouse.sx) * suave(5, dt); mouse.sy += (mouse.y - mouse.sy) * suave(5, dt);
     const k = reduzido ? 1 : suave(9, dt);
     potes.forEach((p, i) => {
+      if (!p.raiz) return;
       const alvo = pose(p, i); for (const c in alvo) p.s[c] += (alvo[c] - p.s[c]) * k;
-      let vis = atual === 0 || (atual <= 4 && potes[atual - 1] === p), dy = 0;
-      if (atual === 5) {
+      let vis = atual === 0 || (atual < FIO && potes[atual - 1] === p), dy = 0;
+      if (atual === FIO) {
         if (reduzido) p.queda = p.alvoQueda; else {
           p.vq += ((p.alvoQueda - p.queda) * 95 - p.vq * 13.5) * dt; p.queda += p.vq * dt;
           if (p.alvoQueda === 0 && p.queda < 0 && p.vq < 0) { p.queda = 0; p.vq *= -.28; }
@@ -74,7 +78,7 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
       p.sombra.visible = vis && atual > 0 && dy > -2;
       if (p.sombra.visible) { const f = Math.max(0, 1 - Math.abs(dy) / (H * .4)); p.sombra.position.set(s.x, s.y - s.a * .485, s.z - s.a * .36); p.sombra.scale.set(s.a * 1.12, s.a * .16, 1); p.sombra.material.opacity = f; }
     });
-    cortina.malha.visible = atual === 5; if (atual === 5 && fio) { cortina.aplicar(fio.forma, reduzido ? 1 : suave(5.5, dt)); cortina.tempo(tempo, reduzido ? 0 : 1); }
+    cortina.malha.visible = atual === FIO; if (atual === FIO && fio) { cortina.aplicar(fio.forma, reduzido ? 1 : suave(5.5, dt)); cortina.tempo(tempo, reduzido ? 0 : 1); }
     for (const m of molas.children) { const u = m.userData; u.vy -= H * 2.1 * dt; m.position.x += u.vx * dt; m.position.y += u.vy * dt; m.rotation.x += u.g * dt; m.rotation.z += u.g * .7 * dt; }
     if (molas.children.length && molas.children.every(m => m.position.y < -H)) molas.clear();
     molas.visible = atual === 0;
@@ -86,13 +90,14 @@ export async function criarPalco(canvas, linhas, { reduzido }) {
   const volta = t => { id = requestAnimationFrame(volta); const dt = (t - ant) / 1000; ant = t; if (!document.hidden) quadro(dt); };
   medir(); new ResizeObserver(medir).observe(canvas);
   await r.compileAsync(cena, cam).catch(() => {});
+  potes.filter(p => !p.raiz).forEach(p => carregar(p).catch(e => console.info('Fio Livre: pote sem 3D', p.id, e?.message)));
 
   return {
     ligar(sim) { if (sim === ligado) return; ligado = sim; if (sim) { ant = performance.now(); id = requestAnimationFrame(volta); } else cancelAnimationFrame(id); },
     cena(i) {
       if (i === atual) return; atual = i;
-      potes.forEach((p, j) => { Object.assign(p.s, pose(p, j)); if (!reduzido && i > 0 && i <= 4) { p.s.y -= H * .10; p.s.ry -= .9; p.s.a *= .92; } });
-      if (i === 5 && fio) potes.forEach(p => { p.vq = 0; p.queda = p.alvoQueda = p.id === fio.linha ? 0 : 1; });
+      potes.forEach((p, j) => { Object.assign(p.s, pose(p, j)); if (!reduzido && i > 0 && i < FIO) { p.s.y -= H * .10; p.s.ry -= .9; p.s.a *= .92; } });
+      if (i === FIO && fio) potes.forEach(p => { p.vq = 0; p.queda = p.alvoQueda = p.id === fio.linha ? 0 : 1; });
     },
     progresso(p) { prog = p; },
     fio(f) {

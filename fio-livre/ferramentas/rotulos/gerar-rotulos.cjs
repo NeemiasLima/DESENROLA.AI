@@ -1,4 +1,4 @@
-// Desenha os quatro rótulos (arte própria) e salva PNG 3072x954 para a textura dos potes.
+// Desenha os rótulos (arte própria) e salva PNG 3072x954 para a textura dos potes.
 // uso: node gerar-rotulos.cjs <pasta-de-saida>
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -9,6 +9,8 @@ const LINHAS = [
   { id: 'nutricao',  nome: ['Nutrição', 'Intensa'],  frase: ['Cachos mais fortes', 'e saudáveis'],     base: '#ffc414', claro: '#ffdf62', fundo: '#f59a00', logo: '#d3073f', texto: '#7c0b33', extra: '#ff4fa3' },
   { id: 'brilho',    nome: ['Brilho', 'Extremo'],    frase: ['Cabelos radiantes', 'e sem frizz'],      base: '#6a1fc4', claro: '#9a55ee', fundo: '#4a0f98', logo: '#fff6ea', texto: '#fff6ea', extra: '#ff4fa3' },
   { id: 'definicao', nome: ['Definição', 'Total'],   frase: ['Cachos definidos', 'por mais tempo'],    base: '#cf0b2f', claro: '#f5475c', fundo: '#97031f', logo: '#fff6ea', texto: '#fff6ea', extra: '#ffcf24' },
+  { id: 'chocolate', nome: ['Banho de', 'Chocolate'], frase: ['Cachos macios', 'e cheios de brilho'],  base: '#5b2a17', claro: '#8d4a2b', fundo: '#3b180c', logo: '#fff6ea', texto: '#fff6ea', extra: '#ffb45c' },
+  { id: 'morango',   nome: ['Beijo de', 'Morango'],   frase: ['Cachos leves', 'e soltinhos'],          base: '#ff8fab', claro: '#ffc0cf', fundo: '#f7567c', logo: '#c4062f', texto: '#8a0528', extra: '#4f9a24', pilula: '#fff6ea' },
 ];
 const W = 3072, H = 954;
 // mecha ilustrada: fios paralelos ondulando juntos e afinando na ponta
@@ -51,7 +53,7 @@ const svg = L => {
   </g>
   ${t(m, 580, 104, L.texto, L.nome[0])}${t(m, 676, 104, L.texto, L.nome[1])}
   <rect x="${m - 196}" y="706" width="392" height="58" rx="29" fill="${L.extra}"/>
-  ${t(m, 747, 38, L.id === 'nutricao' ? '#fff6ea' : '#5a0a2c', 'Creme de pentear')}
+  ${t(m, 747, 38, L.pilula ?? (L.id === 'nutricao' ? '#fff6ea' : '#5a0a2c'), 'Creme de pentear')}
   ${t(m, 816, 40, L.texto, L.frase[0], 'class="r"')}${t(m, 864, 40, L.texto, L.frase[1], 'class="r"')}
   ${t(m + 330, 850, 84, L.texto, '1kg')}
   <g transform="translate(${W - 480} 0)">

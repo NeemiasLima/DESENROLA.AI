@@ -155,3 +155,52 @@ def gota(pos, r, mat, alonga=1.5, rot=(0, 0, 0)):
     for i in range(A):
         for j in range(S): q = (j+1) % S; f.append((i*S+j, (i+1)*S+j, (i+1)*S+q, i*S+q))
     o = _obj('gota', v, f, mat); o.location = pos; o.rotation_euler = rot; return o
+
+def morango(pos, r, mv, ms, mf, rot=(0, 0, 0)):
+    """Morango com covinhas, sementes e coroa de folhas."""
+    p = bpy.data.objects.new('morango', None); bpy.context.scene.collection.objects.link(p)
+    def raio(t): return math.sin(math.pi * t ** .62) ** .78 * (.98 - .20 * t)      # t: 0 topo, 1 ponta
+    def ponto(t, a, k=1): q = raio(t) * k; return Vector((q * math.cos(a), q * math.sin(a), .95 - 2.15 * t))
+    sem = []
+    for i in range(11):
+        t = .11 + .80 * i / 10; n = max(4, round(raio(t) * 13))
+        for j in range(n): sem.append((t, (j + .5 * (i % 2)) / n * 2 * math.pi))
+    pos_s = [ponto(*q) for q in sem]
+    S, A = 150, 110; v, f = [], []
+    for i in range(A + 1):
+        t = .002 + .996 * i / A
+        for j in range(S):
+            c = ponto(t, j / S * 2 * math.pi); d = min((c - q).length_squared for q in pos_s)
+            v.append(c * (1 - .055 * math.exp(-d / .0052)))
+    for i in range(A):
+        for j in range(S): q = (j + 1) % S; f.append((i*S+j, (i+1)*S+j, (i+1)*S+q, i*S+q))
+    g = [_obj('polpa', v, f, mv)]
+    base = esfera((0, 0, 0), .042, ms, seg=12); base.scale = (.72, .5, 1.25); me = base.data
+    for (t, a), q in zip(sem, pos_s):
+        o = bpy.data.objects.new('semente', me); bpy.context.scene.collection.objects.link(o); o.location = q * .972
+        n = Vector((math.cos(a), math.sin(a), .35 - .5 * t)); o.rotation_euler = n.to_track_quat('Y', 'Z').to_euler(); o.scale = (.72, .5, 1.25); g.append(o)
+    bpy.data.objects.remove(base)
+    for k in range(8):
+        a = k / 8 * 2 * math.pi + .2; vv, ff = [], []; n = 16; comp = .95 if k % 2 else .78
+        for i in range(n + 1):
+            t = i / n; w = .27 * math.sin(math.pi * min(1, t * .86 + .10)) ** .9 * (1 - t ** 5); d = .06 + t * comp
+            for s in (-1, -.5, 0, .5, 1): vv.append((d * math.cos(a) - s * w * math.sin(a), d * math.sin(a) + s * w * math.cos(a), .97 + .16 * math.sin(t * 2.4) - .30 * t * t + .05 * abs(s) + (.12 * t if k % 2 else 0)))
+        for i in range(n):
+            for j in range(4): b = i*5+j; ff.append((b, b+1, b+6, b+5))
+        o = _obj('folha', vv, ff, mf); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .03; g.append(o)
+    g.append(tubo([(0, 0, .95), (.05, 0, 1.25), (.18, 0, 1.5)], .07, mf, [1, .8, .95]))
+    for o in g: o.parent = p
+    p.location = pos; p.scale = (r,) * 3; p.rotation_euler = rot; return p
+
+def barra(pos, k, mat, cols=2, lins=3, rot=(0, 0, 0)):
+    """Barra de chocolate com gomos chanfrados."""
+    p = bpy.data.objects.new('barra', None); bpy.context.scene.collection.objects.link(p)
+    g = [caixa((0, .08, 0), (cols + .06, .30, lins * .8 + .06), mat, .05)]
+    for i in range(cols):
+        for j in range(lins):
+            x, z = i - (cols - 1) / 2, (j - (lins - 1) / 2) * .8; v = []
+            for y, sx, sz in ((-.04, .47, .37), (-.24, .36, .26)): v += [(x-sx, y, z-sz), (x+sx, y, z-sz), (x+sx, y, z+sz), (x-sx, y, z+sz)]
+            o = _obj('gomo', v, [(0,1,5,4), (1,2,6,5), (2,3,7,6), (3,0,4,7), (4,5,6,7)], mat, False)
+            b = o.modifiers.new('b', 'BEVEL'); b.width = .035; b.segments = 4; o.data.shade_smooth(); o.modifiers.new('w', 'WEIGHTED_NORMAL'); g.append(o)
+    for o in g: o.parent = p
+    p.location = pos; p.scale = (k,) * 3; p.rotation_euler = rot; return p

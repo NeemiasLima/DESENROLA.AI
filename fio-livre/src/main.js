@@ -1,4 +1,4 @@
-import { LINHAS, linhaPorId } from './dados/linhas.js';
+import { LINHAS, CENA_FIO, linhaPorId } from './dados/linhas.js';
 import { FIOS } from './dados/fios.js';
 import { criarRolagem, TRECHOS, TOTAL } from './animacao/rolagem.js';
 import { criarVarredura } from './visual/varredura.js';
@@ -12,6 +12,7 @@ const $ = s => document.querySelector(s), raiz = document.documentElement;
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
 
+for (const n of ['ir', 'cena', 'ancora']) document.querySelectorAll(`[data-${n}=fio]`).forEach(e => { e.dataset[n] = CENA_FIO; });
 montarVitrine($('#vitrine'));
 const palcoEl = $('#palco'), cenas = [...document.querySelectorAll('.cena')], topo = $('#topo');
 palcoEl.style.setProperty('--total', TOTAL + 1);
@@ -32,9 +33,9 @@ async function trocar() {
 }
 function aplicarProgresso() {
   const p = alvo === atual ? prog : alvo > atual ? 1 : 0; palco?.progresso(p); cenas[atual].style.setProperty('--p', p.toFixed(4));
-  if (atual === 5) seletor.mostrar(Math.min(FIOS.length - 1, Math.floor(p * FIOS.length)));
+  if (atual === CENA_FIO) seletor.mostrar(Math.min(FIOS.length - 1, Math.floor(p * FIOS.length)));
 }
-const seletor = iniciarSeletor({ aoEscolher: f => palco?.fio(f), aoPedir: n => { rolagem.ir(5, (n + .5) / FIOS.length); seletor.mostrar(n); } });
+const seletor = iniciarSeletor({ aoEscolher: f => palco?.fio(f), aoPedir: n => { rolagem.ir(CENA_FIO, (n + .5) / FIOS.length); seletor.mostrar(n); } });
 const rolagem = criarRolagem(palcoEl, (i, p, dentro) => {
   prog = p; alvo = i; noPalco = dentro; palco?.ligar(dentro);
   topo.classList.toggle('topo--solto', atual === 0 && dentro);
@@ -46,7 +47,7 @@ seletor.mostrar(0); letrasGigantes(document); mostrarCena(0);
 document.addEventListener('click', e => {
   const ir = e.target.closest('[data-ir]'), mais = e.target.closest('[data-adicionar]');
   if (mais) sacola.adicionar(linhaPorId(mais.dataset.adicionar));
-  if (ir) { e.preventDefault(); const i = +ir.dataset.ir, perto = noPalco && Math.abs(i - alvo) <= 1 && !ir.closest('.troca'); rolagem.ir(i, i === 0 ? 0 : i === 5 ? .5 / FIOS.length : .3, perto && !reduzido);
+  if (ir) { e.preventDefault(); const i = +ir.dataset.ir, perto = noPalco && Math.abs(i - alvo) <= 1 && !ir.closest('.troca'); rolagem.ir(i, i === 0 ? 0 : i === CENA_FIO ? .5 / FIOS.length : .3, perto && !reduzido);
     if (ir.closest('.troca')) focarTroca(i); }
 });
 function focarTroca(i) { const espera = () => { if (varredura.rodando || atual !== i) return requestAnimationFrame(espera); (cenas[i].querySelector('.troca [aria-current]') ?? cenas[i].querySelector('[aria-checked=true]'))?.focus({ preventScroll: true }); }; requestAnimationFrame(espera); }

@@ -2,7 +2,8 @@
  * Converte a rolagem nativa em cena + progresso. O palco usa position: sticky;
  * nada intercepta roda, toque ou teclado.
  */
-export const TRECHOS = [['abertura', 1.1], ['power', .95], ['nutricao', .95], ['brilho', .95], ['definicao', .95], ['fio', 3.0]];
+import { LINHAS } from '../dados/linhas.js';
+export const TRECHOS = [['abertura', 1.1], ...LINHAS.map(l => [l.id, .8]), ['fio', 3.0]];   // duração de cada cena, em alturas de tela
 const INICIO = TRECHOS.map((_, i) => TRECHOS.slice(0, i).reduce((s, t) => s + t[1], 0));
 export const TOTAL = TRECHOS.reduce((s, t) => s + t[1], 0);
 
