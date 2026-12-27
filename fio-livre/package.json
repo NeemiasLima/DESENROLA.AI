@@ -1,0 +1,12 @@
+{
+  "name": "fio-livre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loja-conceito Fio Livre",
+  "scripts": {
+    "build": "node ferramentas/build.mjs",
+    "dev": "node ferramentas/build.mjs --observar",
+    "start": "node ferramentas/build.mjs --servir"
+  },
+  "devDependencies": { "esbuild": "^0.28.0", "three": "^0.188.0" }
+}

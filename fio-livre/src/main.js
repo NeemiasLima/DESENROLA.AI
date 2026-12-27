@@ -1,0 +1,74 @@
+import { LINHAS, linhaPorId } from './dados/linhas.js';
+import { FIOS } from './dados/fios.js';
+import { criarRolagem, TRECHOS, TOTAL } from './animacao/rolagem.js';
+import { criarVarredura } from './visual/varredura.js';
+import { letrasGigantes } from './interface/letras.js';
+import { montarVitrine } from './interface/vitrine.js';
+import { iniciarSacola } from './interface/sacola.js';
+import { iniciarSeletor } from './interface/seletor.js';
+import { iniciarCompra } from './interface/compra.js';
+
+const $ = s => document.querySelector(s), raiz = document.documentElement;
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
+
+montarVitrine($('#vitrine'));
+const palcoEl = $('#palco'), cenas = [...document.querySelectorAll('.cena')], topo = $('#topo');
+palcoEl.style.setProperty('--total', TOTAL + 1);
+document.querySelectorAll('[data-ancora]').forEach(a => { const i = +a.dataset.ancora; a.style.setProperty('--em', TRECHOS.slice(0, i).reduce((s, t) => s + t[1], 0) + (i ? .12 : 0)); });
+
+const sacola = iniciarSacola(), compra = iniciarCompra({ sacola }), varredura = criarVarredura($('#varredura'), { reduzido });
+let palco = null, alvo = 0, atual = 0, prog = 0, noPalco = true;
+
+/* ---------- troca de cenas ---------- */
+const CORES = [['#f0107d', '#ff8ccb', '#a30052'], ...LINHAS.map(l => l.cores.mecha), ['#5a2616', '#d98a5c', '#1f0c08']];
+function mostrarCena(i) {
+  atual = i; cenas.forEach((c, j) => { c.classList.toggle('ativa', j === i); c.inert = j !== i; });
+  topo.classList.toggle('topo--solto', i === 0); palco?.cena(i); aplicarProgresso();
+}
+async function trocar() {
+  if (varredura.rodando) return;
+  while (alvo !== atual) await varredura.passar(CORES[alvo], Math.sign(alvo - atual), () => mostrarCena(alvo));
+}
+function aplicarProgresso() {
+  const p = alvo === atual ? prog : alvo > atual ? 1 : 0; palco?.progresso(p); cenas[atual].style.setProperty('--p', p.toFixed(4));
+  if (atual === 5) seletor.mostrar(Math.min(FIOS.length - 1, Math.floor(p * FIOS.length)));
+}
+const seletor = iniciarSeletor({ aoEscolher: f => palco?.fio(f), aoPedir: n => { rolagem.ir(5, (n + .5) / FIOS.length); seletor.mostrar(n); } });
+const rolagem = criarRolagem(palcoEl, (i, p, dentro) => {
+  prog = p; alvo = i; noPalco = dentro; palco?.ligar(dentro);
+  topo.classList.toggle('topo--solto', atual === 0 && dentro);
+  if (dentro) { aplicarProgresso(); trocar(); } else if (alvo !== atual && !varredura.rodando) mostrarCena(alvo);
+});
+seletor.mostrar(0); letrasGigantes(document); mostrarCena(0);
+
+/* ---------- navegação e compra ---------- */
+document.addEventListener('click', e => {
+  const ir = e.target.closest('[data-ir]'), mais = e.target.closest('[data-adicionar]');
+  if (mais) sacola.adicionar(linhaPorId(mais.dataset.adicionar));
+  if (ir) { e.preventDefault(); const i = +ir.dataset.ir, perto = noPalco && Math.abs(i - alvo) <= 1 && !ir.closest('.troca'); rolagem.ir(i, i === 0 ? 0 : i === 5 ? .5 / FIOS.length : .3, perto && !reduzido);
+    if (ir.closest('.troca')) focarTroca(i); }
+});
+function focarTroca(i) { const espera = () => { if (varredura.rodando || atual !== i) return requestAnimationFrame(espera); (cenas[i].querySelector('.troca [aria-current]') ?? cenas[i].querySelector('[aria-checked=true]'))?.focus({ preventScroll: true }); }; requestAnimationFrame(espera); }
+$('#fio-adicionar').onclick = () => sacola.adicionar(seletor.linha);
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') palco?.ponteiro(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+
+/* ---------- 3D sob demanda ---------- */
+const temWebGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+const pacote3d = !temWebGL ? Promise.reject(new Error('sem WebGL')) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/js/cena3d.js'; s.onload = () => ok(window.FioLivre3D); s.onerror = no; document.head.append(s); });
+const palcoPronto = pacote3d.then(async m => {
+  palco = await m.criarPalco($('#palco-3d'), LINHAS, { reduzido });
+  const painel = document.querySelector('.fio__escolha').parentElement;
+  const medir = () => { const b = [...painel.querySelectorAll('.cartao')].reduce((s, c) => Math.min(s, c.offsetTop), innerHeight); palco.painel(innerHeight - b + 6); }; medir(); addEventListener('resize', medir);
+  palco.fio(FIOS.find(f => f.id === $('#fio-codigo').textContent)); if (atual) palco.cena(atual); aplicarProgresso(); palco.ligar(noPalco); raiz.classList.add('tem-3d');
+}).catch(e => console.info('Fio Livre: usando imagens de reserva.', e?.message ?? e));
+
+const espera = ms => new Promise(ok => setTimeout(ok, ms));
+Promise.race([Promise.all([palcoPronto, document.fonts.ready, espera(reduzido ? 0 : 650)]), espera(4000)]).then(async () => {
+  if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
+  rolagem.ler(); raiz.classList.add('pronto'); await espera(reduzido ? 0 : 620); if (atual === 0) palco?.abrir(); else return;
+});
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); pacote3d.then(async m => {
+  const v = m.criarVisualizador($('#compra-3d'), { reduzido }); await compra.usarVisor(v);
+  new IntersectionObserver(x => v.ligar(x[0].isIntersecting)).observe($('#compra-3d'));
+}).catch(() => {}); }, { rootMargin: '60% 0px' }).observe($('#compra'));

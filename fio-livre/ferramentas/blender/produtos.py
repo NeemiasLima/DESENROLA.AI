@@ -1,0 +1,34 @@
+"""Exporta os GLBs e renderiza recortes com fundo transparente.
+uso: python produtos.py glb <rotulos/> <saida/> | pote <linha> <rotulos/> <png> | creme <linha> <png> | adereco <nome> <png>"""
+import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from pote import *
+from estudio import *
+from objetos import *
+op = sys.argv[1]
+if op == 'glb':
+    rot, saida = sys.argv[2:4]
+    for l in CORES:
+        novo(64, 64); mundo('#ffffff', 1); p, objs = criar_pote(l, f'{rot}/rotulo-{l}.jpg', seg=72)
+        for m in bpy.data.materials: m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
+        bpy.ops.object.select_all(action='SELECT')
+        bpy.ops.export_scene.gltf(filepath=f'{saida}/{l}.glb', export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
+                                  export_image_format='WEBP', export_image_quality=82, export_cameras=False, export_lights=False, export_animations=False)
+elif op == 'pote':
+    l, rot, png = sys.argv[2:5]; novo(800, 1200, 72, True); mundo('#ffffff', .30)
+    p, o = criar_pote(l, f'{rot}/rotulo-{l}.png', seg=160); estudio(.62); camera((0, -13, 2.35), (0, 0, 1.52), 72); render(png)
+elif op == 'creme':
+    l, png = sys.argv[2:4]; novo(1000, 900, 64, True); mundo('#ffffff', .4)
+    o = espiral_creme(material('c', CORES[l][2], .26, .7, sss=.3), 1.5, 0, 1.75); estudio(.75, (0, 0, .8)); camera((0, -11, 4.0), (0, 0, .72), 74); render(png)
+elif op == 'adereco':
+    n, png = sys.argv[2:4]; novo(700, 700, 64, True); mundo('#ffffff', .4); b = lambda c, **q: material('b' + c, c, q.pop('rug', .2), q.pop('verniz', .9), **q)
+    if n == 'cerejas': cerejas((0, 0, 1.0), .72, b('#b00020', rug=.12), b('#5c8a1e', rug=.4), b('#4f9a24', rug=.35))
+    if n == 'globo': globo((0, 0, 1.4), 1.35, material('m', '#e9ddff', .06, 0, metal=1)); mundo('#c9a0ff', .8)
+    if n == 'estrela': estrela((0, 0, 1.4), 1.4, b('#ffb800'), (math.pi/2, .2, .25))
+    if n == 'gota': gota((0, 0, 1.2), .95, b('#ff9d00', rug=.08), 1.5, (0, .25, 0))
+    if n == 'favo': cilindro((0, 0, 1.4), 1.3, .7, b('#ffb300', rug=.3), .12, (math.pi/2, .3, .35), 6); 
+    if n == 'bolha': esfera((0, 0, 1.4), 1.3, b('#ff4fa8', rug=.08)); esfera((1.25, -.5, 2.5), .32, b('#ff4fa8', rug=.08))
+    if n.startswith('mecha'):
+        cor = {'mecha-castanha': '#3a1712', 'mecha-rosa': '#f0107d', 'mecha-amarela': '#ffb800', 'mecha-roxa': '#7427d2'}[n]
+        cacho((-1.15, 0, 2.55), 3.3, .42, 4.2, .30, b(cor, rug=.26), (.7, 0, -.7), 0, ponta=(.03, .10), sulcos=16)
+    estudio(.62); camera((0, -13, 1.7), (0, 0, 1.4), 98); render(png)

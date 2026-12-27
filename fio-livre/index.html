@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fio Livre · Solta o cabelo</title>
+<meta name="claude:search" content="Loja-conceito Fio Livre de creme de pentear, com abertura de campanha, vitrine de quatro linhas com potes 3D, seletor de curvatura do fio (2A a 4C) e sacola demonstrativa. Visual rosa, amarelo, cereja e roxo com letras gigantes. Também: site de cosméticos, landing page de cabelo, e-commerce de beleza.">
+<meta name="description" content="Fio Livre: creme de pentear em quatro linhas para fios ondulados, cacheados e crespos. Loja-conceito.">
+<meta name="theme-color" content="#e60a78">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/palco.css">
+<link rel="stylesheet" href="css/loja.css">
+<noscript><style>.carga{display:none}</style></noscript>
+</head>
+<body>
+<a class="pular" href="#comprar">Pular para a compra</a>
+<div class="carga" aria-hidden="true"><span class="logo">Fio Livre</span><i></i></div>
+
+<header class="topo" id="topo">
+  <a class="logo" href="#inicio" data-ir="0">Fio Livre</a>
+  <nav aria-label="Principal"><a href="#produtos" data-ir="1">Produtos</a><a href="#fios" data-ir="5">Descubra seu fio</a><a class="so-largo" href="#comprar">Comprar</a></nav>
+  <button type="button" class="botao botao--sacola" id="abrir-sacola">
+    <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h13l-.9 10H4.4zM7 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+    <span class="so-largo">Minha sacola</span><b data-contador>0</b></button>
+</header>
+
+<main>
+<div class="palco" id="palco">
+<div class="palco__fixo">
+  <canvas class="palco__3d" id="palco-3d" aria-hidden="true"></canvas>
+
+  <section class="cena cena--abertura ativa" data-cena="0" aria-labelledby="t-abertura">
+    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/abertura-alto.webp" width="828" height="1472"><img src="assets/img/abertura-largo.webp" alt="" width="1766" height="993" fetchpriority="high"></picture>
+    <h1 id="t-abertura" class="vh">Solta o cabelo</h1>
+    <div class="titulo" aria-hidden="true"><p data-letras class="titulo__linha titulo__linha--unica">SOLTA O CABELO</p><p data-letras class="titulo__linha titulo__linha--a">SOLTA O</p><p data-letras class="titulo__linha titulo__linha--b">CABELO</p></div>
+    <div class="reserva reserva--abertura" aria-hidden="true"><img src="assets/img/pote-nutricao.webp" alt="" width="386" height="614"><img src="assets/img/pote-brilho.webp" alt="" width="386" height="614"></div>
+    <div class="modelo"><img src="assets/img/modelo.webp" alt="Modelo sorrindo, de cachos volumosos e soltos" width="1500" height="1202" fetchpriority="high"></div>
+    <div class="frente abertura__texto"><p>Seu fio, seu jeito.</p><a class="botao botao--sol" href="#produtos" data-ir="1">Conheça a linha</a></div>
+  </section>
+
+  <!-- as quatro cenas de produto são montadas a partir de src/dados/linhas.js -->
+  <div id="vitrine" class="contents"></div>
+
+  <section class="cena cena--fio" data-cena="5" aria-labelledby="t-fio">
+    <picture class="cena__fundo"><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/fio-alto.webp" width="828" height="1472"><img src="assets/img/fio-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
+    <div class="reserva reserva--fio"><div id="fio-reserva-mechas" aria-hidden="true"></div><img id="fio-reserva-pote" alt="" width="386" height="614"></div>
+    <div class="frente fio">
+      <div class="fio__titulo"><h2 id="t-fio">Qual é o <br>seu fio?</h2>
+        <p class="fio__codigo" aria-live="polite" aria-atomic="true"><strong id="fio-codigo">2A</strong> <span id="fio-tipo">Ondulado</span></p></div>
+      <div class="cartao fio__escolha"><p id="fio-texto"></p>
+        <div class="trilho" id="fio-opcoes" role="radiogroup" aria-labelledby="t-fio"></div>
+        <p class="nota">Sugestão ilustrativa, não é diagnóstico.</p></div>
+      <div class="cartao fio__produto"><div><h3 id="fio-produto"></h3><p id="fio-frase"></p></div><div class="fio__acao"><b class="preco" id="fio-preco"></b><button type="button" class="botao" id="fio-adicionar">Adicionar</button></div></div>
+    </div>
+  </section>
+
+  <canvas class="palco__varredura" id="varredura" aria-hidden="true" hidden></canvas>
+</div>
+<span class="ancora" id="inicio" data-ancora="0"></span><span class="ancora" id="produtos" data-ancora="1"></span><span class="ancora" id="fios" data-ancora="5"></span>
+</div>
+
+<section class="loja" id="comprar" aria-labelledby="t-loja">
+  <img class="loja__fundo" src="assets/img/loja-largo.webp" alt="" width="1766" height="993" loading="lazy">
+  <div class="loja__topo"><h2 id="t-loja">Leva o pote. <br>Solta o cabelo.</h2></div>
+  <ul class="fila" id="fila"></ul>
+  <div class="compra" id="compra">
+    <div class="compra__palco">
+      <img id="compra-foto" class="compra__foto" alt="" width="386" height="614" loading="lazy">
+      <canvas id="compra-3d" tabindex="0" role="img" aria-label="Pote em 3D. Arraste ou use as setas para girar."></canvas>
+      <div class="compra__controles"><button type="button" class="botao botao--claro" id="abrir-pote" aria-pressed="false">Abrir o pote</button><span>Arraste para girar</span></div>
+    </div>
+    <div class="compra__info" aria-live="polite">
+      <h3 id="compra-nome"></h3><p id="compra-descricao"></p>
+      <div class="textura"><img id="compra-textura" alt="" width="549" height="420" loading="lazy"><p><strong>Textura</strong><span id="compra-texto-textura"></span></p></div>
+      <p class="compra__preco"><b class="preco" id="compra-preco"></b><span id="compra-peso"></span></p>
+      <div class="compra__acao"><div class="qtd qtd--grande" role="group" aria-label="Quantidade"><button type="button" id="qtd-menos" aria-label="Diminuir quantidade">−</button><output id="qtd">1</output><button type="button" id="qtd-mais" aria-label="Aumentar quantidade">+</button></div>
+        <button type="button" class="botao botao--grande" id="comprar-agora">Adicionar à sacola</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="t-final">
+  <picture><source media="(max-aspect-ratio: 82/100)" srcset="assets/img/final-alto.webp" width="828" height="1472"><img class="final__fundo" src="assets/img/final-largo.webp" alt="" width="1766" height="993" loading="lazy"></picture>
+  <h2 id="t-final" class="vh">Todo cabelo é livre</h2>
+  <div class="final__letras" aria-hidden="true"><p data-letras>TODO CABELO</p><p data-letras>É LIVRE</p></div>
+  <img class="final__modelo" src="assets/img/modelo.webp" alt="" width="1500" height="1202" loading="lazy">
+</section>
+</main>
+<footer class="rodape"><span class="logo">Fio Livre</span><p>Loja-conceito. Produtos, preços e pagamento são demonstrativos.</p><a href="#inicio" data-ir="0">Voltar ao topo</a></footer>
+
+<dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo" data-passo="itens">
+  <div class="sacola__caixa">
+    <div class="passo passo--itens">
+      <header><h2 id="sacola-titulo">Sua sacola</h2><button type="button" class="fechar" id="fechar-sacola" data-acao="fechar" aria-label="Fechar sacola">×</button></header>
+      <p class="sacola__vazia">Sua sacola está vazia. Escolha uma linha e ela aparece aqui.</p>
+      <ul id="sacola-itens"></ul>
+      <footer><p class="total"><span>Subtotal</span><b data-subtotal></b></p><button type="button" class="botao botao--grande" id="ir-checkout" data-acao="checkout">Finalizar compra</button><p class="nota">Checkout demonstrativo: nada é cobrado.</p></footer>
+    </div>
+    <div class="passo passo--checkout">
+      <header><h2 id="checkout-titulo" tabindex="-1">Checkout demonstrativo</h2><button type="button" class="fechar" data-acao="fechar" aria-label="Fechar sacola">×</button></header>
+      <p>Esta é uma loja-conceito. O pedido termina aqui: não há pagamento, e nenhum dado pessoal ou de cartão é pedido.</p>
+      <ul id="checkout-itens" class="resumo"></ul>
+      <footer><p class="total"><span>Subtotal</span><b data-subtotal></b></p><button type="button" class="botao botao--grande" data-acao="voltar">Voltar à sacola</button><button type="button" class="link" data-acao="esvaziar">Esvaziar sacola</button></footer>
+    </div>
+  </div>
+</dialog>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
