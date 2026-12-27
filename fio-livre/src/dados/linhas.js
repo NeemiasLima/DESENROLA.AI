@@ -17,7 +17,7 @@ export const LINHAS = [
     aderecos: [['bolha', 'a'], ['mecha-castanha', 'b']],
   },
   {
-    id: 'nutricao', nome: 'Nutrição Intensa', palavras: ['Nutrição', 'Intensa'], preco: 39.9, peso: '1 kg',
+    id: 'nutricao', foto: true, nome: 'Nutrição Intensa', palavras: ['Nutrição', 'Intensa'], preco: 39.9, peso: '1 kg',
     frase: 'Cachos mais fortes e saudáveis.',
     descricao: 'Creme de pentear encorpado, para fios com mais corpo.',
     textura: 'Densa e cremosa.',
