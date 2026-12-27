@@ -10,6 +10,8 @@ export function ambienteEstudio(renderer) {
 }
 
 const loader = new GLTFLoader(), cache = new Map();
+// Texturas por <img>: o caminho padrão usa fetch(blob:), que políticas de segurança restritas bloqueiam.
+loader.register(parser => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: 'texturas-por-img' }; });
 function script(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
 
 /** Carrega o GLB uma vez. Aberto direto do disco (file://), usa o pacote embutido, pois o navegador bloqueia fetch. */
