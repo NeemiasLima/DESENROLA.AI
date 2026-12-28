@@ -19,9 +19,9 @@ export function Manifesto() {
     return () => ctx.revert();
   }, []);
   return (
-    <section ref={raiz} className="manifesto" aria-label="Manifesto">
+    <section ref={raiz} className="manifesto" data-lugar="manifesto" data-tom="escuro" aria-label="Manifesto">
       <Imagem nome="macro-seda" alt="" largura={1920} altura={1200} />
-      <p className="manifesto-frase">Toda memória tem um cheiro. A VÉRÉLLE compõe para os dias que você vai querer lembrar.</p>
+      <p className="manifesto-frase">Toda memória <i>tem um cheiro.</i> A VÉRÉLLE compõe para os dias que você <i>vai querer lembrar.</i></p>
     </section>
   );
 }

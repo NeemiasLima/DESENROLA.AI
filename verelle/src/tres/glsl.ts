@@ -2,8 +2,8 @@
  * Estúdio de luz e vidro em GLSL.
  *
  * `estudio()` é um ambiente analítico: clarão radial atrás do frasco, tiras de
- * softbox laterais e uma chave frontal. O mesmo código pinta o fundo, o piso e
- * tudo o que o vidro reflete ou refrata, então a luz é sempre coerente.
+ * softbox laterais e uma chave frontal. O mesmo código pinta o fundo e tudo o
+ * que o vidro reflete ou refrata, então a luz é sempre coerente.
  */
 export const ESTUDIO = /* glsl */ `
 uniform vec3 uHaloCor, uHaloBorda, uLuzA, uLuzB;
@@ -11,13 +11,26 @@ uniform vec4 uHalo;      // xyz = centro, w = raio
 uniform float uHaloForca;
 uniform float uVarredura; // desloca as tiras de luz com o scroll
 uniform float uTempo;
+uniform float uCheio;     // 1 = campo de cor de ponta a ponta (página do perfume)
+uniform sampler2D uCena;  // cenário renderizado (jardim); o vidro refrata esta mesma imagem
+uniform vec3 uContra;     // centro e força do contraluz dourado
+uniform vec3 uCenaTam;    // largura, altura, desfoque; altura 0 = sem cenário
 
 float hash12(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash12(i),hash12(i+vec2(1,0)),f.x),mix(hash12(i+vec2(0,1)),hash12(i+vec2(1,1)),f.x),f.y); }
 
-vec3 clarao(vec2 q){
+vec3 clarao(vec2 q,float lod){
+  if(uCenaTam.y>0.){
+    vec2 uv=clamp(q/uCenaTam.xy+.5,.004,.996);
+    if(lod<1.2) return textureLod(uCena,uv,lod).rgb*uHaloForca;
+    // desfoque redondo: anéis de amostras no mip, sem o quadriculado do bilinear
+    vec2 r=exp2(lod)*vec2(1.,uCenaTam.x/uCenaTam.y)/1920.; vec3 s=vec3(0.);
+    for(int i=0;i<10;i++){ float k=float(i),a=k*2.39996; s+=textureLod(uCena,clamp(uv+r*sqrt((k+.5)/10.)*1.5*vec2(cos(a),sin(a)),.004,.996),lod-1.).rgb; }
+    return s*.1*uHaloForca;
+  }
   float r=length(q*vec2(1.,1.08))/uHalo.w;
+  if(uCheio>.5) return mix(uHaloBorda,uHaloCor,smoothstep(1.,0.,r)*.9+.1*exp(-r*r*18.))*uHaloForca;
   float g=pow(max(0.,1.-r),2.3);
   return mix(uHaloBorda,uHaloCor,smoothstep(0.,.55,g))*(g*uHaloForca+.020*max(0.,1.-r*.38));
 }
@@ -25,14 +38,12 @@ float tira(float a,float c,float l,float s){ return smoothstep(l+s,l,abs(a-c)); 
 
 vec3 estudio(vec3 p,vec3 d){
   vec3 c=vec3(0.);
-  float chao=1.;
-  if(d.y<-.001 && p.y>-.001){            // raio que desce: rebate no piso espelhado
-    float t=p.y/-d.y;
-    if(p.z+d.z*t>uHalo.z){ p+=d*t; d.y=-d.y; chao=mix(.30,1.,smoothstep(-.6,-4.,p.z)); }
-  }
   if(d.z<-.02){
     float t=(uHalo.z-p.z)/d.z;
-    c+=clarao(p.xy+d.xy*t-uHalo.xy);
+    vec2 q=p.xy+d.xy*t;
+    c+=clarao(q-uHalo.xy,3.2);
+    // contraluz próprio do frasco: acende o líquido, invisível para a câmera
+    if(uContra.z>0.){ vec2 g=q-uContra.xy; c+=uLuzB*uContra.z*exp(-dot(g,g)*.42); }
   }
   float az=atan(d.x,d.z);               // 0 = câmera, +-pi = fundo
   float alt=smoothstep(-.10,.10,d.y)*smoothstep(.95,.55,d.y);
@@ -42,7 +53,7 @@ vec3 estudio(vec3 p,vec3 d){
   c+=vec3(1.,.93,.84)*tira(az,.62+v,.045,.05)*alt*1.5;
   c+=mix(uLuzA,vec3(1.),.6)*smoothstep(.80,.97,d.y)*.55;
   c+=uLuzB*.05*smoothstep(-.3,.9,d.y);
-  return c*chao;
+  return c;
 }
 `;
 
@@ -228,48 +239,17 @@ ${ESTUDIO}
 float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*ruido(p); p=p*2.03+vec2(7.1,3.3); a*=.5; } return s; }
 void main(){
   vec2 q=vW.xy-uHalo.xy;
-  vec3 c=clarao(q);
+  vec3 c=clarao(q,uCenaTam.z);
+  if(uCenaTam.y<=0.){
   // fumaça discreta, sempre dentro do clarão
   vec2 s=q*vec2(.55,.32)+vec2(uTempo*.012,-uTempo*.026);
   float f=fbm(s+1.7*fbm(s*1.6+uTempo*.01));
   f=smoothstep(.46,.92,f)*exp(-dot(q,q)/(uHalo.w*uHalo.w*.55));
   c+=mix(uHaloBorda*1.6,uHaloCor,.30)*f*uNevoa*1.5;
+  }
   gl_FragColor=vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   gl_FragColor.rgb+=(hash12(gl_FragCoord.xy+uTempo)-.5)/200.;
-}
-`;
-
-export const PISO_VERT = /* glsl */ `
-uniform mat4 textureMatrix;
-varying vec4 vUv4; varying vec3 vW;
-void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vUv4=textureMatrix*vec4(position,1.); gl_Position=projectionMatrix*viewMatrix*w; }
-`;
-
-/** Piso espelhado: reflexo real da cena (Reflector) com desfoque que cresce com a distância. */
-export const PISO_FRAG = /* glsl */ `
-precision highp float;
-uniform sampler2D tDiffuse; uniform vec3 color; uniform float uTem;
-varying vec4 vUv4; varying vec3 vW;
-${ESTUDIO}
-void main(){
-  vec3 d=normalize(vW-cameraPosition);
-  float F=mix(.10+.70*pow(1.-max(0.,-d.y),4.),1.,smoothstep(-.8,-4.,vW.z));
-  vec2 onda=(vec2(ruido(vW.xz*3.+uTempo*.10),ruido(vW.xz*3.+9.-uTempo*.08))-.5)*.010*smoothstep(-4.,-1.,vW.z);
-  vec2 g=vec2(hash12(gl_FragCoord.xy),hash12(gl_FragCoord.yx+17.))-.5;
-  vec3 c;
-  if(uTem>.5){
-    vec2 uv=vUv4.xy/vUv4.w+onda; c=vec3(0.);
-    float b=.0015+.004*smoothstep(0.,3.,abs(vW.z)+abs(vW.x)*.4);
-    for(int i=-2;i<=2;i++) for(int j=-1;j<=1;j++) c+=texture2D(tDiffuse,uv+(vec2(float(i),float(j)*2.)+g*vec2(1.,2.))*b).rgb;
-    c/=15.;
-  } else c=estudio(vW+vec3(0.,.01,0.),normalize(vec3(d.x+onda.x,-d.y,d.z)));
-  c*=F*color;
-  gl_FragColor=vec4(c,1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-  gl_FragColor.a=1.;
-  gl_FragColor.rgb+=(hash12(gl_FragCoord.xy)-.5)/255.;
 }
 `;

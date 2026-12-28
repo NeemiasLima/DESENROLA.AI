@@ -1,79 +1,63 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { CartaoPerfume } from "../componentes/CartaoPerfume";
+import { Fitas } from "../componentes/Fitas";
 import { Imagem } from "../componentes/Imagem";
-import { colecoes } from "../dados/catalogo";
-import { gsap, irPara, recorteV, reduzido } from "../movimento";
+import { colecoes, perfumes, type Colecao } from "../dados/catalogo";
+import { gsap, reduzido, SplitText } from "../movimento";
 
-/** Quatro capítulos empilhados. Cada um entra por um V que se abre sobre o anterior. */
-export function Colecoes() {
+/**
+ * Um capítulo por coleção. A campanha entra de ponta a ponta e, com a rolagem,
+ * recolhe até virar um quadro ao lado do nome: sobra o campo de cor da coleção.
+ */
+function Capitulo({ c }: { c: Colecao }) {
   const raiz = useRef<HTMLElement>(null);
-  const [ativa, setAtiva] = useState(0);
-  const linha = useRef<gsap.core.Timeline | null>(null);
-  const parado = reduzido();
-
   useEffect(() => {
-    if (parado) return;
+    if (reduzido()) return;
     const ctx = gsap.context(() => {
-      const paineis = gsap.utils.toArray<HTMLElement>(".capitulo");
-      const n = paineis.length;
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: raiz.current, start: "top top", end: "bottom bottom", scrub: 0.7,
-          onUpdate: (s) => setAtiva(Math.min(n - 1, Math.floor(s.progress * (linha.current?.duration() ?? 0) + 0.35))),
-        },
-      });
-      linha.current = tl;
-      // o capítulo i está em repouso por volta do tempo i + 0.15
-      paineis.forEach((p, i) => {
-        const img = p.querySelector("img"), textos = p.querySelectorAll(".capitulo-texto > *");
-        if (i > 0) {
-          const v = { p: 0 }, fio = p.previousElementSibling as HTMLElement;
-          const aplicar = () => { p.style.clipPath = recorteV(v.p); fio.style.clipPath = recorteV(v.p + (v.p > 0 && v.p < 1 ? 0.004 : 0)); };
-          aplicar();
-          tl.to(v, { p: 1, duration: 0.62, ease: "power1.inOut", onUpdate: aplicar }, i - 0.66)
-            .from(textos, { autoAlpha: 0, y: 46, stagger: 0.035, duration: 0.2, ease: "power2.out" }, i - 0.26);
-        }
-        tl.fromTo(img, { scale: 1.14 }, { scale: 1, duration: i === n - 1 ? 1 : 1.3 }, Math.max(0, i - 0.66));
-        if (i < n - 1) tl.to(textos, { autoAlpha: 0, y: -36, stagger: 0.02, duration: 0.14, ease: "power1.in" }, i + 0.33);
-      });
-      tl.to({}, { duration: 0.3 }, n - 1);
-      gsap.from(".capitulo:first-of-type .capitulo-texto > *", {
-        autoAlpha: 0, y: 46, stagger: 0.09, duration: 1.1, immediateRender: false,
-        scrollTrigger: { trigger: raiz.current, start: "top 45%", toggleActions: "play none none reverse" },
-      });
+      const mm = gsap.matchMedia();
+      const montar = (alvo: string, deitado: boolean) => {
+        const nome = SplitText.create(".cap-texto h3", { type: "lines,chars", mask: "lines", linesClass: "linha-nome" });
+        // a foto desliza para o frasco cair dentro do quadro
+        const esq = c.frasco === "esq";
+        const pousa = deitado ? { scale: 0.9, x: esq ? "44vw" : 0, transformOrigin: esq ? "0% 58%" : "100% 58%" } : { scale: 1, x: 0, transformOrigin: "50% 50%" };
+        gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".cap-palco", start: "top top", end: "bottom bottom", scrub: 0.8 } })
+          .fromTo(".cap-foto", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: alvo, duration: 1, ease: "power2.inOut" }, 0.12)
+          .fromTo(".cap-foto img", { scale: 1.1, x: 0, transformOrigin: pousa.transformOrigin }, { ...pousa, duration: 1, ease: "power2.inOut" }, 0.12)
+          .from(nome.chars, { yPercent: 108, stagger: 0.035, duration: 0.42, ease: "power3.out" }, 0.62)
+          .from(".cap-texto > :not(h3)", { autoAlpha: 0, y: 34, stagger: 0.07, duration: 0.35, ease: "power2.out" }, 0.8)
+          .to({}, { duration: 0.25 });
+        return () => nome.revert();
+      };
+      mm.add("(min-aspect-ratio: 1/1)", () => montar("inset(15% 4% 9% 46% round 20px)", true));
+      mm.add("(max-aspect-ratio: 1/1)", () => montar("inset(9% 5% 45% 5% round 18px)", false));
+      gsap.from(".cartao", { y: 90, autoAlpha: 0, duration: 1.2, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".cap-fila", start: "top 82%" } });
     }, raiz);
     return () => ctx.revert();
-  }, [parado]);
-
-  const ir = (i: number) => {
-    const el = raiz.current!;
-    if (parado) return el.querySelectorAll(".capitulo")[i].scrollIntoView();
-    const tl = linha.current!, st = tl.scrollTrigger!;
-    irPara(st.start + ((st.end - st.start) * (i ? i + 0.15 : 0.02)) / tl.duration());
-  };
-
+  }, []);
   return (
-    <section ref={raiz} id="colecoes" className={`colecoes${parado ? " parada" : ""}`} aria-labelledby="t-colecoes">
-      <div className="palco-colecoes">
-        <h2 id="t-colecoes" className="so-leitor">Coleções exclusivas</h2>
-        {colecoes.map((c, i) => [
-          i > 0 && !parado && <div key={`f-${c.id}`} className="fio" aria-hidden="true" />,
-          <article key={c.id} className={`capitulo ${c.lado}`} aria-hidden={!parado && i !== ativa} inert={!parado && i !== ativa}>
-            <Imagem nome={c.id} vertical alt={c.alt} largura={1920} altura={1200} />
-            <div className="capitulo-texto">
-              <h3>{c.nome}</h3>
-              <p>{c.descricao}</p>
-              <ul className="acorde" aria-label="Notas olfativas">{c.notas.map((n) => <li key={n}>{n}</li>)}</ul>
-              <a className="botao" href={`#colecao-${c.id}`}>Conhecer {c.nome}</a>
-            </div>
-          </article>,
-        ])}
-        {!parado && (
-          <nav className="indice" aria-label="Coleções">
-            {colecoes.map((c, i) => <button key={c.id} onClick={() => ir(i)} aria-current={i === ativa || undefined}>{c.nome}</button>)}
-          </nav>
-        )}
+    <section ref={raiz} id={c.id} className={`capitulo ${c.tom}`} data-lugar={c.id} data-tom={c.tom} style={{ "--cor": c.cor, "--fita": c.fita } as CSSProperties} aria-labelledby={`t-${c.id}`}>
+      {c.tom === "claro" && <Fitas cor={c.fita} />}
+      <div className="cap-palco">
+        <div className="cap-quadro">
+          <div className="cap-foto"><Imagem nome={c.id} vertical alt={c.alt} largura={1920} altura={1200} /></div>
+          <div className="cap-texto">
+            <h3 id={`t-${c.id}`}>{c.nome}</h3>
+            <p>{c.descricao}</p>
+            <ul className="acorde" aria-label="Notas olfativas">{c.notas.map((n) => <li key={n}>{n}</li>)}</ul>
+            <a className="botao" href={`#colecao-${c.id}`}>Conhecer {c.nome}</a>
+          </div>
+        </div>
       </div>
+      <div className="cap-fila">{perfumes.filter((p) => p.colecao === c.id).map((p) => <CartaoPerfume key={p.id} p={p} />)}</div>
     </section>
+  );
+}
+
+export function Colecoes() {
+  return (
+    <div id="colecoes">
+      <h2 className="so-leitor">Coleções exclusivas</h2>
+      {colecoes.map((c) => <Capitulo key={c.id} c={c} />)}
+    </div>
   );
 }

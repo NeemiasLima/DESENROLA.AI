@@ -559,24 +559,98 @@ def p_ambre():
     cam_produto(1.98, 7.3)
 
 
-def abertura():
-    """Alternativa estática do hero (sem WebGL / movimento reduzido)."""
-    mundo((0.003, 0.002, 0.001))
-    f = frasco("or-memoire"); f.rotation_euler.z = -0.30; frente(-0.30, 24)
-    espelho((0.007, 0.004, 0.002), 0.05, 0.05)
-    halo((1.0, 0.46, 0.13), (0, 6, 1.0), (5.1, 4.5), 0.8, (0.28, 0.05, 0.01), 4.2)
-    N.fumaca((1.0, 0.55, 0.22), (0, 3.4, 1.2), (4.6, 2.2), forca=0.35, sem=15.1)
-    luz((-2.4, 1.5, 2.6), (0, 0, 0.9), (0.5, 2.8), 100, OURO)
-    luz((2.4, 1.2, 2.2), (0, 0, 0.9), (0.35, 2.8), 110, QUENTE)
-    luz((-1.6, -3.0, 2.6), (0, 0, 0.9), (0.4, 2.2), 40, BRANCO)
-    contraluz(0.9, (1.5, 1.5), 1.17, (1.0, 0.70, 0.36), 1.9)
-    N.poeira((1, 0.66, 0.28), 170, ((-3.5, 3.5), (-1.5, 3), (0, 2.9)), 0.002, 0.008, 11, 17)
-    camera((0, -7.6, 1.25), (0, 0, 0.98), 58, 2.4, (0, -0.3, 0.9), v=((0, -9.2, 1.3), (0, 0, 0.92), 60))
+# =============== RECORTES (fundo transparente) ===============
+def estudio_claro(z, forca=1.0):
+    """Mesa de luz: o vidro refrata um fundo claro que a câmera não vê."""
+    mundo((0.60, 0.53, 0.48), 0.55 * forca)
+    luz((-2.8, -0.6, z + 1.0), (0, 0, z), (0.7, 3.2), 70 * forca, BRANCO)
+    luz((2.9, 0.4, z + 0.8), (0, 0, z), (0.35, 3.2), 60 * forca, BRANCO)
+    luz((0.8, -4.0, z + 2.4), (0, 0, z), (2.2, 1.0), 45 * forca, BRANCO)
+    contraluz(z, (2.2, 2.4), 1.5 * forca, (1.0, 0.93, 0.86), 1.6)
+
+
+GIROS = {"minuit-dacier": -0.42, "cedre-muet": 0.42, "pivoine-de-nuit": 0.30, "rosee-daube": -0.30, "violette-obscure": -0.42, "encens-du-soir": 0.42, "or-memoire": 0.38, "ambre-ardent": -0.38}
+
+
+def recorte(id):
+    def fn():
+        estudio_claro(1.0)
+        f = frasco(id)
+        f.rotation_euler.z = GIROS[id]
+        coluna = F.SPEC["acabamentos"][id]["molde"] == "coluna"
+        alt = 2.24 if coluna else 2.06
+        camera((0, -9.5, alt / 2 + 0.45), (0, 0, alt / 2), 124, 16, (0, -0.25, alt / 2))
+    return fn
+
+
+def aberto():
+    """Or Mémoire sem a tampa, com o atomizador à mostra: solta a névoa da abertura."""
+    estudio_claro(1.2, 0.8)
+    f = frasco("or-memoire")
+    for o in list(f.children):
+        if o.name.startswith(("tampa", "filete", "aro")):
+            bpy.data.objects.remove(o)
+    ouro = mat_metal("ouro")
+    h = 0.74
+    for args in [("gola", 0.19, 0.055, h), ("anel", 0.155, 0.05, h + 0.055), ("haste", 0.07, 0.05, h + 0.10), ("botao", 0.115, 0.20, h + 0.145)]:
+        o = F.cilindro(args[0], args[1], args[2], args[3], ouro, bis=0.012)
+        o.parent = f
+    camera((0, -9.5, 1.75), (0, 0, 1.25), 100, 16, (0, -0.25, 1.3))
+
+
+def flor():
+    mundo((0.35, 0.22, 0.22), 0.8)
+    pet = N.mat_petala("rosa", (0.62, 0.10, 0.17), (0.98, 0.55, 0.56), 0.5)
+    o = N.peonia(pet, 1.0, 66, 3, 1.0, mat_principled("antera", (0.95, 0.55, 0.10), 0.6))
+    o.rotation_euler = (0.75, 0.25, 0.3)
+    luz((2.4, 0.8, 2.6), (0, 0, 0.3), (1.2, 2.0), 150, (1.0, 0.80, 0.66))
+    luz((-2.4, -1.0, 1.6), (0, 0, 0.3), (0.8, 2.0), 60, ROSA)
+    luz((0.3, -3.4, 2.6), (0, 0, 0.2), (1.6, 1.6), 40, BRANCO)
+    camera((0, -7.0, 1.2), (0, 0, 0.28), 78, 16, (0, -0.7, 0.4))
+
+
+def petala_solta():
+    mundo((0.35, 0.22, 0.22), 0.8)
+    N.petala_solta(N.mat_petala("rosa", (0.62, 0.10, 0.17), (0.98, 0.55, 0.56), 0.5), 1.3, (-0.6, 0, -0.1), (0.9, -0.2, 0.3), 5)
+    luz((2.4, 0.8, 2.6), (0, 0, 0.1), (1.2, 2.0), 110, (1.0, 0.80, 0.66))
+    luz((0.3, -3.4, 2.6), (0, 0, 0), (1.6, 1.6), 40, BRANCO)
+    camera((0, -7.0, 1.2), (0, 0, 0.1), 110, 16)
+
+
+def gota():
+    estudio_claro(0.6, 0.9)
+    m = mat_vidro("gota", 1.42, (0.5, 2.0, 6.5))
+    def fn(u, v):
+        t, a = u * math.pi, v * 2 * math.pi
+        r = 0.42 * math.sin(t) * (math.sin(t / 2) ** 1.35)
+        return (r * math.cos(a), r * math.sin(a), 0.62 + 0.60 * math.cos(t))
+    N.malha_grade(fn, 90, 96, "gota", m)
+    camera((0, -7.0, 1.0), (0, 0, 0.62), 130, 16)
+
+
+def jardim():
+    """Fundo do hero: peônias gigantes fora de foco, com vão escuro à esquerda para o título."""
+    mundo((0.060, 0.010, 0.022))
+    vinho = N.mat_petala("vinho", (0.34, 0.012, 0.055), (0.78, 0.12, 0.22), 0.45)
+    rosa = N.mat_petala("rosa", (0.60, 0.12, 0.17), (0.98, 0.56, 0.54), 0.5)
+    ant = mat_principled("antera", (0.95, 0.52, 0.10), 0.6)
+    for (x, y, z, r, rx, ry, m, s) in [
+        (1.9, 0.6, -0.9, 2.3, 0.75, -0.10, rosa, 71), (4.6, 1.8, 1.2, 2.1, 0.9, -0.55, vinho, 72),
+        (-1.0, 2.6, -1.5, 1.9, 0.7, 0.30, vinho, 73), (1.0, 3.8, 2.0, 1.7, 1.0, 0.2, vinho, 74),
+        (-4.3, 3.2, -1.6, 2.0, 0.8, 0.5, vinho, 75), (-3.8, 4.8, 2.6, 1.6, 1.0, 0.4, vinho, 76), (4.4, -0.8, -2.2, 1.5, 0.6, -0.4, rosa, 77)]:
+        o = N.peonia(m, r, 60, s, 1.0, ant)
+        o.location, o.rotation_euler = (x, y, z), (rx, ry, s)
+    halo((0.95, 0.42, 0.32), (3.0, 9, 2.4), (13, 9.5), 0.95, (0.20, 0.012, 0.045), 2.0, tam=30)
+    luz((4.2, 1.8, 4.4), (1.6, 0.6, 0), (2.2, 2.6), 620, (1.0, 0.66, 0.46))
+    luz((-4.0, -1.5, 2.6), (0, 1, 0), (1.0, 3.0), 170, ROSA)
+    luz((1.6, -4.5, 3.6), (1.6, 0, -0.4), (2.0, 1.4), 95, BRANCO)
+    N.poeira((1, 0.75, 0.6), 90, ((-4, 4.5), (-2.5, 3), (-1.8, 2.8)), 0.004, 0.014, 6, 23)
+    camera((0, -8.0, 1.2), (0.2, 0, 0.1), 46, 2.0, (1.8, -0.9, -0.1), v=((1.7, -8.6, 1.2), (1.7, 0, 0.3), 46))
 
 
 H, V, P, Q = (1920, 1200), (900, 1350), (960, 1200), (1080, 1080)
 CENAS = {
-    "abertura": (abertura, {"h": H, "v": V}), "homme": (homme, {"h": H, "v": V}), "femme": (femme, {"h": H, "v": V}),
+    "homme": (homme, {"h": H, "v": V}), "femme": (femme, {"h": H, "v": V}),
     "essence": (essence, {"h": H, "v": V}), "intense": (intense, {"h": H, "v": V}),
     "floral": (floral, {"h": (1440, 1080)}), "amadeirado": (amadeirado, {"h": (1440, 1080)}), "citrico": (citrico, {"h": (1440, 1080)}),
     "fresco": (fresco, {"h": (1440, 1080)}), "oriental": (oriental, {"h": (1440, 1080)}), "ambar": (ambar, {"h": (1440, 1080)}),
@@ -584,6 +658,9 @@ CENAS = {
     "macro-liquido": (macro_liquido, {"h": H}), "macro-seda": (macro_seda, {"h": H}),
     "minuit-dacier": (p_minuit, {"h": P}), "cedre-muet": (p_cedre, {"h": P}), "pivoine-de-nuit": (p_pivoine, {"h": P}), "rosee-daube": (p_rosee, {"h": P}),
     "violette-obscure": (p_violette, {"h": P}), "encens-du-soir": (p_encens, {"h": P}), "or-memoire": (p_or, {"h": P}), "ambre-ardent": (p_ambre, {"h": P}),
+    "jardim": (jardim, {"h": H, "v": V}),
+    "r-aberto": (aberto, {"h": (900, 900)}), "r-flor": (flor, {"h": (760, 700)}), "r-petala": (petala_solta, {"h": (420, 420)}), "r-gota": (gota, {"h": (360, 420)}),
+    **{"r-" + i: (recorte(i), {"h": (640, 860)}) for i in GIROS},
 }
 
 
@@ -609,6 +686,11 @@ def render(nome, rapido=False, so=None):
     s.view_settings.look = "AgX - Medium High Contrast"
     s.view_settings.exposure = 0.35
     s.render.image_settings.file_format = "PNG"
+    if nome.startswith("r-"):
+        s.render.film_transparent = True
+        s.render.image_settings.color_mode = "RGBA"
+        if not rapido:
+            c.samples = 72
     fn()
     for k, (w, h) in saidas.items():
         if so and k != so:

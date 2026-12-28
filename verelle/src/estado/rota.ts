@@ -35,8 +35,8 @@ export function fecharCamada() {
 }
 
 // filtro da vitrine: compartilhado com a descoberta olfativa
-export interface Filtro { colecao: ColecaoId | null; familia: FamiliaId | null }
-let filtro: Filtro = { colecao: null, familia: null };
+export interface Filtro { colecao: ColecaoId | null; familia: FamiliaId | null; favoritos: boolean }
+let filtro: Filtro = { colecao: null, familia: null, favoritos: false };
 const ouvF = new Set<() => void>();
 export const filtrar = (f: Partial<Filtro>) => { filtro = { ...filtro, ...f }; ouvF.forEach((x) => x()); };
 export const useFiltro = () => useSyncExternalStore((f) => { ouvF.add(f); return () => { ouvF.delete(f); }; }, () => filtro);

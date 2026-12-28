@@ -88,6 +88,7 @@ export class Frasco {
       },
     });
     this.nivel.w = m.nivel;
+    this.grupo.rotation.order = "ZXY";
 
     const metal = (nome: string) => {
       const x = METAIS[nome];

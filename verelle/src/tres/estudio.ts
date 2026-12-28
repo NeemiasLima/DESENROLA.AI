@@ -1,19 +1,18 @@
 import {
-  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, Color, HalfFloatType, Mesh, MeshBasicMaterial,
+  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, Color, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
   NeutralToneMapping, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, Scene, ShaderMaterial, SRGBColorSpace,
-  WebGLRenderer, type Texture,
+  TextureLoader, WebGLRenderer, type Texture,
 } from "three";
-import { Reflector } from "three/examples/jsm/objects/Reflector.js";
-import { FUNDO_FRAG, FUNDO_VERT, PISO_FRAG, PISO_VERT } from "./glsl";
+import { FUNDO_FRAG, FUNDO_VERT } from "./glsl";
 import { CLIMAS, criarLuz, type Clima } from "./luzes";
 
-export interface Qualidade { dpr: number; rebotes: number; amostras: number; espelho: boolean; poeira: number }
+export interface Qualidade { dpr: number; rebotes: number; amostras: number; poeira: number }
 
 export function detectar(): Qualidade {
   const toque = matchMedia("(pointer: coarse)").matches;
   const estreita = Math.min(innerWidth, innerHeight) < 700;
-  if (toque || estreita) return { dpr: Math.min(devicePixelRatio, 1.75), rebotes: 7, amostras: devicePixelRatio > 1.5 ? 1 : 2, espelho: false, poeira: 70 };
-  return { dpr: Math.min(devicePixelRatio, 2), rebotes: 10, amostras: devicePixelRatio > 1.5 ? 2 : 4, espelho: true, poeira: 170 };
+  if (toque || estreita) return { dpr: Math.min(devicePixelRatio, 1.75), rebotes: 7, amostras: devicePixelRatio > 1.5 ? 1 : 2, poeira: 70 };
+  return { dpr: Math.min(devicePixelRatio, 2), rebotes: 10, amostras: devicePixelRatio > 1.5 ? 2 : 4, poeira: 170 };
 }
 
 export const temWebGL = (() => {
@@ -26,7 +25,7 @@ export const temWebGL = (() => {
   };
 })();
 
-/** Renderer, luz, fundo, piso e poeira. Hero e palco de produto montam a mesma cena. */
+/** Renderer, luz, fundo e poeira. Hero e palco de produto montam a mesma cena. */
 export class Estudio {
   readonly cena = new Scene();
   readonly camera = new PerspectiveCamera(24, 1, 0.05, 60);
@@ -35,7 +34,6 @@ export class Estudio {
   readonly renderer: WebGLRenderer;
   private pmrem: PMREMGenerator;
   private ambientes = new Map<Clima, Texture>();
-  private piso: Mesh;
   private poeira: Points;
   private fundo: Mesh;
   private dpr: number;
@@ -61,26 +59,6 @@ export class Estudio {
     this.fundo.renderOrder = -2;
     this.cena.add(this.fundo);
 
-    const geo = new PlaneGeometry(40, 16);
-    if (q.espelho) {
-      const r = new Reflector(geo, {
-        textureWidth: 1024, textureHeight: 1024, clipBias: 0.002, multisample: 0,
-        shader: { name: "Piso", uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } }, vertexShader: PISO_VERT, fragmentShader: PISO_FRAG },
-      });
-      const m = r.material as ShaderMaterial;
-      Object.assign(m.uniforms, this.luz, { uTem: { value: 1 } });
-      m.uniforms.color.value = new Color(1, 1, 1);
-      r.getRenderTarget().texture.type = HalfFloatType;
-      this.piso = r;
-    } else {
-      this.piso = new Mesh(geo, new ShaderMaterial({
-        vertexShader: PISO_VERT, fragmentShader: PISO_FRAG,
-        uniforms: { ...this.luz, uTem: { value: 0 }, tDiffuse: { value: null }, color: { value: new Color(1, 1, 1) }, textureMatrix: { value: this.fundo.matrixWorld } },
-      }));
-    }
-    this.piso.rotation.x = -Math.PI / 2;
-    this.piso.position.set(0, 0, 4);
-    this.cena.add(this.piso);
     this.poeira = this.criarPoeira(q.poeira);
     this.cena.add(this.poeira);
   }
@@ -119,6 +97,19 @@ export class Estudio {
     const p = new Points(g, m);
     p.frustumCulled = false;
     return p;
+  }
+
+  /** Põe um render da campanha como cenário, no plano atrás do frasco. */
+  async cenario(url: string, altura: number, y: number) {
+    const t = await new TextureLoader().loadAsync(url);
+    t.colorSpace = SRGBColorSpace;
+    t.generateMipmaps = true;
+    t.minFilter = LinearMipmapLinearFilter;
+    const img = t.image as { width: number; height: number };
+    this.luz.uCena.value?.dispose();
+    this.luz.uCena.value = t;
+    this.luz.uCenaTam.value.set((altura * img.width) / img.height, altura, 0);
+    this.luz.uHalo.value.y = y;
   }
 
   /** Ambiente das peças metálicas: os mesmos softboxes, filtrados por PMREM. */
@@ -177,11 +168,11 @@ export class Estudio {
 
   descartar() {
     this.ambientes.forEach((t) => t.dispose());
+    this.luz.uCena.value?.dispose();
     this.pmrem.dispose();
     this.cena.traverse((o) => {
       if (o instanceof Mesh || o instanceof Points) {
-        if (o instanceof Reflector) o.dispose();
-        else if (o === this.fundo || o === this.piso || o === this.poeira) { o.geometry.dispose(); (o.material as ShaderMaterial).dispose(); }
+        if (o === this.fundo || o === this.poeira) { o.geometry.dispose(); (o.material as ShaderMaterial).dispose(); }
       }
     });
     this.renderer.dispose();

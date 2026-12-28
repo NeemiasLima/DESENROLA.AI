@@ -42,7 +42,7 @@ export function Descoberta() {
   };
 
   return (
-    <section ref={raiz} id="descoberta" className="descoberta" aria-labelledby="t-descoberta">
+    <section ref={raiz} id="descoberta" className="descoberta" data-lugar="descoberta" data-tom="escuro" aria-labelledby="t-descoberta">
       <div className="familia-fundo">
         {familias.map((x, n) => (n === i || n === antes) && (
           <div key={x.id} className={`familia-img${n === i ? " atual" : ""}`}><Imagem nome={x.id} alt={n === i ? x.alt : ""} largura={1440} altura={1080} /></div>
@@ -61,7 +61,7 @@ export function Descoberta() {
         <ul className="familia-perfumes">
           {perfumes.filter((p) => p.familia === f.id).map((p) => <li key={p.id}><a href={`#perfume-${p.id}`}>{p.nome}</a></li>)}
         </ul>
-        <button className="botao-linha" onClick={() => { filtrar({ familia: f.id, colecao: null }); irPara("perfumes"); }}>Ver na vitrine</button>
+        <button className="botao" onClick={() => { filtrar({ familia: f.id, colecao: null, favoritos: false }); irPara("perfumes"); }}>Ver na vitrine</button>
       </div>
     </section>
   );

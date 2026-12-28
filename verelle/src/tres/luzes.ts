@@ -1,4 +1,4 @@
-import { Color, Vector4 } from "three";
+import { Color, Vector3, Vector4, type Texture } from "three";
 import frascos from "../dados/frascos.json";
 import type { PerfumeId } from "../dados/catalogo";
 
@@ -20,7 +20,7 @@ export const CLIMAS: Record<Clima, Luz> = {
 
 export type UniLuz = ReturnType<typeof criarLuz>;
 
-/** Um único conjunto de uniforms compartilhado por fundo, piso e vidro. */
+/** Um único conjunto de uniforms compartilhado por fundo e vidro. */
 export function criarLuz(clima: Clima) {
   const c = CLIMAS[clima];
   const cor = (v: number[]) => new Color().setRGB(v[0], v[1], v[2]);
@@ -29,5 +29,6 @@ export function criarLuz(clima: Clima) {
     uLuzA: { value: cor(c.a) }, uLuzB: { value: cor(c.b) },
     uHalo: { value: new Vector4(0, 1.0, -4, 3.3) },
     uHaloForca: { value: c.forca }, uVarredura: { value: 0 }, uTempo: { value: 0 },
+    uCheio: { value: 0 }, uCena: { value: null as Texture | null }, uCenaTam: { value: new Vector3(0, 0, 0) }, uContra: { value: new Vector3(0, 1, 0) },
   };
 }

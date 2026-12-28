@@ -11,15 +11,18 @@ export interface Colecao {
   descricao: string;
   historia: string[];
   notas: string[];
+  /** campo de cor do capítulo, tom do texto e cor das fitas */
   cor: string;
-  /** lado livre da imagem, onde o texto entra */
-  lado: "esq" | "dir";
+  tom: "claro" | "escuro";
+  fita: string;
+  /** lado da imagem deitada em que está o frasco */
+  frasco: "esq" | "dir";
   alt: string;
 }
 
 export const colecoes: Colecao[] = [
   {
-    id: "homme", nome: "Homme", lado: "esq", cor: "#0d1830",
+    id: "homme", nome: "Homme", frasco: "dir", cor: "#121c30", tom: "escuro", fita: "#a9bfe6",
     descricao: "Metal frio, pedra molhada, cedro. Uma presença que chega antes e fala pouco.",
     historia: [
       "Homme nasceu de uma imagem: aço à meia-noite, ainda gelado do lado de fora.",
@@ -29,7 +32,7 @@ export const colecoes: Colecao[] = [
     alt: "Frasco Minuit d’Acier, preto com filete dourado, sobre laje de pedra molhada sob luz azul",
   },
   {
-    id: "femme", nome: "Femme", lado: "dir", cor: "#3a0a1c",
+    id: "femme", nome: "Femme", frasco: "esq", cor: "#f0c3cb", tom: "claro", fita: "#e59aa9",
     descricao: "Peônia aberta à noite, rosa úmida, pele quente. Delicada de longe, inteira de perto.",
     historia: [
       "Femme começa quando o jardim apaga. As flores continuam lá, e o perfume delas fica mais denso.",
@@ -39,7 +42,7 @@ export const colecoes: Colecao[] = [
     alt: "Frasco redondo Pivoine de Nuit, em vidro vinho com tampa esférica dourada, entre peônias",
   },
   {
-    id: "essence", nome: "Essence", lado: "esq", cor: "#1d0838",
+    id: "essence", nome: "Essence", frasco: "dir", cor: "#2c1050", tom: "escuro", fita: "#8f62d1",
     descricao: "Violeta, incenso, ametista. Para quem prefere ser descoberto aos poucos.",
     historia: [
       "Essence é o acorde que a maison guardava para si: violeta seca sobre fumaça de resina.",
@@ -49,7 +52,7 @@ export const colecoes: Colecao[] = [
     alt: "Frasco lapidado Violette Obscure, roxo profundo, diante de uma drusa de cristais de ametista",
   },
   {
-    id: "intense", nome: "Intense", lado: "dir", cor: "#3a1705",
+    id: "intense", nome: "Intense", frasco: "esq", cor: "#e9b45c", tom: "claro", fita: "#f6d79b",
     descricao: "Âmbar, baunilha escura, açafrão. O que fica no casaco no dia seguinte.",
     historia: [
       "Intense é construída ao contrário: primeiro o fundo, depois o resto. Por isso ela demora a ir embora.",
@@ -89,31 +92,37 @@ export interface Perfume {
   precos: Record<Volume, number>;
   /** cor do palco: centro e borda */
   palco: [string, string];
+  /** fundo do cartão em repouso e a cor que o preenche no hover */
+  cartao: string;
+  tinta: string;
   alt: string;
 }
 
 export const perfumes: Perfume[] = [
   { id: "or-memoire", nome: "Or Mémoire", colecao: "intense", familia: "ambar", resumo: "Ouro líquido, açafrão e uma baunilha sem açúcar. O perfume que deu origem à maison.",
-    saida: ["Açafrão", "Tangerina"], corpo: ["Ládano", "Rosa seca"], fundo: ["Âmbar", "Baunilha"], precos: { 50: 690, 100: 1080 }, palco: ["#8a4a12", "#120802"], alt: "Frasco Or Mémoire, líquido dourado e tampa de ouro" },
+    saida: ["Açafrão", "Tangerina"], corpo: ["Ládano", "Rosa seca"], fundo: ["Âmbar", "Baunilha"], precos: { 50: 690, 100: 1080 }, palco: ["#c98a2b", "#2b1503"], cartao: "#f3dfb8", tinta: "#3a1f06", alt: "Frasco Or Mémoire, líquido dourado e tampa de ouro" },
   { id: "pivoine-de-nuit", nome: "Pivoine de Nuit", colecao: "femme", familia: "floral", resumo: "Peônia colhida depois que o jardim apaga, com um fundo de almíscar limpo.",
-    saida: ["Pera", "Pimenta-rosa"], corpo: ["Peônia", "Rosa damascena"], fundo: ["Almíscar branco", "Cashmere"], precos: { 50: 640, 100: 990 }, palco: ["#7a1636", "#12030a"], alt: "Frasco redondo Pivoine de Nuit, vidro vinho entre peônias" },
+    saida: ["Pera", "Pimenta-rosa"], corpo: ["Peônia", "Rosa damascena"], fundo: ["Almíscar branco", "Cashmere"], precos: { 50: 640, 100: 990 }, palco: ["#b04a6b", "#2a0616"], cartao: "#f3c9d1", tinta: "#4b0a23", alt: "Frasco redondo Pivoine de Nuit, vidro vinho entre peônias" },
   { id: "minuit-dacier", nome: "Minuit d’Acier", colecao: "homme", familia: "fresco", resumo: "Bergamota gelada e pedra molhada, com um vetiver que aparece só no fim da noite.",
-    saida: ["Bergamota gelada", "Menta"], corpo: ["Gerânio", "Notas minerais"], fundo: ["Vetiver", "Musgo"], precos: { 50: 620, 100: 960 }, palco: ["#1b3568", "#03060e"], alt: "Frasco Minuit d’Acier, coluna preta com filete dourado, sobre pedra molhada" },
+    saida: ["Bergamota gelada", "Menta"], corpo: ["Gerânio", "Notas minerais"], fundo: ["Vetiver", "Musgo"], precos: { 50: 620, 100: 960 }, palco: ["#3f6bb8", "#050b1c"], cartao: "#c9d5ea", tinta: "#0a1530", alt: "Frasco Minuit d’Acier, coluna preta com filete dourado, sobre pedra molhada" },
   { id: "violette-obscure", nome: "Violette Obscure", colecao: "essence", familia: "floral", resumo: "Violeta em pó, íris e uma folha verde quase metálica. Fria no começo, íntima depois.",
-    saida: ["Folha de violeta", "Cassis"], corpo: ["Violeta", "Íris"], fundo: ["Patchouli", "Camurça"], precos: { 50: 720, 100: 1140 }, palco: ["#4a1a8c", "#0a0314"], alt: "Frasco lapidado Violette Obscure, roxo, entre pétalas violeta" },
+    saida: ["Folha de violeta", "Cassis"], corpo: ["Violeta", "Íris"], fundo: ["Patchouli", "Camurça"], precos: { 50: 720, 100: 1140 }, palco: ["#7d4bc4", "#14052b"], cartao: "#dccbf0", tinta: "#2a0c52", alt: "Frasco lapidado Violette Obscure, roxo, entre pétalas violeta" },
   { id: "ambre-ardent", nome: "Ambre Ardent", colecao: "intense", familia: "oriental", resumo: "Canela, resina quente e tabaco. Um perfume de brasa, não de chama.",
-    saida: ["Canela", "Laranja amarga"], corpo: ["Resina de benjoim", "Cravo"], fundo: ["Tabaco", "Âmbar escuro"], precos: { 50: 690, 100: 1080 }, palco: ["#8c2f0a", "#140502"], alt: "Frasco Ambre Ardent, líquido âmbar-avermelhado e tampa preta, com resinas" },
+    saida: ["Canela", "Laranja amarga"], corpo: ["Resina de benjoim", "Cravo"], fundo: ["Tabaco", "Âmbar escuro"], precos: { 50: 690, 100: 1080 }, palco: ["#c65a22", "#260a02"], cartao: "#f3cfae", tinta: "#4a1604", alt: "Frasco Ambre Ardent, líquido âmbar-avermelhado e tampa preta, com resinas" },
   { id: "rosee-daube", nome: "Rosée d’Aube", colecao: "femme", familia: "citrico", resumo: "Laranja recém-cortada sobre flor branca. A primeira hora do dia, antes do barulho.",
-    saida: ["Laranja", "Bergamota"], corpo: ["Flor de laranjeira", "Jasmim"], fundo: ["Almíscar", "Cedro claro"], precos: { 50: 590, 100: 920 }, palco: ["#b0604f", "#2a0f0c"], alt: "Frasco redondo Rosée d’Aube, vidro rosé, sobre seda com rodelas de laranja" },
+    saida: ["Laranja", "Bergamota"], corpo: ["Flor de laranjeira", "Jasmim"], fundo: ["Almíscar", "Cedro claro"], precos: { 50: 590, 100: 920 }, palco: ["#d99482", "#3d1711"], cartao: "#f7dcd3", tinta: "#7a3a2c", alt: "Frasco redondo Rosée d’Aube, vidro rosé, sobre seda com rodelas de laranja" },
   { id: "cedre-muet", nome: "Cèdre Muet", colecao: "homme", familia: "amadeirado", resumo: "Cedro seco, papel antigo e um traço de couro. Fala baixo e fica o dia inteiro.",
-    saida: ["Cardamomo", "Cipreste"], corpo: ["Cedro", "Couro"], fundo: ["Sândalo", "Vetiver"], precos: { 50: 640, 100: 980 }, palco: ["#5c3216", "#0c0603"], alt: "Frasco Cèdre Muet, vidro castanho e tampa dourada, sobre corte de madeira" },
+    saida: ["Cardamomo", "Cipreste"], corpo: ["Cedro", "Couro"], fundo: ["Sândalo", "Vetiver"], precos: { 50: 640, 100: 980 }, palco: ["#9a6a3c", "#190c04"], cartao: "#e4d0b8", tinta: "#2e1808", alt: "Frasco Cèdre Muet, vidro castanho e tampa dourada, sobre corte de madeira" },
   { id: "encens-du-soir", nome: "Encens du Soir", colecao: "essence", familia: "oriental", resumo: "Incenso, anis e ameixa escura. A fumaça vem primeiro, a doçura demora.",
-    saida: ["Anis-estrelado", "Ameixa"], corpo: ["Incenso", "Rosa negra"], fundo: ["Oud", "Mirra"], precos: { 50: 760, 100: 1190 }, palco: ["#4b1a52", "#09030c"], alt: "Frasco lapidado Encens du Soir, ameixa escuro e tampa preta, com fumaça" },
+    saida: ["Anis-estrelado", "Ameixa"], corpo: ["Incenso", "Rosa negra"], fundo: ["Oud", "Mirra"], precos: { 50: 760, 100: 1190 }, palco: ["#7a3f86", "#15061a"], cartao: "#e2cbe4", tinta: "#2f0d38", alt: "Frasco lapidado Encens du Soir, ameixa escuro e tampa preta, com fumaça" },
 ];
 
 export const perfume = (id: string) => perfumes.find((p) => p.id === id);
 export const colecao = (id: string) => colecoes.find((c) => c.id === id)!;
 export const familia = (id: string) => familias.find((f) => f.id === id)!;
+
+/** Parcelamento demonstrativo. */
+export const parcela = (v: number) => (v / 6).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export const reais = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });

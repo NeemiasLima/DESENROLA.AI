@@ -1,4 +1,5 @@
 import { Dialogo } from "../componentes/Dialogo";
+import { Recorte } from "../componentes/Imagem";
 import { Quantidade } from "../componentes/Quantidade";
 import { perfume, reais } from "../dados/catalogo";
 import { contar, sacola, subtotal, useItens } from "../estado/sacola";
@@ -17,7 +18,7 @@ export function Sacola() {
               const p = perfume(i.id)!;
               return (
                 <li key={`${i.id}-${i.volume}`}>
-                  <img src={`${import.meta.env.BASE_URL}campanha/${i.id}-p.webp`} alt="" width={120} height={150} />
+                  <div className="item-foto" style={{ background: p.cartao }}><Recorte nome={i.id} /></div>
                   <div>
                     <h3>{p.nome}</h3>
                     <p>{i.volume} ml</p>

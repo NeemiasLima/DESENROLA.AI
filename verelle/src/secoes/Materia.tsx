@@ -17,8 +17,8 @@ export function Materia() {
   }, []);
   const q = { largura: 1080, altura: 1080, sizes: "(max-width: 800px) 100vw, 50vw" };
   return (
-    <section ref={raiz} className="materia" aria-labelledby="t-materia">
-      <h2 id="t-materia">Vidro, metal, papel. Nada além do necessário.</h2>
+    <section ref={raiz} className="materia" data-lugar="materia" data-tom="escuro" aria-labelledby="t-materia">
+      <h2 id="t-materia">Vidro, metal, papel <i>e um V no fundo.</i></h2>
       <figure className="m-vidro">
         <div><Imagem nome="macro-vidro" alt="Base do frasco em macro: o líquido âmbar termina em V dentro do vidro" {...q} /></div>
         <figcaption><b>Vidro</b> Paredes grossas e base maciça. O corte em V segura a luz no fundo do frasco.</figcaption>
