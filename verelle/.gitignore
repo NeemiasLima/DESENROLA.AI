@@ -1,0 +1,5 @@
+node_modules
+dist
+estudio/saida
+estudio/__pycache__
+*.log

@@ -1,0 +1,20 @@
+interface Props {
+  nome: string; alt: string; largura: number; altura: number;
+  /** há um enquadramento próprio para telas em pé */
+  vertical?: boolean;
+  sizes?: string; prioridade?: boolean; className?: string;
+}
+const url = (n: string) => `${import.meta.env.BASE_URL}campanha/${n}.webp`;
+
+export function Imagem({ nome, alt, largura, altura, vertical, sizes = "100vw", prioridade, className }: Props) {
+  return (
+    <picture>
+      {vertical && <source media="(max-aspect-ratio: 1/1)" srcSet={url(`${nome}-v`)} width={900} height={1350} />}
+      <img
+        className={className} src={url(nome)} alt={alt} width={largura} height={altura} sizes={sizes}
+        srcSet={`${url(`${nome}-m`)} ${Math.round(largura / 2)}w, ${url(nome)} ${largura}w`}
+        loading={prioridade ? "eager" : "lazy"} decoding="async" fetchPriority={prioridade ? "high" : undefined}
+      />
+    </picture>
+  );
+}

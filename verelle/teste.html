@@ -1,0 +1,8 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas>
+<script type=module>
+import {CenaHero,planosPara} from "/src/tres/cenaHero.ts";
+const q=new URLSearchParams(location.search);
+const P=planosPara(innerWidth/innerHeight);
+try{const c=new CenaHero(document.getElementById("c"),q.get("id")||"or-memoire",P[q.get("p")||"abertura"]);
+c.tamanho(innerWidth,innerHeight);await c.preparar();c.tamanho(innerWidth,innerHeight);document.title="ok"}catch(e){console.error(e);document.title="erro"}
+</script>
