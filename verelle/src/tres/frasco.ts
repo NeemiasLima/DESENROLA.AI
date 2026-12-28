@@ -16,11 +16,25 @@ const METAIS: Record<string, { cor: [number, number, number]; metal: number; rou
 const loader = new GLTFLoader();
 const cache = new Map<PerfumeId, Promise<Map<string, BufferGeometry>>>();
 
+/** Algumas hospedagens não entregam .glb a visitantes: a segunda via é o mesmo arquivo em base64. */
+async function baixar(id: PerfumeId): Promise<ArrayBuffer> {
+  const base = `${import.meta.env.BASE_URL}modelos/${id}`;
+  try {
+    const r = await fetch(`${base}.glb`);
+    const b = r.ok ? await r.arrayBuffer() : null;
+    if (b && new TextDecoder().decode(b.slice(0, 4)) === "glTF") return b;
+  } catch { /* tenta a segunda via */ }
+  const r = await fetch(`${base}.json`);
+  if (!r.ok) throw new Error(`Modelo indisponível: ${id}`);
+  const { glb } = (await r.json()) as { glb: string };
+  return Uint8Array.from(atob(glb), (c) => c.charCodeAt(0)).buffer;
+}
+
 /** Baixa o GLB modelado no estúdio e devolve as malhas por nome. */
 export function carregar(id: PerfumeId) {
   let p = cache.get(id);
   if (!p) {
-    p = loader.loadAsync(`${import.meta.env.BASE_URL}modelos/${id}.glb`).then((g) => {
+    p = baixar(id).then((b) => loader.parseAsync(b, "")).then((g) => {
       const m = new Map<string, BufferGeometry>();
       g.scene.traverse((o) => { if (o instanceof Mesh) m.set(o.name, o.geometry as BufferGeometry); });
       return m;
