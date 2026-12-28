@@ -14,6 +14,9 @@ const FRASCOS: Record<ColecaoId, { h: Caixa; v: Caixa }> = {
   intense: { h: [0.10, 0.08, 0.45, 0.90], v: [0.26, 0.17, 0.74, 0.68] },
 };
 
+/** Quanto a seção fica presa depois de encostar no alto, em alturas de tela (ver .cap-palco). */
+const PINO = 0.35;
+
 /**
  * Escala e desloca a foto para o frasco inteiro caber no quadro, com respiro em cima,
  * sem nunca deixar borda vazia.
@@ -32,7 +35,8 @@ function enquadrar(img: HTMLImageElement, f: Caixa, q: Caixa) {
 
 /**
  * Um capítulo por coleção. A campanha entra de ponta a ponta e, com a rolagem,
- * recolhe até virar um quadro ao lado do nome: sobra o campo de cor da coleção.
+ * recolhe até virar um quadro ao lado do nome. Quando a seção encosta no alto da tela,
+ * nome, texto e botão já estão lá.
  */
 function Capitulo({ c }: { c: Colecao }) {
   const raiz = useRef<HTMLElement>(null);
@@ -44,19 +48,24 @@ function Capitulo({ c }: { c: Colecao }) {
         const nome = SplitText.create(".cap-texto h3", { type: "lines,chars", mask: "lines", linesClass: "linha-nome" });
         const img = raiz.current!.querySelector<HTMLImageElement>(".cap-foto img")!;
         const pousa = () => enquadrar(img, FRASCOS[c.id][deitado ? "h" : "v"], deitado ? [0.46, 0.15, 0.96, 0.91] : [0.05, 0.105, 0.95, 0.55]);
-        gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".cap-palco", start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true,
-          // com a foto em tela cheia o cabeçalho precisa ser claro, mesmo nos capítulos de cor clara
-          onUpdate: (s) => { raiz.current!.dataset.tom = s.progress > 0.02 && s.progress < 0.62 ? "escuro" : c.tom; } } })
-          .fromTo(".cap-foto", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: alvo, duration: 1, ease: "power2.inOut" }, 0.12)
-          .fromTo(".cap-foto img", { scale: 1.06, x: 0, y: 0 }, { scale: () => pousa().s, x: () => pousa().x, y: () => pousa().y, duration: 1, ease: "power2.inOut" }, 0.12)
-          .from(nome.chars, { yPercent: 108, stagger: 0.035, duration: 0.42, ease: "power3.out" }, 0.62)
-          .from(".cap-texto > :not(h3)", { autoAlpha: 0, y: 34, stagger: 0.07, duration: 0.35, ease: "power2.out" }, 0.8)
-          .to({}, { duration: 0.25 });
+        const demais = gsap.utils.toArray<HTMLElement>(".cap-texto > :not(h3)");
+        // estados iniciais fora da linha do tempo: um refresh não pode deixar texto pela metade
+        gsap.set(nome.chars, { yPercent: 108 });
+        gsap.set(demais, { autoAlpha: 0, y: 30 });
+        const linha = gsap.timeline({ defaults: { ease: "none", immediateRender: false }, scrollTrigger: { trigger: ".cap-palco", start: "top 80%", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true } });
+        const total = 0.8 + PINO, topo = 0.8; // em alturas de tela; `topo` é quando a seção encosta no alto
+        linha
+          .fromTo(".cap-foto", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: alvo, duration: 0.55, ease: "power2.inOut" }, topo - 0.45)
+          .fromTo(img, { scale: 1.06, x: 0, y: 0 }, { scale: () => pousa().s, x: () => pousa().x, y: () => pousa().y, duration: 0.55, ease: "power2.inOut" }, topo - 0.45)
+          .fromTo(nome.chars, { yPercent: 108 }, { yPercent: 0, stagger: 0.015, duration: 0.2, ease: "power3.out" }, topo - 0.32)
+          .fromTo(demais, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.03, duration: 0.16, ease: "power2.out" }, topo - 0.2)
+          .to({}, { duration: 0.001 }, total);
         return () => nome.revert();
       };
       mm.add("(min-aspect-ratio: 1/1)", () => montar("inset(15% 4% 9% 46% round 20px)", true));
       mm.add("(max-aspect-ratio: 1/1)", () => montar("inset(10.5% 5% 45% 5% round 18px)", false));
-      gsap.from(".cartao", { y: 90, autoAlpha: 0, duration: 1.2, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".cap-fila", start: "top 82%" } });
+// só deslocamento: se algo falhar, os perfumes continuam visíveis
+      gsap.from(".cartao", { y: 70, duration: 1.1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".cap-fila", start: "top 88%" } });
     }, raiz);
     return () => ctx.revert();
   }, []);
@@ -65,7 +74,7 @@ function Capitulo({ c }: { c: Colecao }) {
       {c.tom === "claro" && <Fitas cor={c.fita} />}
       <div className="cap-palco">
         <div className="cap-quadro">
-          <div className="cap-foto"><Imagem nome={c.id} vertical alt={c.alt} largura={1920} altura={1200} /></div>
+          <div className="cap-foto"><Imagem nome={c.id} vertical cedo alt={c.alt} largura={1920} altura={1200} /></div>
           <div className="cap-texto">
             <h3 id={`t-${c.id}`}>{c.nome}</h3>
             <p>{c.descricao}</p>
@@ -74,7 +83,7 @@ function Capitulo({ c }: { c: Colecao }) {
           </div>
         </div>
       </div>
-      <div className="cap-fila">{perfumes.filter((p) => p.colecao === c.id).map((p) => <CartaoPerfume key={p.id} p={p} />)}</div>
+      <div className="cap-fila"><p className="cap-historia">{c.historia[1]}</p>{perfumes.filter((p) => p.colecao === c.id).map((p) => <CartaoPerfume key={p.id} p={p} />)}</div>
     </section>
   );
 }

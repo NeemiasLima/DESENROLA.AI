@@ -33,6 +33,7 @@ export function Materia() {
       </figure>
       <figure className="m-liquido">
         <div><Imagem nome="macro-liquido" alt="Ondas de líquido dourado em movimento" largura={1920} altura={1200} /></div>
+        <figcaption>O líquido decide <i>a cor do frasco.</i></figcaption>
       </figure>
     </section>
   );

@@ -9,7 +9,6 @@ import { favoritar, useFavoritos } from "../estado/favoritos";
 import { fecharCamada } from "../estado/rota";
 import { sacola } from "../estado/sacola";
 import { gsap, reduzido, revelar } from "../movimento";
-import { sopro } from "../som";
 import type { CenaPalco } from "../tres/cenaPalco";
 
 /** Página do perfume: a tela inteira assume a cor dele. */
@@ -47,7 +46,6 @@ export function Perfume({ id }: { id: PerfumeId }) {
 
   useEffect(() => {
     setQtd(1);
-    sopro(0.6);
     const el = raiz.current!;
     const marca = el.querySelector<HTMLElement>(".regua [aria-current]"), fila = marca?.parentElement;
     if (marca && fila) fila.scrollTo({ left: marca.offsetLeft - (fila.clientWidth - marca.offsetWidth) / 2, behavior: primeira.current || reduzido() ? "auto" : "smooth" });

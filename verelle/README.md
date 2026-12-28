@@ -76,7 +76,6 @@ python estudio/otimizar.py
 - Three.js e os modelos só são baixados depois do conteúdo da página. Imagens fora da tela esperam a rolagem.
 - O 3D para de desenhar fora da tela e em aba oculta. Se a placa de vídeo não acompanha, a resolução cai sozinha.
 - `prefers-reduced-motion`: sem névoa, sem câmera, sem rolagem suave e sem transições.
-- O som da névoa é sintetizado no navegador e vem desligado; o botão fica no cabeçalho.
 - Camadas usam `<dialog>` nativo: foco preso, Esc fecha, fundo inerte. Famílias olfativas funcionam pelas setas do teclado.
 
 ## O que é demonstrativo

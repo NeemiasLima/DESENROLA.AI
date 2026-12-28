@@ -70,7 +70,7 @@
 .capitulo { position: relative; background: var(--cor); color: var(--creme); overflow: clip; }
 .capitulo.claro { color: var(--tinta-texto); }
 .fitas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cap-palco { position: relative; height: 215svh; }
+.cap-palco { position: relative; height: 135svh; }
 .cap-quadro { position: sticky; top: 0; height: 100svh; min-height: 580px; overflow: hidden; }
 .cap-foto { position: absolute; inset: 0; clip-path: inset(15% 4% 9% 46% round 20px); }
 /* a foto cobre a tela com o tamanho inteiro (sem object-fit), para poder encolher mostrando tudo */
@@ -83,8 +83,9 @@
 .cap-texto > p { max-width: 34ch; font-size: 18px; line-height: 1.5; }
 .cap-texto .botao { margin-top: 12px; }
 .capitulo.claro .cartao-palco { background: color-mix(in srgb, var(--cartao) 42%, #fff); }
-.cap-fila { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); max-width: 1180px; margin: 0 0 0 auto; padding: clamp(24px, 5svh, 56px) 4vw clamp(90px, 16svh, 170px) var(--margem); }
-.cap-fila .cartao:nth-child(2) { margin-top: clamp(40px, 11svh, 120px); }
+.cap-fila { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); padding: clamp(24px, 5svh, 56px) 4vw clamp(64px, 11svh, 120px) var(--margem); }
+.cap-historia { align-self: start; position: sticky; top: 20svh; max-width: 15ch; font-size: clamp(24px, 2.5vw, 46px); line-height: 1.08; letter-spacing: -0.045em; text-wrap: balance; }
+.cap-fila .cartao:nth-child(3) { margin-top: clamp(40px, 11svh, 120px); }
 @media (max-aspect-ratio: 1/1) {
   .cap-foto { clip-path: inset(10.5% 5% 45% 5% round 18px); }
   .cap-foto img { width: max(100vw, 66.7svh, 387px); aspect-ratio: 2 / 3; }
@@ -98,13 +99,15 @@
   .cap-fila { padding-inline: var(--margem); }
   .cap-fila .cartao-notas { display: none; }
   .cap-fila .ver-pilula { display: none; }
-  .cap-fila .cartao:nth-child(2) { margin-top: 34px; }
+  .cap-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cap-historia { position: static; grid-column: 1 / -1; max-width: 22ch; font-size: 28px; padding-bottom: 14px; }
+  .cap-fila .cartao:nth-child(3) { margin-top: 34px; }
   .cap-fila .chip { left: 10px; top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .cap-palco { height: auto; } .cap-quadro { position: relative; } }
 
 /* ---------- Matéria ---------- */
-.materia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(14px, 1.6vw, 26px); padding: 19svh var(--margem) 0; background: var(--vinho); }
+.materia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(14px, 1.6vw, 26px); padding: 13svh var(--margem) 0; background: var(--vinho); }
 .materia h2 { grid-column: 5 / -1; font-size: clamp(42px, 6.9vw, 124px); font-weight: 500; margin-bottom: clamp(56px, 12svh, 140px); }
 .materia figure > div { overflow: hidden; border-radius: var(--raio); }
 .materia picture { display: block; height: 100%; }
@@ -117,7 +120,9 @@
 .m-metal > div { aspect-ratio: 4 / 5; }
 .m-papel { grid-column: 8 / 13; grid-row: 3; align-self: end; }
 .m-papel > div { aspect-ratio: 1.12; }
-.m-liquido { grid-column: 1 / -1; margin: 16svh calc(var(--margem) * -1) 0; }
+.m-liquido { position: relative; grid-column: 1 / -1; margin: 11svh calc(var(--margem) * -1) 0; }
+.materia .m-liquido figcaption { position: absolute; left: var(--margem); bottom: clamp(24px, 6svh, 60px); max-width: 13ch; padding: 0; font-size: clamp(36px, 5.6vw, 100px); font-weight: 500; line-height: 0.95; letter-spacing: -0.034em; text-shadow: 0 2px 50px rgb(60 20 0 / 0.55); }
+.m-liquido figcaption i { font: italic 500 1em/1 var(--serifa); letter-spacing: -0.03em; }
 .materia .m-liquido > div { height: 72svh; border-radius: 0; }
 @media (max-width: 800px) {
   .materia { padding-top: 13svh; row-gap: 48px; }

@@ -67,7 +67,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .claro .pilula { background: var(--tinta-texto); }
 .acoes { justify-self: end; display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 500; }
 .acoes a { min-height: 44px; display: inline-flex; align-items: center; }
-.botao-som { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -18px; }
 .botao-sacola { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
 .botao-sacola span { position: absolute; right: 0; top: 2px; min-width: 19px; height: 19px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--creme); color: var(--tinta-texto); font-size: 12px; font-weight: 700; line-height: 1; }
 .cabecalho.claro .botao-sacola span { background: var(--vinho); color: var(--creme); }
