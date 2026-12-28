@@ -408,13 +408,14 @@ def macro_liquido():
     mundo((0.050, 0.020, 0.007))
     def z(x, y):
         q = Vector((x * 0.42, y * 0.42, 1.7))
-        a = noise.noise(q) * 2.2
-        return 0.17 * math.sin(x * 1.25 + a * 1.7) + 0.12 * math.sin(y * 1.9 - a * 1.3 + 1) + 0.018 * math.sin(x * 4.2 + y * 3 + a * 4)
+        a = noise.noise(q) * 1.5
+        return 0.15 * math.sin(x * 1.1 + a * 1.7) + 0.11 * math.sin(y * 1.6 - a * 1.3 + 1) + 0.010 * math.sin(x * 3.6 + y * 2.6 + a * 4)
     m = mat_principled("ouro-liquido", (0.86, 0.47, 0.15), 0.10, 1.0)
-    N.agua(m, 14, 14, (0, 2, 0), z, 700)
+    onda = N.agua(m, 14, 14, (0, 2, 0), z, 700)
+    liso = onda.modifiers.new("liso", "SMOOTH")
+    liso.factor, liso.iterations = 0.5, 40
     halo((1.0, 0.45, 0.14), (0, 8, 3.0), (9, 4), 1.1, (0.30, 0.04, 0.03), 1.2)
-    luz((-4.0, 3.6, 3.0), (0, 0, 0), (0.7, 4.0), 45, OURO)
-    luz((3.4, 2.6, 2.4), (0, 0, 0), (0.3, 3.4), 40, BRANCO)
+    luz((3.6, 5.0, 3.2), (0, 0.6, 0), (0.35, 3.0), 9, BRANCO)
     camera((0.2, -3.6, 2.0), (0, 0.6, 0), 52, 7.0, (0, 0.2, 0.1), 0.14)
 
 
