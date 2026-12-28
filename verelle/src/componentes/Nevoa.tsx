@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap, reduzido } from "../movimento";
+import { sopro } from "../som";
 import { Logotipo } from "./Marca";
 
 const TAU = Math.PI * 2;
@@ -159,7 +160,7 @@ export function Nevoa({ pronto, direto, aoAbrir, aoSair }: Props) {
     const el = raiz.current!, q = gsap.utils.selector(el);
     const espera = Math.max(0, 0.95 - (subiu.current?.time() ?? 1));
     const tl = gsap.timeline({ onComplete: fim })
-      .add(() => fonte.current?.soltar(), espera)
+      .add(() => { fonte.current?.soltar(); sopro(); }, espera)
       .to(q("img"), { y: 10, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, espera)
       .fromTo(q(".cortina-a"), { yPercent: 100 }, { yPercent: 0, duration: 0.85, ease: "expo.inOut" }, espera + 1.75)
       .fromTo(q(".cortina-b"), { yPercent: 100 }, { yPercent: 0, duration: 0.85, ease: "expo.inOut" }, espera + 1.87)

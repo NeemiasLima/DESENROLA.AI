@@ -24,7 +24,7 @@ O vídeo de referência manda no ritmo e nos gestos; as três imagens, na matér
 | Varredura inclinada em dois tons entre produtos | igual, na cor do próximo perfume |
 | Marca gigante no rodapé | igual, sobre roxo |
 
-Cada coleção tem um molde próprio: Homme é coluna, Femme é disco, Essence é gema, Intense é bloco. A base de todos é esculpida em V e o líquido completa o desenho.
+Cada coleção tem um molde próprio: Homme é coluna, Femme é disco, Essence é gema, Intense é bloco. A base de todos é esculpida em V e o líquido completa o desenho. O segundo perfume de cada coleção tem tampa e rótulo próprios (`tampaForma` e `rotuloForma` em `frascos.json`).
 
 ## O que é 3D de verdade e o que é imagem
 
@@ -33,10 +33,11 @@ Cada coleção tem um molde próprio: Homme é coluna, Femme é disco, Essence �
 | Frasco do hero | **3D em tempo real.** GLB modelado no Blender, desenhado em Three.js; o scroll move a câmera |
 | Frasco na página de cada perfume (8) | **3D em tempo real.** Um GLB por perfume; gira com arraste ou setas |
 | Interior do frasco (líquido, cavidade em V, tubo) | **3D calculado, não está no GLB.** Um shader traça os raios de luz dentro do vidro a partir das medidas em `frascos.json`. O nível do líquido oscila quando o frasco gira |
+| Pétalas que caem no hero | **3D em tempo real.** Um GLB repetido 30 vezes (14 no celular), passando por trás e pela frente do frasco |
 | Poeira dourada | partículas 3D |
 | Névoa da abertura | efeito 2D em canvas; o frasco ali é imagem |
 | Jardim do hero | **imagem estática** num plano atrás do frasco. O vidro refrata essa imagem, mas as flores não têm volume no navegador |
-| Flor, pétalas e gota soltas | imagens recortadas, com paralaxe |
+| Flor, gota e as duas pétalas grandes do hero | imagens recortadas, com paralaxe |
 | Frascos nos cartões, na régua e na sacola | imagens recortadas |
 | Coleções, famílias olfativas, matéria, "Ver campanha" | imagens estáticas |
 | Hero com movimento reduzido ou sem WebGL | imagens (jardim e frasco recortado) no lugar do 3D |
@@ -75,6 +76,7 @@ python estudio/otimizar.py
 - Three.js e os modelos só são baixados depois do conteúdo da página. Imagens fora da tela esperam a rolagem.
 - O 3D para de desenhar fora da tela e em aba oculta. Se a placa de vídeo não acompanha, a resolução cai sozinha.
 - `prefers-reduced-motion`: sem névoa, sem câmera, sem rolagem suave e sem transições.
+- O som da névoa é sintetizado no navegador e vem desligado; o botão fica no cabeçalho.
 - Camadas usam `<dialog>` nativo: foco preso, Esc fecha, fundo inerte. Famílias olfativas funcionam pelas setas do teclado.
 
 ## O que é demonstrativo

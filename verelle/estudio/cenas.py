@@ -70,9 +70,9 @@ def halo(cor, loc, raio, forca, cor2=None, exp=2.2, face=True, tam=9):
     return o
 
 
-def contraluz(z, raio, forca, cor, y=1.9, x=0):
+def contraluz(z, raio, forca, cor, y=1.9, x=0, tam=2.2):
     """Clarão macio atrás do frasco: só o vidro o enxerga."""
-    o = halo(cor, (x, y, z), raio, forca, exp=1.5, tam=2.2)
+    o = halo(cor, (x, y, z), raio, forca, exp=1.5, tam=tam)
     o.visible_camera = False
     o.visible_shadow = o.visible_glossy = False
     return o
@@ -268,39 +268,35 @@ def floral():
 
 
 def amadeirado():
-    mundo((0.003, 0.002, 0.002))
-    N.tronco(1.55, 3, (0.15, 0, 0.0), (1.42, 0.0, 0.30), 4)
-    N.tronco(0.85, 3, (-2.25, 0.7, -0.75), (1.50, 0, -0.10), 9)
-    N.tronco(0.95, 3, (2.55, 0.9, -0.95), (1.50, 0, 0.42), 15)
-    N.tronco(1.0, 3, (-1.7, 1.7, 1.35), (1.52, 0, 0.0), 21)
-    luz((-3.2, -1.7, 2.6), (0.1, 0, 0), (0.4, 2.2), 150, (1.0, 0.78, 0.52))
-    luz((3.2, -1.0, 1.2), (0, 0, 0), (0.4, 2.4), 45, (1.0, 0.50, 0.26))
-    luz((0.5, -4, 3), (0, 0, 0), (2, 2), 22, BRANCO)
-    N.poeira((1, 0.6, 0.3), 120, ((-3, 3), (-3, -0.6), (-1.6, 2.4)), 0.002, 0.008, 5, 2)
-    camera((-0.5, -6.0, 0.5), (0.05, 0, 0.02), 58, 2.2, (0.0, -0.3, 0.1))
+    mundo((0.004, 0.003, 0.002))
+    N.tronco(1.75, 3, (0.35, 0, -0.35), (1.36, 0.0, 0.34), 4)
+    N.tronco(1.0, 3, (-2.35, 1.0, 0.65), (1.46, 0, -0.10), 9)
+    N.tronco(1.1, 3, (-1.9, 1.3, -1.45), (1.50, 0, 0.1), 21)
+    luz((-3.4, -1.5, 2.4), (0.2, 0, 0), (0.35, 2.4), 260, (1.0, 0.80, 0.56))
+    luz((3.4, -1.0, 1.6), (0, 0, 0), (0.4, 2.4), 60, (1.0, 0.52, 0.28))
+    luz((0.8, -4, 3), (0, 0, 0), (2, 2), 42, BRANCO)
+    N.poeira((1, 0.7, 0.4), 90, ((-3, 3), (-3, -0.6), (-1.6, 2.4)), 0.002, 0.008, 5, 2)
+    camera((-0.9, -5.4, 0.9), (0.05, 0, 0.12), 66, 2.4, (-0.1, -0.2, 0.2))
 
 
 def citrico():
-    mundo((0.004, 0.003, 0.002))
-    N.rodela(1.35, (0.15, 0, 0.12), (1.35, 0.18, 0.12), 2)
-    N.rodela(0.95, (-1.85, 0.9, -0.42), (1.25, -0.2, 0.5), 5, 10)
-    N.citrico(1.05, (2.25, 1.1, -0.35), (0.3, 0.4, 0), sem=3)
-    N.citrico(0.8, (-1.1, 2.3, 0.4), (0.3, 0.4, 0), (0.98, 0.42, 0.04), sem=5)
-    p = espelho((0.012, 0.006, 0.002), 0.04, 0.10)
-    p.location.z = -1.32
+    mundo((0.006, 0.004, 0.002))
+    N.rodela(1.75, (0.75, 0, -0.30), (1.18, 0.30, 0.30), 2, 10)
+    N.rodela(1.05, (-1.75, 1.0, 0.55), (1.30, -0.35, 0.8), 5, 10)
+    N.citrico(1.1, (-1.95, 2.1, -1.15), (0.3, 0.4, 0), sem=3)
     ag = mat_vidro("gota", 1.33)
     rnd = random.Random(4)
-    for i in range(46):
-        r = 0.012 + 0.055 * rnd.random() ** 3
+    for i in range(38):
+        r = 0.014 + 0.06 * rnd.random() ** 3
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=r)
         g = N.suave(objeto("g", bm, ag))
-        g.location = (rnd.uniform(-2.4, 2.4), rnd.uniform(-1.6, -0.3), rnd.uniform(-1.2, 1.7))
-    luz((0.5, 2.4, 0.7), (0.1, 0, 0.1), (2.6, 2.4), 330, (1.0, 0.80, 0.50))
-    luz((-3.0, 0.2, 2.6), (0, 0, 0), (0.4, 2.4), 60, (1.0, 0.80, 0.55))
-    luz((1.6, -3.6, 2.8), (0, 0, 0), (0.5, 1.2), 13, BRANCO)
-    halo((0.8, 0.30, 0.04), (0.3, 7, 0.6), (4.4, 3.4), 0.30, (0.3, 0.06, 0.01))
-    camera((0, -6.2, 0.35), (0.05, 0, 0.12), 58, 2.4, (0.1, -0.15, 0.1))
+        g.location = (rnd.uniform(-2.4, 2.4), rnd.uniform(-1.6, -0.5), rnd.uniform(-1.3, 1.7))
+    luz((1.0, 2.6, 0.6), (0.7, 0, -0.2), (3.0, 2.6), 520, (1.0, 0.84, 0.56))
+    luz((-3.0, -0.4, 2.8), (0.4, 0, 0), (0.35, 2.4), 55, BRANCO)
+    luz((2.2, -3.4, 3.0), (0.6, 0, 0), (0.4, 1.4), 16, BRANCO)
+    halo((0.85, 0.34, 0.05), (-0.6, 7, 0.8), (6.0, 4.6), 0.5, (0.3, 0.06, 0.01))
+    camera((-0.35, -5.2, 0.8), (0.18, 0, 0.02), 64, 2.2, (0.3, -0.5, 0.05))
 
 
 def fresco():
@@ -526,7 +522,7 @@ def p_encens():
     luz((2.4, 1.0, 2.2), (0, 0, 0.9), (0.4, 2.8), 110, QUENTE)
     luz((-1.6, -3.0, 2.6), (0, 0, 0.8), (0.45, 2.2), 48, BRANCO)
     contraluz(0.8, (1.5, 1.5), 1.0, (0.95, 0.45, 0.75), 1.7)
-    cam_produto(1.98, 7.2)
+    cam_produto(2.28, 7.7)
 
 
 def p_or():
@@ -560,6 +556,33 @@ def p_ambre():
     cam_produto(1.98, 7.3)
 
 
+def linha():
+    """Retrato de família: os quatro moldes sobre plintos, em luz de dia rosada."""
+    mundo((0.30, 0.17, 0.17), 1.0)
+    pl = mat_principled("plinto", (0.80, 0.40, 0.42), 0.55)
+    chao = mat_principled("chao", (0.78, 0.38, 0.41), 0.35, 0, Coat_Weight=0.4, Coat_Roughness=0.25)
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=20)
+    objeto("chao", bm, chao)
+    halo((1.0, 0.62, 0.58), (0, 7, 1.6), (12, 9), 1.05, (0.80, 0.34, 0.38), 1.3, tam=22)
+    for id, x, y, h, g in [("minuit-dacier", -2.55, 0.35, 0.30, 0.38), ("pivoine-de-nuit", -0.92, -0.25, 0.0, 0.26), ("or-memoire", 0.86, 0.15, 0.45, -0.30), ("violette-obscure", 2.55, -0.15, 0.12, -0.40)]:
+        f = frasco(id)
+        f.rotation_euler.z = g
+        f.location.x, f.location.y = x, y
+        f.location.z += h
+        if h:
+            F.cilindro("plinto", 0.92, h, 0, pl, 128, bis=0.02).location = (x, y, 0)
+    # um cartão só: as bordas apagadas de um não podem ficar atrás do vizinho
+    contraluz(1.2, (14, 9), 0.95, (1.0, 0.86, 0.76), 1.7, 0, 8)
+    pet = N.mat_petala("rosa", (0.62, 0.10, 0.17), (0.98, 0.55, 0.56), 0.5)
+    for i, (x, y) in enumerate([(-1.75, -1.2), (0.05, -1.35), (1.9, -1.25), (-3.3, -0.9), (3.5, -0.9)]):
+        N.petala_solta(pet, 0.34 + 0.05 * (i % 3), (x, y, 0.03), (0.1, -0.15, i * 1.7), 80 + i)
+    luz((-4.5, 1.0, 4.2), (0, 0, 0.8), (1.6, 3.6), 330, (1.0, 0.82, 0.74))
+    luz((4.6, 0.6, 3.4), (0, 0, 0.9), (0.6, 3.6), 220, (1.0, 0.90, 0.82))
+    luz((0.5, -5.5, 4.4), (0, 0, 0.8), (4.0, 1.4), 210, BRANCO)
+    camera((0, -11.2, 1.75), (0, 0, 1.12), 58, 4.0, (0, -0.1, 1.0))
+
+
 # =============== RECORTES (fundo transparente) ===============
 def estudio_claro(z, forca=1.0):
     """Mesa de luz: o vidro refrata um fundo claro que a câmera não vê."""
@@ -579,7 +602,7 @@ def recorte(id):
         f = frasco(id)
         f.rotation_euler.z = GIROS[id]
         coluna = F.SPEC["acabamentos"][id]["molde"] == "coluna"
-        alt = 2.24 if coluna else 2.06
+        alt = 2.24 if coluna else 2.36 if id == "encens-du-soir" else 2.06
         camera((0, -9.5, alt / 2 + 0.45), (0, 0, alt / 2), 124, 16, (0, -0.25, alt / 2))
     return fn
 
@@ -659,6 +682,7 @@ CENAS = {
     "macro-liquido": (macro_liquido, {"h": H}), "macro-seda": (macro_seda, {"h": H}),
     "minuit-dacier": (p_minuit, {"h": P}), "cedre-muet": (p_cedre, {"h": P}), "pivoine-de-nuit": (p_pivoine, {"h": P}), "rosee-daube": (p_rosee, {"h": P}),
     "violette-obscure": (p_violette, {"h": P}), "encens-du-soir": (p_encens, {"h": P}), "or-memoire": (p_or, {"h": P}), "ambre-ardent": (p_ambre, {"h": P}),
+    "linha": (linha, {"h": (1600, 940)}),
     "jardim": (jardim, {"h": H, "v": V}),
     "r-aberto": (aberto, {"h": (900, 900)}), "r-flor": (flor, {"h": (760, 700)}), "r-petala": (petala_solta, {"h": (420, 420)}), "r-gota": (gota, {"h": (360, 420)}),
     **{"r-" + i: (recorte(i), {"h": (640, 860)}) for i in GIROS},

@@ -26,7 +26,7 @@ export function Colecao({ id }: { id: ColecaoId }) {
     <Dialogo rotulo={`Coleção ${c.nome}`} className="camada colecao" aoFechar={fecharCamada}>
       <BarraCamada />
       <div ref={raiz} key={c.id} style={{ ["--cor" as string]: c.cor }} className={`colecao-corpo ${c.tom}`}>
-        <div className="colecao-capa">
+        <div className={`colecao-capa ${c.frasco}`}>
           <Imagem nome={c.id} vertical prioridade alt={c.alt} largura={1920} altura={1200} />
           <h1>{c.nome}</h1>
         </div>
@@ -35,7 +35,7 @@ export function Colecao({ id }: { id: ColecaoId }) {
           <ul className="acorde" aria-label="Notas olfativas">{c.notas.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
         <div className="dupla">{perfumes.filter((p) => p.colecao === c.id).map((p) => <CartaoPerfume key={p.id} p={p} />)}</div>
-        <a className="proxima" href={`#colecao-${prox.id}`}>
+        <a className={`proxima ${prox.frasco}`} href={`#colecao-${prox.id}`}>
           <Imagem nome={prox.id} alt="" largura={1920} altura={1200} />
           <span>Próxima coleção <b>{prox.nome}</b></span>
         </a>

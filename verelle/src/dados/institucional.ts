@@ -6,7 +6,7 @@ export const institucional: PaginaInstitucional[] = [
     intro: "A VÉRÉLLE é uma casa de perfumes fictícia, criada como estudo de direção de arte, 3D e experiência digital.",
     blocos: [
       ["O V", "A marca é um V de duas hastes: uma cheia, uma em fio. Ele aparece no foil do rótulo e dentro do próprio vidro, onde a base de cada frasco é esculpida em V e o líquido completa o desenho."],
-      ["Quatro formas", "Homme é coluna. Femme é disco. Essence é gema. Intense é bloco. Cada coleção tem um molde próprio, e dois perfumes que mudam de líquido, metal e rótulo."],
+      ["Quatro formas", "Homme é coluna. Femme é disco. Essence é gema. Intense é bloco. Cada coleção tem um molde próprio, e dois perfumes que mudam de líquido, tampa e rótulo: madeira em Cèdre Muet, pérola em Rosée d’Aube, um obelisco em Encens du Soir, metal canelado em Ambre Ardent."],
       ["Uma só luz", "Todas as imagens foram modeladas e iluminadas no mesmo estúdio 3D, com os mesmos frascos que você gira na página de cada perfume."],
     ],
   },

@@ -111,6 +111,9 @@ export function Abertura({ aoCarregar, aberta }: { aoCarregar: () => void; abert
     return () => { vivo = false; limpar(); cena?.descartar(); };
   }, []);
 
+  // sem 3D a seção encurta: tudo o que vem depois muda de posição
+  useEffect(() => { if (modo !== "carregando") ScrollTrigger.refresh(); }, [modo]);
+
   useEffect(() => {
     if (!aberta || reduzido()) return;
     const t = entrada(raiz.current!);

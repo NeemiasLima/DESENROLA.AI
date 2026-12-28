@@ -85,7 +85,7 @@ dialog { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; co
 .colecao-corpo.claro { color: var(--tinta-texto); }
 .colecao-capa { position: relative; height: 100svh; min-height: 540px; overflow: hidden; color: var(--creme); }
 .colecao-capa picture, .colecao-capa img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.colecao h1 { position: absolute; z-index: 1; bottom: 0.02em; left: var(--margem); font-size: clamp(92px, 23vw, 430px); line-height: 0.86; letter-spacing: -0.062em; margin-left: -0.06em; padding-bottom: 0.08em; }
+.colecao h1 { position: absolute; z-index: 1; bottom: 0.02em; left: var(--margem); font-size: clamp(84px, 15.5vw, 300px); line-height: 0.86; letter-spacing: -0.062em; margin-left: -0.06em; padding-bottom: 0.08em; }
 .colecao-historia { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px 7vw; align-items: end; padding: 13svh var(--margem) 13svh; }
 .colecao-historia p { font-size: clamp(27px, 3.4vw, 60px); line-height: 1.08; letter-spacing: -0.05em; max-width: 24ch; }
 .colecao-historia p + p { margin-top: 0.7em; }
@@ -97,6 +97,10 @@ dialog { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; co
 .proxima:hover img { transform: scale(1.05); filter: brightness(0.95); }
 .proxima span { position: absolute; left: var(--margem); bottom: 34px; font-weight: 500; }
 .proxima b { display: block; font-size: clamp(64px, 11vw, 200px); font-weight: 400; line-height: 0.95; letter-spacing: -0.055em; }
+/* o nome fica do lado oposto ao frasco */
+.colecao-capa.esq h1 { left: auto; right: var(--margem); }
+.proxima.esq span { left: auto; right: var(--margem); text-align: right; }
+@media (max-aspect-ratio: 1/1) { .colecao-capa.esq h1 { right: auto; left: var(--margem); } .proxima img { object-position: 24% 50%; } .proxima.dir img { object-position: 78% 50%; } .colecao h1 { font-size: 23vw; } }
 @media (max-width: 700px) {
   .colecao-historia { grid-template-columns: minmax(0, 1fr); padding-block: 9svh; }
   .dupla { grid-template-columns: minmax(0, 1fr); padding-inline: var(--margem); }
@@ -136,7 +140,7 @@ dialog { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; co
 .menu-v { position: absolute; right: -22%; top: -6%; width: 86%; color: #8c1a47; }
 
 /* ---------- Checkout ---------- */
-.checkout { background: #f0c3cb; color: var(--tinta-texto); }
+.checkout { color-scheme: light; background: #f0c3cb; color: var(--tinta-texto); }
 .checkout .fechar { background: rgb(255 255 255 / 0.55); }
 .checkout .botao { background: var(--tinta-texto); color: var(--creme); }
 .checkout-corpo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); padding: 116px var(--margem) 60px; max-width: 1380px; margin: 0 auto; }

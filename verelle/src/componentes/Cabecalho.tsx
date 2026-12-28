@@ -4,7 +4,8 @@ import { contar, sacola, useItens } from "../estado/sacola";
 import { irPara } from "../movimento";
 import { useLugar } from "../navegacao";
 import { Dialogo } from "./Dialogo";
-import { Bolsa } from "./Icones";
+import { alternarSom, useSom } from "../som";
+import { Bolsa, Som } from "./Icones";
 import { Logotipo, SimboloV } from "./Marca";
 
 const ITENS: [string, string][] = [...colecoes.map((c): [string, string] => [c.id, c.nome]), ["descoberta", "Descoberta"], ["perfumes", "Perfumaria"]];
@@ -21,6 +22,7 @@ export function BotaoSacola() {
 export function Cabecalho() {
   const [menu, setMenu] = useState(false);
   const lugar = useLugar();
+  const som = useSom();
   const nav = useRef<HTMLElement>(null);
   const pilula = useRef<HTMLElement>(null);
 
@@ -52,6 +54,7 @@ export function Cabecalho() {
       </nav>
       <div className="acoes">
         <a className="so-largo" href="#maison">A maison</a>
+        <button className="botao-som" onClick={alternarSom} aria-pressed={som} aria-label="Som da névoa" title={som ? "Desligar som" : "Ligar som"}><Som ligado={som} /></button>
         <BotaoSacola />
         <button className="botao-menu" onClick={() => setMenu(true)} aria-expanded={menu}>Menu</button>
       </div>

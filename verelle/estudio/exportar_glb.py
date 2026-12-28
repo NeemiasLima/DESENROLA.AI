@@ -40,3 +40,15 @@ for id in F.SPEC["acabamentos"]:
     arq = os.path.join(DEST, id + ".glb")
     bpy.ops.export_scene.gltf(filepath=arq, export_format="GLB", export_yup=True, export_texcoords=False, export_materials="PLACEHOLDER", export_apply=False)
     print("##", id, os.path.getsize(arq) // 1024, "KB", {o.name: len(o.data.polygons) for o in bpy.data.objects}, flush=True)
+
+# pétala solta do hero
+F.limpar()
+import natureza as N
+o = N.petala(N.mat_petala("p", (0.6, 0.1, 0.17), (1, 0.5, 0.5)), 1.0, 0.48, 0.15, 0.9, 0.5, 0.10, 5, nu=14, nv=10)
+o.name = "petala"
+for v in o.data.vertices:
+    v.co.x -= 0.5
+o.data.materials.clear()
+arq = os.path.join(DEST, "petala.glb")
+bpy.ops.export_scene.gltf(filepath=arq, export_format="GLB", export_yup=True, export_materials="PLACEHOLDER")
+print("## petala", os.path.getsize(arq) // 1024, "KB", flush=True)

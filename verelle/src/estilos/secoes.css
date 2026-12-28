@@ -73,7 +73,10 @@
 .cap-palco { position: relative; height: 215svh; }
 .cap-quadro { position: sticky; top: 0; height: 100svh; min-height: 580px; overflow: hidden; }
 .cap-foto { position: absolute; inset: 0; clip-path: inset(15% 4% 9% 46% round 20px); }
-.cap-foto picture, .cap-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a foto cobre a tela com o tamanho inteiro (sem object-fit), para poder encolher mostrando tudo */
+.cap-foto source { display: none; }
+.cap-foto picture { display: grid; grid-template: 100% / 100%; place-items: center; width: 100%; height: 100%; }
+.cap-foto img { width: max(100vw, 160svh, 928px); max-width: none; height: auto; aspect-ratio: 1.6; }
 .cap-texto { position: absolute; left: var(--margem); top: 50%; width: 38%; transform: translateY(-46%); display: grid; justify-items: start; gap: 20px; }
 .cap-texto h3 { font-size: clamp(76px, 11.6vw, 214px); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.05em; padding-bottom: 0.06em; }
 .linha-nome-mask { padding-right: 0.09em; margin-right: -0.09em; }
@@ -83,8 +86,8 @@
 .cap-fila { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); max-width: 1180px; margin: 0 0 0 auto; padding: clamp(24px, 5svh, 56px) 4vw clamp(90px, 16svh, 170px) var(--margem); }
 .cap-fila .cartao:nth-child(2) { margin-top: clamp(40px, 11svh, 120px); }
 @media (max-aspect-ratio: 1/1) {
-  .cap-foto { clip-path: inset(9% 5% 45% 5% round 18px); }
-  .cap-foto img { object-position: 50% 22%; }
+  .cap-foto { clip-path: inset(10.5% 5% 45% 5% round 18px); }
+  .cap-foto img { width: max(100vw, 66.7svh, 387px); aspect-ratio: 2 / 3; }
   .cap-texto { top: auto; bottom: 26px; right: var(--margem); width: auto; transform: none; gap: 11px; }
   .cap-texto h3 { font-size: clamp(64px, 20vw, 170px); }
   .linha-nome-mask { padding-right: 0.09em; margin-right: -0.09em; }
@@ -161,8 +164,8 @@
 .vitrine-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); gap: 4vw; align-items: end; padding: 0 var(--margem); }
 .vitrine h2 { font-size: clamp(58px, 10.6vw, 196px); letter-spacing: -0.055em; line-height: 0.9; margin-left: -0.04em; }
 .vitrine-topo p { max-width: 36ch; margin-top: 26px; font-size: 17px; }
-.vitrine-foto { position: relative; aspect-ratio: 16 / 9.4; overflow: hidden; border-radius: var(--raio); }
-.vitrine-foto picture, .vitrine-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.vitrine-foto { position: relative; aspect-ratio: 1600 / 940; overflow: hidden; border-radius: var(--raio); }
+.vitrine-foto picture, .vitrine-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vitrine-foto .chip { position: absolute; right: 14px; bottom: 14px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: clamp(36px, 7svh, 72px) var(--margem) 26px; }
 .filtro { display: flex; flex-wrap: wrap; gap: 6px; }

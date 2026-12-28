@@ -365,7 +365,7 @@ def ambar(raio, loc, sem, absor=(0.55, 2.6, 9.5), achat=(1, 0.85, 0.8), bolhas=2
 
 
 # ---------- madeira ----------
-def tronco(raio, comp, loc, rot, sem=0, cor=((0.085, 0.032, 0.014), (0.36, 0.185, 0.085))):
+def tronco(raio, comp, loc, rot, sem=0, cor=((0.105, 0.036, 0.014), (0.50, 0.275, 0.130))):
     m, nt, out = material("topo")
     tc = _no(nt, "ShaderNodeTexCoord")
     ns = _no(nt, "ShaderNodeTexNoise", Scale=1.5 / raio, Detail=4, Roughness=0.5)
@@ -382,15 +382,23 @@ def tronco(raio, comp, loc, rot, sem=0, cor=((0.085, 0.032, 0.014), (0.36, 0.185
     nt.links.new(ln.outputs["Value"], ad.inputs[2])
     mu = _no(nt, "ShaderNodeMath", _operation="MULTIPLY")
     mu.inputs[1].default_value = 30 / raio
-    nt.links.new(ad.outputs[0], mu.inputs[0])
+    cx = _no(nt, "ShaderNodeCombineXYZ")
+    nt.links.new(ad.outputs[0], cx.inputs[0])
+    irr = _no(nt, "ShaderNodeTexNoise", Scale=5.5 / raio, Detail=3, Roughness=0.7)
+    nt.links.new(cx.outputs[0], irr.inputs["Vector"])
+    ad2 = _no(nt, "ShaderNodeMath", _operation="MULTIPLY_ADD")
+    ad2.inputs[1].default_value = 0.30 * raio
+    nt.links.new(irr.outputs[0], ad2.inputs[0])
+    nt.links.new(ad.outputs[0], ad2.inputs[2])
+    nt.links.new(ad2.outputs[0], mu.inputs[0])
     fr = _no(nt, "ShaderNodeMath", _operation="FRACT")
     nt.links.new(mu.outputs[0], fr.inputs[0])
     rp = _no(nt, "ShaderNodeValToRGB")
     e = rp.color_ramp.elements
     e[0].position, e[0].color = 0.0, (*cor[1], 1)
     e[1].position, e[1].color = 1.0, (*cor[0], 1)
-    x = e.new(0.62)
-    x.color = (*[(a + b_) / 2 for a, b_ in zip(*cor)], 1)
+    x = e.new(0.70)
+    x.color = (*[a * 0.22 + b_ * 0.78 for a, b_ in zip(*cor)], 1)
     nt.links.new(fr.outputs[0], rp.inputs[0])
     # poros e variação larga
     fino = _no(nt, "ShaderNodeTexNoise", Scale=60 / raio, Detail=3)
@@ -404,8 +412,19 @@ def tronco(raio, comp, loc, rot, sem=0, cor=((0.085, 0.032, 0.014), (0.36, 0.185
     mx = _no(nt, "ShaderNodeMixRGB", _blend_type="MULTIPLY", Fac=0.8)
     nt.links.new(rp.outputs[0], mx.inputs[1])
     nt.links.new(r2.outputs[0], mx.inputs[2])
-    p = _no(nt, "ShaderNodeBsdfPrincipled", Roughness=0.62)
-    nt.links.new(mx.outputs[0], p.inputs["Base Color"])
+    # cerne mais escuro que o alburno
+    cr = _no(nt, "ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].position, cr.color_ramp.elements[0].color = 0.30, (0.62, 0.44, 0.36, 1)
+    cr.color_ramp.elements[1].position, cr.color_ramp.elements[1].color = 0.62, (1, 1, 1, 1)
+    esc = _no(nt, "ShaderNodeMath", _operation="MULTIPLY")
+    esc.inputs[1].default_value = 0.8 / raio
+    nt.links.new(ad.outputs[0], esc.inputs[0])
+    nt.links.new(esc.outputs[0], cr.inputs[0])
+    m2 = _no(nt, "ShaderNodeMixRGB", _blend_type="MULTIPLY", Fac=1.0)
+    nt.links.new(mx.outputs[0], m2.inputs[1])
+    nt.links.new(cr.outputs[0], m2.inputs[2])
+    p = _no(nt, "ShaderNodeBsdfPrincipled", Roughness=0.55)
+    nt.links.new(m2.outputs[0], p.inputs["Base Color"])
     so = _no(nt, "ShaderNodeMath", _operation="MULTIPLY_ADD")
     so.inputs[1].default_value = 0.28
     nt.links.new(fr.outputs[0], so.inputs[0])
@@ -478,14 +497,14 @@ def mat_polpa(cor=(1.0, 0.33, 0.03)):
     v = _no(nt, "ShaderNodeTexVoronoi", Scale=13, _feature="SMOOTH_F1")
     v.inputs["Smoothness"].default_value = 0.35
     gr = _no(nt, "ShaderNodeUVMap")
-    mp = _no(nt, "ShaderNodeMapping", Scale=(0.50, 2.0, 1))
+    mp = _no(nt, "ShaderNodeMapping", Scale=(0.27, 0.80, 1))
     nt.links.new(gr.outputs[0], mp.inputs[0])
     nt.links.new(mp.outputs[0], v.inputs["Vector"])
-    bp = _no(nt, "ShaderNodeBump", Strength=0.75, Distance=0.03, _invert=True)
+    bp = _no(nt, "ShaderNodeBump", Strength=1.0, Distance=0.05, _invert=True)
     nt.links.new(v.outputs["Distance"], bp.inputs["Height"])
     r = _no(nt, "ShaderNodeValToRGB")
-    r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = 0.05, (*cor, 1)
-    r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = 0.75, (1.0, 0.62, 0.20, 1)
+    r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = 0.10, (1.0, 0.42, 0.05, 1)
+    r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = 0.62, (0.82, 0.17, 0.012, 1)
     nt.links.new(v.outputs["Distance"], r.inputs[0])
     p = _no(nt, "ShaderNodeBsdfPrincipled", Roughness=0.12)
     p.inputs["Coat Weight"].default_value = 0.6

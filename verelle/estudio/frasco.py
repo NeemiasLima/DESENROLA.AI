@@ -64,7 +64,40 @@ def mat_principled(nome, cor, rough=0.5, metal=0.0, **kw):
     return m
 
 
+def mat_madeira():
+    m = mat_principled("madeira", (0.16, 0.07, 0.03), 0.42)
+    nt = m.node_tree
+    p = nt.nodes[m["p"]]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.3, 9, 9)
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value, n.inputs["Distortion"].default_value = 2.4, 9, 0.7
+    r = nt.nodes.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = 0.34, (0.055, 0.021, 0.009, 1)
+    r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = 0.68, (0.36, 0.17, 0.075, 1)
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.25, 0.004
+    nt.links.new(tc.outputs["Object"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], n.inputs["Vector"])
+    nt.links.new(n.outputs[0], r.inputs[0])
+    nt.links.new(r.outputs[0], p.inputs["Base Color"])
+    nt.links.new(n.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], p.inputs["Normal"])
+    p.inputs["Coat Weight"].default_value, p.inputs["Coat Roughness"].default_value = 0.35, 0.25
+    return m
+
+
 def mat_metal(nome):
+    if nome == "madeira":
+        return mat_madeira()
+    if nome == "perola":
+        m = mat_principled("perola", (0.90, 0.80, 0.75), 0.20, 0, Coat_Weight=1.0, Coat_Roughness=0.05)
+        p = m.node_tree.nodes[m["p"]]
+        p.inputs["Subsurface Weight"].default_value = 0.25
+        p.inputs["Subsurface Radius"].default_value = (0.06, 0.03, 0.03)
+        p.inputs["Thin Film Thickness"].default_value, p.inputs["Thin Film IOR"].default_value = 420, 1.45
+        return m
     cor, r = METAIS[nome]
     m = mat_principled("metal-" + nome, cor, r, 0.0 if nome == "preto" else 1.0)
     nt = m.node_tree
@@ -282,7 +315,7 @@ def frasco(id, pai=True, realtime=False):
 
     ouro = mat_metal(a["metal"])
     tampa = mat_metal(a["tampa"])
-    t = m["tampa"]
+    t = {**m["tampa"], **a.get("tampaForma", {})}
     y = h if not disco else math.sqrt(m["raio"] ** 2 - 0.13 ** 2)
     if not realtime:
         cilindro("bomba", 0.07, 0.20, y - 0.21, ouro)
@@ -294,6 +327,28 @@ def frasco(id, pai=True, realtime=False):
         cilindro("aro", 0.17, 0.05, y, ouro)
         caixa("filete", t["w"], 0.03, t["d"], y + 0.05, ouro, 0.006)
         caixa("tampa", t["w"], t["h"], t["d"], y + 0.088, tampa, 0.022, 5)
+    elif t["tipo"] == "canelada":
+        cilindro("aro", 0.17, 0.05, y, ouro)
+        cilindro("filete", t["w"] * 1.03, 0.03, y + 0.05, ouro, bis=0.005)
+        bm = bmesh.new()
+        N, K = 30, 8
+        def anel(z, k):
+            vs = []
+            for i in range(N * K):
+                a_ = 2 * math.pi * i / (N * K)
+                r_ = t["w"] * k * (1 - 0.052 * abs(math.sin(a_ * N / 2)) ** 0.7)
+                vs.append(bm.verts.new((r_ * math.cos(a_), r_ * math.sin(a_), z)))
+            return vs
+        z0 = y + 0.088
+        an = [anel(z0, 1), anel(z0 + t["h"] - 0.018, 1), anel(z0 + t["h"] - 0.004, 0.975), anel(z0 + t["h"], 0.93)]
+        for p_, q_ in zip(an, an[1:]):
+            for i in range(N * K):
+                bm.faces.new((p_[i], p_[(i + 1) % (N * K)], q_[(i + 1) % (N * K)], q_[i]))
+        bm.faces.new(an[-1])
+        bm.faces.new(an[0][::-1])
+        ob = objeto("tampa", bm, tampa)
+        for p in ob.data.polygons:
+            p.use_smooth = len(p.vertices) == 4
     elif t["tipo"] == "esfera":
         cilindro("gola", 0.165, 0.07, y - 0.012, ouro, bis=0.012)
         cilindro("aro", 0.12, 0.06, y + 0.055, ouro)
@@ -324,7 +379,7 @@ def frasco(id, pai=True, realtime=False):
                     o.rotation_euler.z = math.pi / 8
 
     # rótulo
-    r = m["rotulo"]
+    r = {**m["rotulo"], **a.get("rotuloForma", {})}
     papel = mat_papel(hexlin(a["rotulo"]))
     foil = mat_principled("foil", hexlin(a["foil"]), 0.24, 1.0)
     esp = 0.006
@@ -349,9 +404,12 @@ def frasco(id, pai=True, realtime=False):
     ev = H * (0.20 if r["tipo"] == "ret" and H > L else 0.24)
     res = 2 if realtime else 4
     yv = Y + H * 0.16
-    poli_plano("foil", V_MARCA, ev, -ev * 0.4575, yv, z, foil, 0.003)
-    texto("foil", "VÉRÉLLE", "cormorant-500.ttf", 0.1, 0, Y - H * 0.03, z, foil, 1.28, 0.0025, L * 0.70, res)
-    texto("foil", a["nome"], "cormorant-500i.ttf", L * 0.092, 0, Y - H * 0.03 - L * 0.17, z, foil, 1.0, 0.0018, None, res)
+    faixa = L / H > 2  # rótulo deitado: só o nome, em uma faixa
+    if not faixa:
+        poli_plano("foil", V_MARCA, ev, -ev * 0.4575, yv, z, foil, 0.003)
+    ym = Y + H * 0.13 if faixa else Y - H * 0.03
+    texto("foil", "VÉRÉLLE", "cormorant-500.ttf", 0.1, 0, ym, z, foil, 1.28, 0.0025, L * (0.62 if faixa else 0.70), res)
+    texto("foil", a["nome"], "cormorant-500i.ttf", H * 0.24 if faixa else max(L * 0.092, 0.046), 0, Y - H * 0.27 if faixa else ym - max(L * 0.17, 0.075), z, foil, 1.0, 0.0018, None, res)
 
     novos = [o for o in bpy.data.objects if o not in antes]
     raiz = bpy.data.objects.new(id, None)

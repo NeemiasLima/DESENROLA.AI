@@ -2,11 +2,23 @@ import { Color, Vector3, Vector4, type Texture } from "three";
 import frascos from "../dados/frascos.json";
 import type { PerfumeId } from "../dados/catalogo";
 
-export type Molde = (typeof frascos.moldes)[keyof typeof frascos.moldes] & { raio?: number; raioCavidade?: number };
+interface Medidas { w: number; h: number; d?: number; y?: number }
+export interface Molde {
+  forma: string; corpo: number[]; externo: number[][]; cavidade: number[][]; bisel: number; nivel: number;
+  raio?: number; raioCavidade?: number; tampa: Medidas; rotulo: Medidas & { y: number };
+}
+interface Acabamento {
+  molde: string; nome: string; liquido: number[]; vidro: number[]; metal: string; tampa: string; rotulo: string; foil: string; luz: string;
+  tampaForma?: Partial<Medidas>; rotuloForma?: Partial<Medidas>;
+}
 export type Clima = "ambar" | "azul" | "rosa" | "aurora" | "violeta";
 
-export const acabamento = (id: PerfumeId) => frascos.acabamentos[id];
-export const molde = (id: PerfumeId): Molde => frascos.moldes[frascos.acabamentos[id].molde as keyof typeof frascos.moldes] as Molde;
+export const acabamento = (id: PerfumeId): Acabamento => frascos.acabamentos[id];
+/** Molde da coleção com a tampa e o rótulo próprios do perfume. */
+export function molde(id: PerfumeId): Molde {
+  const a = acabamento(id), m = frascos.moldes[a.molde as keyof typeof frascos.moldes] as Molde;
+  return { ...m, tampa: { ...m.tampa, ...a.tampaForma }, rotulo: { ...m.rotulo, ...a.rotuloForma } };
+}
 
 /** Cores em linear; as mesmas famílias de luz usadas nos renders da campanha. */
 interface Luz { halo: number[]; borda: number[]; a: number[]; b: number[]; forca: number }

@@ -11,13 +11,15 @@ const METAIS: Record<string, { cor: [number, number, number]; metal: number; rou
   ouro: { cor: [0.93, 0.64, 0.32], metal: 1, rough: 0.2 },
   rose: { cor: [0.86, 0.5, 0.38], metal: 1, rough: 0.2 },
   preto: { cor: [0.012, 0.012, 0.014], metal: 0, rough: 0.16 },
+  madeira: { cor: [0.30, 0.135, 0.055], metal: 0, rough: 0.46 },
+  perola: { cor: [0.88, 0.78, 0.73], metal: 0, rough: 0.2 },
 };
 
 const loader = new GLTFLoader();
 const cache = new Map<PerfumeId, Promise<Map<string, BufferGeometry>>>();
 
 /** Algumas hospedagens não entregam .glb a visitantes: a segunda via é o mesmo arquivo em base64. */
-async function baixar(id: PerfumeId): Promise<ArrayBuffer> {
+async function baixar(id: string): Promise<ArrayBuffer> {
   const base = `${import.meta.env.BASE_URL}modelos/${id}`;
   try {
     const r = await fetch(`${base}.glb`);
@@ -28,6 +30,15 @@ async function baixar(id: PerfumeId): Promise<ArrayBuffer> {
   if (!r.ok) throw new Error(`Modelo indisponível: ${id}`);
   const { glb } = (await r.json()) as { glb: string };
   return Uint8Array.from(atob(glb), (c) => c.charCodeAt(0)).buffer;
+}
+
+/** Malha única de um GLB avulso (a pétala do hero). */
+export async function carregarMalha(id: string): Promise<BufferGeometry> {
+  const g = await loader.parseAsync(await baixar(id), "");
+  let geo: BufferGeometry | null = null;
+  g.scene.traverse((o) => { if (o instanceof Mesh) geo = o.geometry as BufferGeometry; });
+  if (!geo) throw new Error(`GLB vazio: ${id}`);
+  return geo;
 }
 
 /** Baixa o GLB modelado no estúdio e devolve as malhas por nome. */
@@ -57,6 +68,24 @@ function escovar(m: MeshPhysicalMaterial) {
       { float e=(vObj.x+vObj.z*1.37)*430.; float a=1.-smoothstep(.3,1.1,fwidth(e));
         float r=r1(e)+.5*r1(e*2.7)-.75;
         normal=normalize(normal+vec3(r*.055*a,0.,0.)); }`);
+  };
+}
+
+/** Veio de madeira: ruído esticado na horizontal, dentro da cor. */
+function veios(m: MeshPhysicalMaterial) {
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj=position;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec3 vObj;
+      float h3(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+      float n3(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
+        return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+      { vec3 q=vObj*vec3(3.,26.,24.); q.y+=1.6*n3(vObj*vec3(3.,5.,5.));
+        float v=.55*n3(q)+.28*n3(q*2.3+4.)+.17*n3(q*vec3(3.,6.,6.));
+        diffuseColor.rgb*=mix(vec3(.16,.13,.12),vec3(1.7,1.75,1.8),smoothstep(.30,.72,v)); }`);
   };
 }
 
@@ -111,6 +140,8 @@ export class Frasco {
         clearcoat: nome === "preto" ? 1 : 0, clearcoatRoughness: 0.05, envMap: ambiente, envMapIntensity: 1.15,
       });
       if (x.metal) escovar(m);
+      if (nome === "madeira") { m.clearcoat = 0.35; m.clearcoatRoughness = 0.3; m.envMapIntensity = 1.7; veios(m); }
+      if (nome === "perola") { m.clearcoat = 1; m.iridescence = 0.8; m.iridescenceIOR = 1.45; m.envMapIntensity = 1.6; }
       return m;
     };
     const mats: Record<string, MeshStandardMaterial | ShaderMaterial> = {

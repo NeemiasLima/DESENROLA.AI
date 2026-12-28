@@ -45,7 +45,7 @@ export function Vitrine() {
           <h2 id="t-perfumes">Perfumaria</h2>
           <p>Oito perfumes, quatro frascos. Escolha pela coleção ou pela família e gire cada um em 3D.</p>
         </div>
-        <div className="vitrine-foto"><Imagem nome="rosee-daube" alt="" largura={960} altura={1200} sizes="(max-width: 860px) 90vw, 44vw" /><span className="chip">{lista.length} {lista.length === 1 ? "perfume" : "perfumes"}</span></div>
+        <div className="vitrine-foto"><Imagem nome="linha" alt="Os quatro frascos da VÉRÉLLE lado a lado: coluna, disco, bloco e gema" largura={1600} altura={940} sizes="(max-width: 860px) 90vw, 44vw" /><span className="chip">{lista.length} {lista.length === 1 ? "perfume" : "perfumes"}</span></div>
       </div>
       <div className="filtros">
         {grupo("Coleção", colecao, colecoes, (v) => filtrar({ colecao: v }))}

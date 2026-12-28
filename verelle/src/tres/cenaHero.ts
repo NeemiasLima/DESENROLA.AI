@@ -1,7 +1,8 @@
 import { Vector3 } from "three";
 import type { PerfumeId } from "../dados/catalogo";
 import { Estudio } from "./estudio";
-import { carregar, Frasco } from "./frasco";
+import { carregar, carregarMalha, Frasco } from "./frasco";
+import { Petalas } from "./petalas";
 
 /** Tudo o que o scroll anima. `tomba` inclina o frasco; `foco` desfoca o jardim quando a câmera chega perto. */
 export interface Plano { cx: number; cy: number; cz: number; ax: number; ay: number; giro: number; tomba: number; luz: number; cena: number; foco: number }
@@ -32,6 +33,7 @@ export class CenaHero {
   readonly plano: Plano;
   private est: Estudio;
   private frasco: Frasco | null = null;
+  private petalas: Petalas | null = null;
   private ponteiro = { x: 0, y: 0, sx: 0, sy: 0 };
   private raf = 0;
   private antes = 0;
@@ -56,9 +58,14 @@ export class CenaHero {
 
   async preparar() {
     const { clientWidth: w, clientHeight: h } = this.canvas;
-    const [geos] = await Promise.all([carregar(this.id), this.jardim(w / h)]);
+    // sem as pétalas o hero continua de pé
+    const [geos, petala] = await Promise.all([carregar(this.id), carregarMalha("petala").catch(() => null), this.jardim(w / h)]);
     this.frasco = new Frasco(this.id, geos, this.est.luz, this.est.ambiente("ambar"), this.est.q.rebotes, this.est.q.amostras);
     this.est.cena.add(this.frasco.grupo);
+    if (petala) {
+      this.petalas = new Petalas(petala, this.est.ambiente("rosa"), this.est.q.poeira > 100 ? 30 : 14, w / h < 1);
+      this.est.cena.add(this.petalas.malha);
+    }
     this.posicionar(0, 0);
     await this.est.renderer.compileAsync(this.est.cena, this.est.camera);
     this.est.desenhar(0);
@@ -85,6 +92,11 @@ export class CenaHero {
       g.rotation.z = p.tomba + Math.sin(t * 0.55) * 0.022 * solto;
       g.position.y = this.frasco.base + Math.sin(t * 0.7) * 0.030 * solto;
       this.frasco.passo(dt);
+    }
+    if (this.petalas) {
+      // no close elas atrapalhariam o texto: ficam só no plano aberto
+      this.petalas.malha.visible = p.cz > 4.2;
+      this.petalas.passo(t, dt, 1 - longe);
     }
     luz.uVarredura.value = p.luz + Math.sin(t * 0.21) * 0.05 - m.sx * 0.10;
     luz.uHaloForca.value = p.cena;
@@ -116,5 +128,5 @@ export class CenaHero {
     else cancelAnimationFrame(this.raf);
   }
 
-  descartar() { this.ligar(false); this.frasco?.descartar(); this.est.descartar(); }
+  descartar() { this.ligar(false); this.frasco?.descartar(); this.petalas?.descartar(); this.est.descartar(); }
 }
