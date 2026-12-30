@@ -5,7 +5,7 @@ import { setUI, useUI } from '../lib/store'
 import { Logo } from './Logo'
 
 /** seção do documento → item do menu */
-const SPOTS: [string, string][] = [['inicio', 'inicio'], ['equipe', 'inicio'], ['equipamentos', 'equipamentos'], ['logistica', 'equipamentos'], ['engenharia', 'engenharia'], ['servicos', 'servicos'], ['projetos', 'projetos'], ['aurix', 'aurix'], ['encerramento', 'aurix'], ['contato', 'contato']]
+const SPOTS: [string, string][] = [['inicio', 'inicio'], ['equipe', 'inicio'], ['equipamentos', 'equipamentos'], ['logistica', 'equipamentos'], ['engenharia', 'engenharia'], ['servicos', 'servicos'], ['projetos', 'projetos'], ['aurix', 'aurix'], ['encerramento', 'aurix'], ['contato', 'contato'], ['publikkar', 'contato']]
 
 export function Nav() {
   const section = useUI((u) => u.section)

@@ -11,6 +11,14 @@ npm run preview
 
 Parâmetros de URL: `?q=high|medium|low` fixa a qualidade gráfica; `?nogl` força a versão sem WebGL.
 
+## Colocar no ar (Netlify)
+
+1. **Add new site → Import an existing project → GitHub** e escolha este repositório.
+2. Em **Branch to deploy**, a branch onde está a pasta `aurix`. Em **Base directory**, `aurix`.
+3. **Deploy**. O comando, a pasta publicada e o cache vêm de `netlify.toml`.
+
+A imagem de prévia (`public/compartilhar.jpg`, gerada por `scripts/share.mjs`) usa o endereço que a Netlify informa no build. Em outra hospedagem, defina `SITE_URL=https://seu-dominio` antes de `npm run build`.
+
 ## Estrutura
 
 | Pasta | Conteúdo |

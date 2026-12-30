@@ -43,3 +43,11 @@ export const PILLARS = [
 ] as const
 
 export const REGION = ['Porto Real', 'Resende', 'Itatiaia', 'Volta Redonda', 'Sul Fluminense']
+
+/** Quem fez o site. Mesmos dados públicos usados no rodapé do Pulso Sports. */
+export const PUBLIKKAR = {
+  nome: 'Agência Publikkar',
+  site: 'https://agenciapublikkar.com.br/',
+  whatsapp: { rotulo: '(24) 98804-5722', url: `https://wa.me/5524988045722?text=${encodeURIComponent('Olá! Vi o site da AURIX e quero conversar sobre um site para a minha empresa.')}` },
+  instagram: 'https://www.instagram.com/agencia.publikkar/',
+} as const

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { hoist, Lines, Pinned, useReveal, wipe } from '../ui/Pinned'
 import { BeamSection, FloorPlan } from '../ui/drawings'
 import { Logo } from '../ui/Logo'
-import { NAV, PILLARS, PROJECTS, REGION, SERVICES } from '../data/content'
+import { NAV, PILLARS, PROJECTS, PUBLIKKAR, REGION, SERVICES } from '../data/content'
 import { goTo, gsap } from '../lib/scroll'
 import { hasWebGL } from '../lib/quality'
 import { live, setUI, useUI } from '../lib/store'
@@ -105,6 +105,25 @@ export function About() {
   )
 }
 
+/** A demonstração termina aqui: quem fala agora é a agência, e estes contatos são reais. */
+function MadeBy() {
+  const ref = useReveal<HTMLElement>()
+  return (
+    <section id="publikkar" ref={ref} className="made" aria-labelledby="mb-t">
+      <img src="marca/publikkar.webp" alt="" width={500} height={500} loading="lazy" />
+      <div>
+        <h2 id="mb-t" className="plate" data-lines><Lines of={['Quer um site assim', 'para a sua empresa?']} /></h2>
+        <p>A AURIX não existe, mas este site sim. Ele foi criado pela {PUBLIKKAR.nome}, de Resende, no Rio de Janeiro.</p>
+        <div className="made-go">
+          <a className="btn" href={PUBLIKKAR.whatsapp.url} target="_blank" rel="noreferrer">Conversar no WhatsApp</a>
+          <a className="lnk" href={PUBLIKKAR.site} target="_blank" rel="noreferrer">Conhecer a agência</a>
+          <a className="lnk" href={PUBLIKKAR.instagram} target="_blank" rel="noreferrer">Ver no Instagram</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const KINDS = ['Industrial', 'Metálica', 'Comercial', 'Projeto', 'Infraestrutura']
 export function Finale() {
   const flat = useUI((u) => !!u.error) || !hasWebGL
@@ -141,10 +160,12 @@ export function Finale() {
           <p role="status" className="ct-s">{state}</p>
         </form>
       </section>
+      <MadeBy />
       <footer className="foot">
         <Logo className="foot-logo" />
         <nav aria-label="Rodapé">{NAV.map(([id, t]) => <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); goTo(id) }}>{t}</a>)}</nav>
-        <p>Marca fictícia criada para demonstração de portfólio. Projetos, região e contatos são conceituais.</p>
+        <a className="foot-by" href={PUBLIKKAR.site} target="_blank" rel="noreferrer"><img src="marca/publikkar.webp" alt="" width={500} height={500} loading="lazy" /><span>Site criado pela<b>{PUBLIKKAR.nome}</b></span></a>
+        <p>A AURIX é uma marca fictícia, criada para demonstração de portfólio. Projetos e região são conceituais.</p>
       </footer>
     </>
   )
