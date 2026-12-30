@@ -1,42 +1,45 @@
 import { useEffect, useRef, useState } from 'react'
-import { Pinned, useReveal } from '../ui/Pinned'
+import { hoist, Lines, Pinned, useReveal, wipe } from '../ui/Pinned'
 import { BeamSection, FloorPlan } from '../ui/drawings'
-import { Logo, MarkX } from '../ui/Logo'
+import { Logo } from '../ui/Logo'
 import { NAV, PILLARS, PROJECTS, REGION, SERVICES } from '../data/content'
 import { goTo, gsap } from '../lib/scroll'
 import { hasWebGL } from '../lib/quality'
-import { live, useUI } from '../lib/store'
+import { live, setUI, useUI } from '../lib/store'
 
 const Img = ({ n, alt, w = 1600, h = 900 }: { n: string; alt: string; w?: number; h?: number }) => <img src={`renders/${n}.webp`} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+
+/** Leva ao resumo de obra com o tipo já marcado. */
+const Ask = ({ k, t }: { k: string; t: string }) => <a className="lnk" href="#contato" onClick={(e) => { e.preventDefault(); setUI({ kind: k }); goTo('contato') }}>{t}</a>
 
 export function Services() {
   const ref = useReveal<HTMLElement>()
   const [a, b, c, d, e] = SERVICES
   return (
     <section id="servicos" ref={ref} className="services" tabIndex={-1} aria-labelledby="sv-t">
-      <h2 id="sv-t" className="sv-title" data-rise>Cinco frentes.<br />Um só canteiro.</h2>
+      <h2 id="sv-t" className="sv-title plate" data-lines><Lines of={['Cinco frentes.', 'Um só canteiro.']} /></h2>
       <article className="sv sv1">
         <figure data-mask><Img n="svc-industrial" alt="Interior de galpão industrial com ponte rolante" /></figure>
-        <div data-rise><span className="sv-n">{a.n}</span><h3>{a.t}</h3><p>{a.d}</p></div>
+        <h3>{a.t}</h3><p>{a.d}</p><Ask k={a.k} t="Descrever um galpão" />
       </article>
       <article className="sv sv2">
-        <div className="sv2-t" data-rise><span className="sv-n">{b.n}</span><h3>{b.t}</h3><p>{b.d}</p></div>
         <div className="sv2-d" data-draw><BeamSection /></div>
+        <div className="sv2-t"><h3>{b.t}</h3><p>{b.d}</p><Ask k={b.k} t="Descrever uma estrutura" /></div>
         <figure data-mask><Img n="svc-metal" alt="Ligação parafusada entre viga laranja e pilar de aço" w={900} h={1200} /></figure>
       </article>
       <article className="sv sv3">
         <figure><div data-drift><Img n="svc-comercial" alt="Torre corporativa iluminada na hora azul" /></div></figure>
-        <h3>{c.t}</h3>
-        <p><span className="sv-n">{c.n}</span>{c.d}</p>
+        <h3 className="plate" data-lines><Lines of={['Edifícios', 'comerciais']} /></h3>
+        <div><p>{c.d}</p><Ask k={c.k} t="Descrever um edifício" /></div>
       </article>
       <article className="sv sv4">
-        <div data-rise><span className="sv-n">{d.n}</span><h3>{d.t}</h3><p>{d.d}</p></div>
-        <div className="sv4-d" data-draw><FloorPlan /></div>
         <figure data-mask><Img n="svc-projeto" alt="Engenheira conferindo o projeto no tablet, na laje em construção" /></figure>
+        <div className="sv4-d" data-draw><FloorPlan /></div>
+        <div className="sv4-t"><h3>{d.t}</h3><p>{d.d}</p><Ask k={d.k} t="Descrever um projeto" /></div>
       </article>
       <article className="sv sv5">
+        <div className="sv5-t"><h3>{e.t}</h3><p>{e.d}</p><Ask k={e.k} t="Descrever uma obra de infraestrutura" /></div>
         <figure><div data-drift><Img n="svc-infra" alt="Viaduto de concreto sobre rio, em perspectiva" w={2000} h={860} /></div></figure>
-        <div data-rise><span className="sv-n">{e.n}</span><h3>{e.t}</h3><p>{e.d}</p></div>
       </article>
     </section>
   )
@@ -53,46 +56,51 @@ export function ProjectsSection() {
   }, [])
   return (
     <Pinned id="projetos" k="projects" length={5} label="Projetos conceituais" className="projects"
-      bg={flat && PROJECTS.map((p, i) => <img key={p.k} className={`still pj-s${i}`} src={`renders/svc-${['industrial', 'comercial', 'structures', 'infra'][i]}.webp`} alt="" />)}
+      bg={flat && PROJECTS.map((p, i) => <img key={p.k} className={`still pj-s${i}${i ? '' : ' on'}`} src={`renders/svc-${['industrial', 'comercial', 'structures', 'infra'][i]}.webp`} alt="" />)}
       timeline={(tl, q) => {
         PROJECTS.forEach((_, i) => {
           const a = i / 4, b = (i + 1) / 4
           tl.set(q(`.pj${i}`), { autoAlpha: 1 }, i ? a : 0)
-          tl.fromTo(q(`.pj${i} h3 span`), { yPercent: 110 }, { yPercent: 0, duration: 0.035, ease: 'power3.out' }, a + (i ? 0.006 : 0.002))
-          tl.fromTo(q(`.pj${i} .pj-d`), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.025, ease: 'power2.out' }, a + 0.022)
+          hoist(tl, q(`.pj${i} .ln > span`), a + (i ? 0.012 : 0.004), null, 0.035)
+          wipe(tl, q(`.pj${i} .pj-d`), a + (i ? 0.03 : 0.016), null, 0.03)
           if (i < 3) {
             tl.set(q(`.pj${i}`), { autoAlpha: 0 }, b)
-            tl.fromTo(q(`.pj-wipe i:nth-child(${i + 1})`), { xPercent: 101 }, { xPercent: -101, duration: 0.05, ease: 'power2.inOut' }, b - 0.025)
+            // corte por uma aresta fina no ângulo da viga da marca
+            tl.fromTo(q(`.pj-wipe i:nth-child(${i + 1})`), { xPercent: 112 }, { xPercent: -112, duration: 0.05, ease: 'power2.inOut' }, b - 0.025)
           }
           if (flat && i) tl.fromTo(q(`.pj-s${i}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, a)
         })
       }}>
-      <p className="pj-tag">Conceitos de portfólio. Projetos demonstrativos, não executados.</p>
       {PROJECTS.map((p, i) => (
         <article key={p.k} className={`pj pj${i}`}>
-          <h3><b>AURIX</b><span>{p.k}</span></h3>
-          <div className="pj-d"><p className="pj-lead">{p.t}</p><p>{p.d}</p><ul>{p.meta.map((m) => <li key={m}>{m}</li>)}</ul></div>
+          <h3 className="plate"><Lines of={['AURIX', p.k]} /></h3>
+          <div className="pj-d">
+            <div><p className="pj-lead">{p.t}</p><p>{p.d}</p></div>
+            <dl>{p.meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
         </article>
       ))}
-      <ul className="pj-idx" ref={idx} aria-label="Projetos">{PROJECTS.map((p, i) => <li key={p.k} className={i ? '' : 'on'}><button type="button" onClick={() => goTo('projetos', (i + 0.35) / 4)}>{p.k}</button></li>)}</ul>
+      <p className="pj-tag">Estudos de portfólio, não executados</p>
+      <div className="pj-ctl">
+        <ul ref={idx} aria-label="Projetos">{PROJECTS.map((p, i) => <li key={p.k} className={i ? '' : 'on'}><button type="button" onClick={() => goTo('projetos', (i + 0.45) / 4)}>{p.k}</button></li>)}</ul>
+        {([['Projeto anterior', -1, 'M20 5L9 16l11 11'], ['Próximo projeto', 1, 'M12 5l11 11L12 27']] as const).map(([t, s, d]) => <button key={t} type="button" className="ctl" aria-label={t} onClick={() => goTo('projetos', (Math.min(3, Math.max(0, Math.min(3, Math.floor(live.projects * 4)) + s)) + 0.45) / 4)}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={d} /></svg></button>)}
+      </div>
       <div className="pj-wipe" aria-hidden="true"><i /><i /><i /></div>
     </Pinned>
   )
 }
 
 export function About() {
-  const ref = useReveal<HTMLElement>((q) => {
-    q('.ab-x .logo-accent, .ab-x .logo-base').forEach((n: Element, i: number) => gsap.fromTo(n, { x: i === 2 ? -30 : 30, y: -30, opacity: 0 }, { x: 0, y: 0, opacity: 1, scrollTrigger: { trigger: '.ab-x', start: 'top 85%', end: 'top 30%', scrub: 0.6 } }))
-  })
+  const ref = useReveal<HTMLElement>()
   return (
     <section id="aurix" ref={ref} className="about" tabIndex={-1} aria-labelledby="ab-t">
-      <MarkX className="ab-x" />
-      <h2 id="ab-t" data-rise>Construindo o que move o futuro.</h2>
-      <p className="ab-p" data-rise>A AURIX representa uma visão de engenharia orientada pela precisão, tecnologia e excelência construtiva. Uma marca criada para demonstrar como planejamento, conhecimento técnico e inovação podem transformar grandes ideias em estruturas extraordinárias.</p>
-      <ol className="pillars">
-        {PILLARS.map((p, i) => <li key={p.t} data-rise style={{ '--i': i } as React.CSSProperties}><h3>{p.t}</h3><p>{p.d}</p></li>)}
-      </ol>
-      <p className="ab-reg" data-rise><b>Onde a marca atua, no conceito</b>{REGION.map((r) => <span key={r}>{r}</span>)}</p>
+      <h2 id="ab-t" className="plate" data-lines><Lines of={['Uma construtora', 'erguida do zero.']} /></h2>
+      <p className="ab-p">A AURIX é uma marca fictícia, criada para mostrar como uma empresa de engenharia pode se apresentar: com a obra em primeiro plano. O terreno, a torre, as máquinas e a equipe desta página foram modelados em escala real e montados etapa por etapa.</p>
+      <figure data-mask><Img n="entrega" alt="Torre da AURIX concluída, com os pavimentos acesos" /></figure>
+      <dl className="pillars">
+        {PILLARS.map((p) => <div key={p.t}><dt>{p.t}</dt><dd>{p.d}</dd></div>)}
+      </dl>
+      <p className="ab-reg"><b>Região imaginada para a marca</b>{REGION.join(', ')}</p>
     </section>
   )
 }
@@ -100,36 +108,36 @@ export function About() {
 const KINDS = ['Industrial', 'Metálica', 'Comercial', 'Projeto', 'Infraestrutura']
 export function Finale() {
   const flat = useUI((u) => !!u.error) || !hasWebGL
-  const [kind, setKind] = useState(KINDS[0])
+  const kind = useUI((u) => u.kind)
   const [state, setState] = useState('')
   const form = useRef<HTMLFormElement>(null)
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const f = new FormData(form.current!)
-    const txt = `Briefing AURIX\nTipo de obra: ${kind}\nLocal: ${f.get('local') || 'a definir'}\nNome: ${f.get('nome')}\n\n${f.get('msg')}`
-    try { await navigator.clipboard.writeText(txt); setState('Briefing copiado. É só colar onde quiser.') } catch { setState('O navegador bloqueou a cópia. Selecione e copie o texto manualmente.') }
+    const txt = `Resumo de obra AURIX\nTipo de obra: ${kind}\nLocal: ${f.get('local') || 'a definir'}\nNome: ${f.get('nome')}\n\n${f.get('msg')}`
+    try { await navigator.clipboard.writeText(txt); setState('Resumo copiado. É só colar onde quiser.') } catch { setState('O navegador bloqueou a cópia. Selecione e copie o texto manualmente.') }
   }
   return (
     <>
       <Pinned id="encerramento" k="finale" length={1.7} label="Encerramento" className="finale" bg={flat && <img className="still on" src="renders/finale.webp" alt="" />}
         timeline={(tl, q) => {
-          tl.fromTo(q('.fn-a'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.3)
-          tl.fromTo(q('.fn-b'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.55)
+          hoist(tl, q('.fn-a .ln > span'), 0.28, null, 0.16)
+          hoist(tl, q('.fn-b .ln > span'), 0.56, null, 0.16)
         }}>
-        <h2><span className="fn-a">O futuro não se imagina.</span><span className="fn-b">Se constrói.</span></h2>
+        <h2 className="plate"><span className="fn-a"><Lines of={['O futuro não', 'se imagina.']} /></span><span className="fn-b"><Lines of={['Se constrói.']} /></span></h2>
       </Pinned>
       <section id="contato" className="contact" tabIndex={-1} aria-labelledby="ct-t">
         <div className="ct-l">
-          <h2 id="ct-t">Tem algo grande para erguer?</h2>
-          <p>Monte aqui o resumo da sua obra. Como a AURIX é uma marca fictícia de portfólio, nada é enviado: o botão copia o briefing para você usar onde quiser.</p>
+          <h2 id="ct-t" className="plate"><Lines of={['O que vamos', 'erguer?']} /></h2>
+          <p>Monte aqui o resumo da sua obra. Como a marca é fictícia, nada é enviado: o botão copia o texto para você usar onde quiser.</p>
           <p className="ct-loc">Porto Real, Rio de Janeiro, Brasil<small>Localização fictícia</small></p>
         </div>
         <form ref={form} onSubmit={submit}>
-          <fieldset><legend>Tipo de obra</legend><div className="chips">{KINDS.map((k) => <label key={k}><input type="radio" name="tipo" value={k} checked={kind === k} onChange={() => setKind(k)} /><span>{k}</span></label>)}</div></fieldset>
+          <fieldset><legend>Tipo de obra</legend><div className="kinds">{KINDS.map((k) => <label key={k}><input type="radio" name="tipo" value={k} checked={kind === k} onChange={() => setUI({ kind: k })} /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4" /><path className="hot" d="M4 4l16 16" /></svg>{k}</span></label>)}</div></fieldset>
           <label className="fl"><span>Seu nome</span><input name="nome" id="ct-nome" autoComplete="name" required /></label>
           <label className="fl"><span>Cidade ou região</span><input name="local" id="ct-local" placeholder="Ex.: Resende" /></label>
           <label className="fl"><span>O que precisa ser construído</span><textarea name="msg" id="ct-msg" rows={4} required /></label>
-          <button type="submit" className="btn">Copiar briefing</button>
+          <button type="submit" className="btn">Copiar resumo</button>
           <p role="status" className="ct-s">{state}</p>
         </form>
       </section>

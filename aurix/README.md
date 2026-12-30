@@ -42,6 +42,15 @@ A duração de cada capítulo da jornada é um número em `src/data/journey.ts`.
 
 Texturas de concreto, solo, asfalto, drywall e madeira são geradas por `scripts/build_textures.py`. HDRIs: Poly Haven (CC0), via `@pmndrs/assets`.
 
+## Linguagem visual
+
+- **Placa** (`.plate`): Archivo estreita em caixa-alta, para títulos. As quebras são escritas no texto com `<Lines of={[...]} />`; nenhuma linha de título começa em minúscula. **Texto** em peso regular. **Dados** em peso leve e estreito.
+- **Faixa de legenda** (`.sheet`): como o selo de uma prancha técnica, concentra etapa, descrição e altura da obra.
+- **Cota**: menu ativo, links secundários (`.lnk`) e medidas 3D (`cota()` em `parts/kit.ts`) usam a mesma linha com arremates.
+- **Chapa chanfrada** (`.btn`, `.nav-cta`): o corte de canto vem das letras U e R. O laranja cheio fica para a ação principal.
+- Movimento: `hoist` (título içado por trás de uma aresta) e `wipe` (dados descobertos na direção da leitura).
+- O menu some ao rolar para baixo e volta ao rolar para cima.
+
 ## Caminhão do prólogo
 
 `public/assets/vehicles/semi.glb` é um modelo próprio (cavalo mecânico europeu + carreta porta-contêiner 40' HC), sem marca de fabricante, gerado por código em `scripts/truck/`:

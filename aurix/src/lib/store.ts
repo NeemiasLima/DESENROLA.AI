@@ -14,8 +14,8 @@ export const live = {
 }
 export type ProgressKey = 'journey' | 'crew' | 'machines' | 'logistics' | 'node' | 'projects' | 'finale'
 
-interface UI { entered: boolean; siteReady: boolean; error: string | null; theme: 'dark' | 'light' | 'orange'; section: string; solid: boolean; plate: boolean }
-let ui: UI = { entered: false, siteReady: false, error: null, theme: 'dark', section: 'inicio', solid: false, plate: false }
+interface UI { entered: boolean; siteReady: boolean; error: string | null; section: string; bar: 'clear' | 'solid' | 'hidden'; kind: string }
+let ui: UI = { entered: false, siteReady: false, error: null, section: 'inicio', bar: 'clear', kind: 'Industrial' }
 const subs = new Set<() => void>()
 export function setUI(p: Partial<UI>) {
   const n = { ...ui, ...p }

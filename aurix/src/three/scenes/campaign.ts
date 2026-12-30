@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { hdri } from '../assets'
 import { Crane, Excavator, Loader } from '../parts/machines'
-import { Rig } from '../parts/rig'
+import { BOX, Rig } from '../parts/rig'
+import { cota } from '../parts/kit'
 import { quality } from '../../lib/quality'
 import { clamp, lerp, outCubic, seg, smooth, sseg, track } from '../../lib/math'
 import { fitFov, type Frame, type SceneModule } from '../scene'
@@ -89,6 +90,11 @@ export class Logistics extends Studio {
   private rig: Rig
   private lamps: (k: number) => void
   private rim = new THREE.DirectionalLight(0xffffff, 3)
+  /** medidas lidas do próprio modelo, desenhadas em torno dele no quadro de perfil */
+  private dims = [
+    cota(new THREE.Vector3(0, -0.75, -1.3), new THREE.Vector3(-15.21, -0.75, -1.3), '15,2 m', 0.62),
+    cota(new THREE.Vector3(BOX.x + BOX.L / 2, 4.55, -1.3), new THREE.Vector3(BOX.x - BOX.L / 2, 4.55, -1.3), '12,19 m', 0.62),
+  ]
   constructor(gl: THREE.WebGLRenderer) {
     super('studio', 0.4, 0)
     this.rig = new Rig(gl)
@@ -97,6 +103,8 @@ export class Logistics extends Studio {
     this.key.castShadow = false // sombra de contato já vem calculada com o modelo
     this.floor.visible = false
     this.scene.add(this.rig.root, this.rim, this.rim.target)
+    // vistas pelo lado -z: o texto é espelhado para continuar legível
+    this.dims.forEach((d) => { d.group.rotation.set(0, Math.PI, 0); this.rig.root.add(d.group) })
   }
   update({ p, time, aspect }: Frame) {
     const x = -9 * (1 - outCubic(seg(p, 0, 0.24))) + Math.sin(time * 0.5) * 0.002
@@ -107,6 +115,7 @@ export class Logistics extends Studio {
     this.key.position.set(9, 10, -14); this.key.target.position.set(-6, 1.5, 0); this.key.intensity = 2
     this.fill.position.set(14, 3, 2); this.fill.target.position.set(0, 1.5, 0); this.fill.intensity = 0.7
     this.rim.position.set(-16, 9, 12); this.rim.target.position.set(-4, 2, 0); this.rim.intensity = 2.6
+    this.dims.forEach((d, i) => d.set(sseg(p, 0.34 + i * 0.02, 0.41 + i * 0.02) * (1 - sseg(p, 0.5, 0.54))))
     const n = clamp((1.5 - aspect) / 1)
     const c = track(p, [
       [0, 17, 1.25, -1.6, 0, 2.05, lerp(2.3, 0, n), 24],

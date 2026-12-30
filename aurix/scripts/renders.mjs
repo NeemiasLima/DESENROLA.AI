@@ -1,7 +1,7 @@
 // Gera public/renders a partir das próprias cenas 3D (servidor de desenvolvimento em :5199).
 // node scripts/renders.mjs [filtro]
 import pw from '/opt/node22/lib/node_modules/playwright/index.js';import sharp from 'sharp';import fs from 'fs';
-const J=[['hero','prologue','hero:0'],['manifest','prologue','manifest:0.45'],['estrada','prologue','manifest:0.95'],['terreno','site','terreno:0.45'],['fundacao','site','fundacao:0.6'],['estrutura','site','estrutura:0.85'],['equipe','site','equipe:0.7'],['fachada','site','fachada:0.45'],['entrega','site','entrega:0.6'],['obra','site','obra:0.5'],['acabamento','site','acabamento:0.42'],['interior','site',1],['finale','site',3],
+const J=[['hero','prologue','hero:0'],['hero-m','prologue','hero:0',720,1280],['manifest','prologue','manifest:0.45'],['estrada','prologue','manifest:0.95'],['terreno','site','terreno:0.45'],['fundacao','site','fundacao:0.6'],['estrutura','site','estrutura:0.85'],['equipe','site','equipe:0.7'],['fachada','site','fachada:0.45'],['entrega','site','entrega:0.6'],['obra','site','obra:0.5'],['acabamento','site','acabamento:0.42'],['interior','site',1],['finale','site',3],
 ['crew','crew',0.5],['loader','machines',0.2,1600,900,1],['excavator','machines',0.5,1600,900,1],['crane','machines',0.92,1600,900,1],['truck','logistics',0.42,1600,900,1],['raft','node',0.4,1400,900,1],['joint','node',0.98,1400,900,1],
 ['svc-industrial','projects',0.215,2000,1000],['svc-comercial','projects',0.42],['svc-structures','projects',0.6],['svc-infra','projects',0.9,2000,1000],['svc-metal','node',0.985,900,1200,0,'#1b1d20'],['svc-projeto','site','equipe:0.9',2100,800]];
 const f=process.argv[2];const jobs=J.filter(j=>!f||new RegExp(f).test(j[0]));fs.mkdirSync('public/renders',{recursive:true});

@@ -41,10 +41,10 @@ export function BeamSection({ className = 'drawing' }: { className?: string }) {
     <svg viewBox="0 0 320 300" className={className} role="img" aria-label="Seção transversal cotada de um perfil I">
       <path d="M70 40H230V58H168Q160 58 160 66V214Q160 222 168 222H230V240H70V222H132Q140 222 140 214V66Q140 58 132 58H70Z" pathLength={1} className="strong hatch" />
       <path d="M150 18V262M40 140H262" pathLength={1} className="axis" />
-      <Dim x1={70} y1={274} x2={230} y2={274} label="bf" off={2} />
-      <Dim v x1={284} y1={40} x2={284} y2={240} label="d" />
-      <path d="M166 120H214L226 108" pathLength={1} className="dim-l" /><text x="230" y="106">tw</text>
-      <path d="M92 49V12H104" pathLength={1} className="dim-l" /><text x="108" y="16">tf</text>
+      <Dim x1={70} y1={274} x2={230} y2={274} label="Mesa" off={2} />
+      <Dim v x1={284} y1={40} x2={284} y2={240} label="Altura" />
+      <path d="M166 120H214L226 108" pathLength={1} className="dim-l" /><text x="230" y="106">Alma</text>
+      <path d="M92 49V12H104" pathLength={1} className="dim-l" /><text x="108" y="16">Aba</text>
     </svg>
   )
 }

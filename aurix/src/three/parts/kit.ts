@@ -255,3 +255,35 @@ export function treeParts(seed: number) {
   return { trunk: mergeGeometries(trunk)!, leaf }
 }
 export const leafMat = () => new THREE.MeshStandardMaterial({ map: texture('leaves'), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.85, vertexColors: true, color: 0xc4d2a0 })
+
+/** Linha de cota no espaço 3D: traço, arremates a 45° e medida. Cresce a partir do centro. */
+export function cota(a: THREE.Vector3, b: THREE.Vector3, label: string, size = 0.42, color = 0xf5f5f2, flip = false) {
+  const g = new THREE.Group()
+  const L = a.distanceTo(b)
+  const m = new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: true })
+  const hot = new THREE.MeshBasicMaterial({ color: 0xff5a1f, toneMapped: false, transparent: true })
+  const line = new THREE.Mesh(new THREE.BoxGeometry(L, 0.022, 0.005), m)
+  const ends = [-1, 1].map((k) => { const e = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.4, 0.006).rotateZ(-Math.PI / 4), hot); e.userData.k = k; return e })
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128
+  const x = c.getContext('2d')!
+  x.font = '500 92px "Archivo Variable", Arial, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label, 256, 68)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(size * 4, size), new THREE.MeshBasicMaterial({ map: t, color, transparent: true, depthWrite: false, toneMapped: false }))
+  tag.position.y = size * 0.72
+  g.add(line, ...ends, tag)
+  g.position.copy(a).lerp(b, 0.5)
+  const d = b.clone().sub(a).normalize()
+  g.rotation.z = Math.atan2(d.y, d.x)
+  if (flip) g.rotation.y = Math.PI
+  return {
+    group: g,
+    set(k: number) {
+      g.visible = k > 0.001
+      if (!g.visible) return
+      line.scale.x = Math.max(0.001, k)
+      ends.forEach((e) => { e.position.x = (e.userData.k as number) * (L / 2) * k })
+      const o = clamp((k - 0.55) / 0.45)
+      ;(tag.material as THREE.MeshBasicMaterial).opacity = o
+    },
+  }
+}

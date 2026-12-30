@@ -40,12 +40,14 @@ export function goTo(id: string, frac = 0) {
     done()
     return
   }
+  // chapa em diagonal: entra pela esquerda, cobre, sai pela direita
+  const poly = (a: number, b: number) => `polygon(${a}% 0%, ${b}% 0%, ${b - 22}% 100%, ${a - 22}% 100%)`
   gsap.timeline()
     .set(cur, { autoAlpha: 1 })
-    .fromTo(cur.children, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.42, ease: 'power3.inOut', stagger: 0.035 })
+    .fromTo(cur, { clipPath: poly(0, 0) }, { clipPath: poly(0, 122), duration: 0.42, ease: 'power3.inOut' })
     .add(() => { jumpTo(y); done() })
     .to({}, { duration: 0.25 })
-    .to(cur.children, { scaleY: 0, transformOrigin: '50% 0%', duration: 0.5, ease: 'power3.inOut', stagger: 0.035 })
+    .to(cur, { clipPath: poly(122, 122), duration: 0.48, ease: 'power3.inOut' })
     .set(cur, { autoAlpha: 0 })
 }
 if (import.meta.env.DEV) Object.assign(window, { __jump: jumpTo })

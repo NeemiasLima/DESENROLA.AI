@@ -43,10 +43,19 @@ export function Pinned({ id, k, length, label, bg, children, className = '', vie
   )
 }
 
-/** Entrada e saída padrão de um bloco de texto na linha do tempo. */
-export function show(tl: gsap.core.Timeline, target: gsap.TweenTarget, a: number, b: number | null, d = 0.012) {
-  tl.fromTo(target, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: d, ease: 'power2.out' }, a)
-  if (b !== null) tl.to(target, { autoAlpha: 0, y: -22, duration: d, ease: 'power2.in' }, b - d)
+/** Título: cada linha sobe de trás de uma aresta, como peça içada. Exige <Lines>. */
+export function hoist(tl: gsap.core.Timeline, target: Element[], a: number, b: number | null, d = 0.02) {
+  target.forEach((n, i) => tl.fromTo(n, { yPercent: 140 }, { yPercent: 0, duration: d, ease: 'power3.out', immediateRender: true }, a + i * d * 0.28))
+  if (b !== null) tl.to(target, { yPercent: -140, duration: d * 0.8, ease: 'power2.in' }, b - d * 0.8)
+}
+/** Texto corrido e dados: descobertos na direção da leitura, sem deslocar nem esmaecer. */
+export function wipe(tl: gsap.core.Timeline, target: gsap.TweenTarget, a: number, b: number | null, d = 0.016) {
+  tl.fromTo(target, { clipPath: 'inset(0% 100% -20% 0%)', visibility: 'hidden' }, { clipPath: 'inset(0% 0% -20% 0%)', visibility: 'visible', duration: d, ease: 'power2.inOut' }, a)
+  if (b !== null) tl.to(target, { clipPath: 'inset(0% 0% -20% 100%)', duration: d * 0.8, ease: 'power2.in' }, b - d * 0.8).set(target, { visibility: 'hidden' }, b)
+}
+/** Linhas de título com máscara própria. A quebra é decidida no texto, não pelo navegador. */
+export function Lines({ of }: { of: readonly string[] }) {
+  return <>{of.map((l) => <span key={l} className="ln"><span>{l}</span></span>)}</>
 }
 
 /** Revelação de conteúdo em fluxo normal. */
@@ -57,7 +66,7 @@ export function useReveal<T extends HTMLElement>(extra?: (q: gsap.utils.Selector
     const el = ref.current!
     const ctx = gsap.context((self) => {
       const q = self.selector!
-      q('[data-rise]').forEach((n: Element) => gsap.fromTo(n, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 88%', once: true } }))
+      q('[data-lines]').forEach((n: Element) => gsap.fromTo(n.querySelectorAll('.ln > span'), { yPercent: 140 }, { yPercent: 0, duration: 0.95, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 86%', once: true } }))
       q('[data-mask]').forEach((n: Element) => gsap.fromTo(n, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: n, start: 'top 82%', once: true } }))
       q('[data-drift]').forEach((n: Element) => gsap.fromTo(n, { yPercent: -7 }, { yPercent: 7, scrollTrigger: { trigger: n.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } }))
       q('[data-draw]').forEach((n: Element) => gsap.fromTo(n.querySelectorAll('[pathLength]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: 0.05, ease: 'power2.inOut', scrollTrigger: { trigger: n, start: 'top 78%', once: true } }))

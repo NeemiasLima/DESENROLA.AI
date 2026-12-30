@@ -15,30 +15,31 @@ export const FINISH = ['Vedação', 'Forro', 'Pintura', 'Piso', 'Iluminação', 
 
 /** Medidas lidas na geometria dos modelos 3D utilizados, não são ficha técnica comercial. */
 export const MACHINES = [
-  { id: 'loader', name: 'Pá-carregadeira', head: ['Heavy engineering.', 'Heavy performance.'], note: 'Carrega, ergue e despeja. Braços e caçamba movidos por cilindros que acompanham cada grau do movimento.', dims: [['Comprimento', '7,87 m'], ['Largura', '2,98 m'], ['Altura', '3,56 m']] },
-  { id: 'excavator', name: 'Escavadeira', head: ['Força que transforma', 'projetos.'], note: 'Lança, braço e caçamba trabalham em cadeia. É ela quem abre o terreno para tudo o que vem depois.', dims: [['Comprimento', '9,02 m'], ['Largura', '3,25 m'], ['Altura', '5,04 m']] },
-  { id: 'crane', name: 'Guindaste de torre', head: ['Alcance sobre', 'todo o canteiro.'], note: 'O carro corre pela lança, o cabo desce, a carga chega no eixo. Nenhum pavimento sobe sem ele.', dims: [['Lança', '51,4 m'], ['Altura', '49,8 m'], ['Base', '6,4 m']] },
+  { id: 'loader', name: 'Pá-carregadeira', head: ['Engenharia pesada.', 'Força sob medida.'], note: 'Carrega, ergue e despeja. Os cilindros acompanham os braços em cada grau do movimento.', dims: [['Comprimento', '7,87 m'], ['Largura', '2,98 m'], ['Altura', '3,56 m']] },
+  { id: 'excavator', name: 'Escavadeira', head: ['O terreno abre', 'com ela.'], note: 'Lança, braço e caçamba trabalham em cadeia. Sem essa vala, não há fundação.', dims: [['Comprimento', '9,02 m'], ['Largura', '3,25 m'], ['Altura', '5,04 m']] },
+  { id: 'crane', name: 'Guindaste de torre', head: ['Alcance sobre', 'todo o canteiro.'], note: 'O carro corre pela lança, o cabo desce e a carga chega ao eixo do pilar.', dims: [['Lança', '51,4 m'], ['Altura', '49,8 m'], ['Base', '6,4 m']] },
 ] as const
 
 export const SERVICES = [
-  { n: '01', t: 'Construção industrial', d: 'Galpões, plantas produtivas e centros logísticos pensados a partir do fluxo: ponte rolante, docas, pisos de alta carga e expansão prevista em projeto.' },
-  { n: '02', t: 'Estruturas metálicas', d: 'Do perfil laminado à ligação parafusada. Peças detalhadas em modelo, fabricadas fora do canteiro e montadas em sequência.' },
-  { n: '03', t: 'Edifícios comerciais', d: 'Torres e sedes corporativas em que estrutura, fachada e interior são coordenados como um só sistema.' },
-  { n: '04', t: 'Projetos e execução de engenharia', d: 'Concepção, compatibilização, planejamento e obra sob a mesma coordenação técnica.' },
-  { n: '05', t: 'Infraestrutura', d: 'Viadutos, acessos e obras de arte especiais que conectam cidades, indústrias e pessoas.' },
+  { k: 'Industrial', t: 'Construção industrial', d: 'Galpões, plantas produtivas e centros logísticos desenhados a partir do fluxo: ponte rolante, docas, piso de alta carga e ampliação prevista em projeto.' },
+  { k: 'Metálica', t: 'Estruturas metálicas', d: 'Do perfil laminado à ligação parafusada. As peças são detalhadas em modelo, fabricadas fora do canteiro e montadas em sequência.' },
+  { k: 'Comercial', t: 'Edifícios comerciais', d: 'Torres e sedes corporativas em que estrutura, fachada e interior são coordenados como um só sistema.' },
+  { k: 'Projeto', t: 'Projeto e execução', d: 'Concepção, compatibilização, planejamento e obra sob a mesma coordenação técnica.' },
+  { k: 'Infraestrutura', t: 'Infraestrutura', d: 'Viadutos, acessos e obras de arte especiais, com vãos, cargas e etapas de concretagem definidos antes da primeira fôrma.' },
 ] as const
 
 export const PROJECTS = [
-  { k: 'Industrial', t: 'Complexos industriais e instalações produtivas.', d: 'Dois galpões geminados com ponte rolante, iluminação zenital e circulação de carga separada da circulação de pessoas.', meta: ['Vão livre com ponte rolante', 'Luz natural pela cobertura'] },
-  { k: 'Business', t: 'Edifícios comerciais e corporativos.', d: 'Torre de escritórios sobre embasamento comercial aberto à praça. É o mesmo edifício construído no início desta página.', meta: ['13 pavimentos-tipo', 'Módulo de fachada de 1,48 m'] },
-  { k: 'Structures', t: 'Estruturas metálicas e soluções construtivas.', d: 'Edifício em plena execução: fachada subindo por baixo enquanto a estrutura avança por cima.', meta: ['Frentes de obra simultâneas', 'Guindaste ancorado na cobertura'] },
-  { k: 'Infra', t: 'Projetos de infraestrutura.', d: 'Viaduto em seção variável sobre o vale do rio, com vãos de 46 metros e pilares duplos.', meta: ['Sete vãos de 46 m', 'Tabuleiro a 27 m do solo'] },
+  { k: 'Industrial', t: 'Galpões geminados com ponte rolante', d: 'Iluminação zenital e circulação de carga separada da circulação de pessoas.', meta: [['Uso', 'Produção e estoque'], ['Cobertura', 'Luz natural']] },
+  { k: 'Corporativo', t: 'Torre de escritórios sobre embasamento', d: 'O mesmo edifício construído no início desta página, visto pronto e aceso.', meta: [['Pavimentos-tipo', '13'], ['Módulo da fachada', '1,48 m']] },
+  { k: 'Estruturas', t: 'Edifício em plena execução', d: 'A fachada sobe por baixo enquanto a estrutura avança por cima.', meta: [['Frentes de obra', 'Simultâneas'], ['Guindaste', 'Ancorado na cobertura']] },
+  { k: 'Infra', t: 'Viaduto sobre o vale do rio', d: 'Tabuleiro em seção variável apoiado em pilares duplos.', meta: [['Vãos', '7 de 46 m'], ['Altura do tabuleiro', '27 m']] },
 ] as const
 
+/** Afirmações verificáveis no próprio site: nada de promessa genérica. */
 export const PILLARS = [
-  { t: 'Precisão', d: 'Cada etapa começa com planejamento e atenção aos detalhes.' },
-  { t: 'Tecnologia', d: 'Ferramentas e soluções modernas para uma engenharia mais inteligente.' },
-  { t: 'Execução', d: 'Transformar projetos em experiências concretas e duradouras.' },
+  { t: 'Precisão', d: 'Eixos, módulos e cotas saem da geometria do edifício. O número que aparece na tela é medido no modelo.' },
+  { t: 'Tecnologia', d: 'A fachada tem 1.443 peças, e cada uma encontra o próprio lugar enquanto a página rola.' },
+  { t: 'Execução', d: 'Escavadeira, guindaste e carregadeira se movem pelos próprios pinos e cilindros, como no canteiro.' },
 ] as const
 
 export const REGION = ['Porto Real', 'Resende', 'Itatiaia', 'Volta Redonda', 'Sul Fluminense']

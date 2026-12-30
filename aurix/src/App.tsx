@@ -38,7 +38,7 @@ export default function App() {
         <About />
         <Finale />
       </main>
-      <div className="curtain" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</div>
+      <div className="curtain" aria-hidden="true" />
     </>
   )
 }

@@ -7,21 +7,23 @@
   /* texto pequeno em laranja sobre fundo claro: mesmo matiz, contraste 4.5:1 */
   --orange-ink: #bf3a08;
   --ink-2: #54575b;
+  --concrete: #d3d3cd;
   --line: color-mix(in srgb, currentColor 22%, transparent);
 
   --font: 'Archivo Variable', 'Archivo', Arial, sans-serif;
-  --wide: 122;
-  --cond: 70;
+  /* três vozes da mesma família: placa (caixa-alta estreita), texto e cota (dados técnicos) */
+  --cond: 76;
 
-  --t-mega: clamp(5rem, 21vw, 24rem);
-  --t-1: clamp(2.5rem, 7vw, 7.4rem);
-  --t-2: clamp(2rem, 4.6vw, 4.6rem);
-  --t-3: clamp(1.35rem, 2.1vw, 2.1rem);
+  --t-1: clamp(2.9rem, 7.6vw, 8rem);
+  --t-2: clamp(2.3rem, 4.6vw, 4.8rem);
+  --t-3: clamp(1.3rem, 1.75vw, 1.75rem);
   --t-body: clamp(1rem, 1.12vw, 1.16rem);
   --t-note: 0.875rem;
 
   --gut: clamp(1.15rem, 3.4vw, 3.5rem);
   --gap: clamp(1rem, 2vw, 2rem);
   --sec: clamp(5rem, 12vw, 11rem);
+  /* corte de canto tirado das letras U e R da marca */
+  --cut: 0.85rem;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }

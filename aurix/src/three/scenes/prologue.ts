@@ -91,8 +91,8 @@ export class Prologue implements SceneModule {
     this.hook = this.crane.getObjectByName('hook_block')!
 
     // parede de concreto ao fundo: recebe a luz rasante e a sombra das letras
-    this.wall = new THREE.Mesh(new THREE.PlaneGeometry(130, 60), worldUV(new THREE.MeshStandardMaterial({ color: 0x3a3c40, map: texture('concrete_c'), normalMap: texture('concrete_n'), roughnessMap: texture('concrete_r'), roughness: 1, normalScale: new THREE.Vector2(1.6, 1.6), transparent: true }), 7))
-    this.wall.position.set(0, 34, -8)
+    this.wall = new THREE.Mesh(new THREE.PlaneGeometry(130, 90), worldUV(new THREE.MeshStandardMaterial({ color: 0x3a3c40, map: texture('concrete_c'), normalMap: texture('concrete_n'), roughnessMap: texture('concrete_r'), roughness: 1, normalScale: new THREE.Vector2(1.6, 1.6), transparent: true }), 7))
+    this.wall.position.set(0, 19, -8)
     this.wall.receiveShadow = true
     s.add(this.wall)
 
@@ -311,7 +311,9 @@ export class Prologue implements SceneModule {
     cam.aspect = aspect
     // no celular a estrada corre à direita e o texto ocupa a esquerda
     const shift = narrow * 0.2 * sseg(q, 0.76, 0.86) * (1 - sseg(q, 1.0, 1.25))
-    cam.setViewOffset(1000 * aspect, 1000, -shift * 1000 * aspect, 0, 1000 * aspect, 1000)
+    // na abertura o letreiro sobe e deixa a metade de baixo da tela livre para o texto
+    const rise = lerp(0.035, 0.215, narrow) * (1 - sseg(q, 0.02, 0.12))
+    cam.setViewOffset(1000 * aspect, 1000, -shift * 1000 * aspect, rise * 1000, 1000 * aspect, 1000)
 
     // ---- luz: do estúdio noturno ao branco de arquitetura ----
     const day = sseg(m, 0.02, 0.12)

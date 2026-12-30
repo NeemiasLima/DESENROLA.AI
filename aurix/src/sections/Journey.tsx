@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { Pinned, show } from '../ui/Pinned'
+import { hoist, Lines, Pinned, wipe } from '../ui/Pinned'
 import { BeamSection } from '../ui/drawings'
-import { Logo } from '../ui/Logo'
 import { FINISH, STAGES } from '../data/content'
 import { at, local, range, TOTAL } from '../data/journey'
 import { gsap, goTo } from '../lib/scroll'
@@ -13,7 +12,7 @@ const STILL = [['hero', 0, at('manifest', 0.2)], ['manifest', at('manifest', 0.2
 
 /** Alternativa composta com renders dos mesmos modelos, para quando não há WebGL. */
 function Stills() {
-  return <>{STILL.map(([n, a, b]) => <img key={n} className="still" data-a={a} data-b={b} src={`renders/${n}.webp`} alt="" loading={n === 'hero' ? 'eager' : 'lazy'} />)}</>
+  return <>{STILL.map(([n, a, b]) => <picture key={n}>{n === 'hero' && <source media="(max-aspect-ratio: 1/1)" srcSet="renders/hero-m.webp" />}<img className={n === 'hero' ? 'still on' : 'still'} data-a={a} data-b={b} src={`renders/${n}.webp`} alt="" loading={n === 'hero' ? 'eager' : 'lazy'} /></picture>)}</>
 }
 
 export function Journey() {
@@ -37,12 +36,12 @@ export function Journey() {
       const cur = STAGES.findIndex((s) => p < range(s.ch)[1])
       const ac = local(p, 'acabamento'), it = local(p, 'interior')
       const done = [seg(ac, 0.08, 0.26), seg(ac, 0.14, 0.46), seg(ac, 0.26, 0.6), seg(ac, 0.5, 0.86), seg(ac, 0.64, 0.8), seg(it, 0, 0.75)]
-      const k = `${h.toFixed(1)}|${n}|${cur}|${done.map((d) => Math.round(d * 50)).join()}`
+      const k = `${h.toFixed(1)}|${n}|${cur}|${Math.round(p * 600)}|${done.map((d) => Math.round(d * 50)).join()}`
       if (k === last) return
       last = k
       if (alt.current) alt.current.textContent = h.toFixed(1).replace('.', ',')
       if (lvl.current) lvl.current.textContent = String(n).padStart(2, '0')
-      ruler.current?.childNodes.forEach((c, i) => (c as HTMLElement).classList.toggle('on', i === cur || (cur < 0 && i === 5)))
+      ruler.current?.childNodes.forEach((c, i) => { const [x, y] = range(STAGES[i].ch); (c as HTMLElement).classList.toggle('on', i === cur || (cur < 0 && i === 5)); (c as HTMLElement).style.setProperty('--d', String(seg(p, x, y))) })
       list.current?.childNodes.forEach((c, i) => (c as HTMLElement).style.setProperty('--d', String(done[i])))
     }
     gsap.ticker.add(f)
@@ -55,25 +54,30 @@ export function Journey() {
       bg={flat ? <Stills /> : null}
       timeline={(tl, q, root) => {
         const A = (c: Parameters<typeof at>[0], t: number) => at(c, t)
-        // hero sai
-        tl.fromTo(q('.hero-copy'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60, duration: A('hero', 0.8) - A('hero', 0.15) }, A('hero', 0.15))
+        const L = (c: string) => q(`${c} .ln > span`) as HTMLElement[]
+        // abertura: o texto sai linha a linha quando o contêiner entra
+        tl.to(L('.hero h1'), { yPercent: -140, duration: A('hero', 0.5) - A('hero', 0.12), stagger: 0.002, ease: 'power2.in' }, A('hero', 0.12))
+        tl.to(q('.hero-side'), { clipPath: 'inset(0% 0% 0% 100%)', duration: A('hero', 0.5) - A('hero', 0.12) }, A('hero', 0.12))
         // estrada: de perfil, a faixa escura é o palco do texto; de cima, o texto ocupa as margens
-        const track = q('.band-track')[0] as HTMLElement
+        const road = q('.band-track')[0] as HTMLElement
         tl.fromTo(q('.band'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.004 }, A('manifest', 0.28))
-        tl.fromTo(track, { x: () => root.offsetWidth }, { x: () => -(track.scrollWidth - root.offsetWidth * 0.5), duration: A('manifest', 0.7) - A('manifest', 0.28) }, A('manifest', 0.28))
+        tl.fromTo(road, { x: () => root.offsetWidth }, { x: () => -(road.scrollWidth - root.offsetWidth * 0.5), duration: A('manifest', 0.7) - A('manifest', 0.28) }, A('manifest', 0.28))
         tl.fromTo(q('.band [pathLength]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.012, stagger: 0.0006 }, A('manifest', 0.32))
         tl.to(q('.band'), { autoAlpha: 0, duration: 0.008 }, A('manifest', 0.665))
-        show(tl, q('.way-h'), A('manifest', 0.83), A('gate', 0.12))
-        show(tl, q('.way-p'), A('manifest', 0.86), A('gate', 0.1))
-        ;(q('.way-l li') as HTMLElement[]).forEach((n, i) => show(tl, n, A('manifest', 0.865 + i * 0.03), A('gate', 0.08 + i * 0.015)))
-        // etapas
-        STAGES.forEach((s, i) => show(tl, q(`[data-stage="${i}"]`), A(s.ch, i ? 0.06 : 0.3), A(s.ch, 0.97)))
-        tl.fromTo(q('.meter'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, A('estrutura', 0.02)).to(q('.meter'), { autoAlpha: 0, duration: 0.01 }, A('entrega', 0.96))
-        tl.fromTo(q('.ruler'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, A('terreno', 0.3)).to(q('.ruler'), { autoAlpha: 0, duration: 0.01 }, A('aproximacao', 0.1))
-        // travessia e interior
-        show(tl, q('.cross'), A('aproximacao', 0.12), A('aproximacao', 0.6))
-        show(tl, q('.fit'), A('obra', 0.1), null)
-        tl.to(q('.fit-a'), { autoAlpha: 0, duration: 0.008 }, A('interior', 0.4)).fromTo(q('.fit-b'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.008 }, A('interior', 0.45))
+        hoist(tl, L('.way-h'), A('manifest', 0.83), A('gate', 0.12), 0.014)
+        ;(q('.way-l li') as HTMLElement[]).forEach((n, i) => wipe(tl, n, A('manifest', 0.865 + i * 0.03), A('gate', 0.08 + i * 0.015), 0.012))
+        // faixa de legenda da prancha: sobe com o canteiro, recolhe na travessia e volta no interior
+        tl.fromTo(q('.sheet'), { yPercent: 101 }, { yPercent: 0, duration: 0.012, ease: 'power3.out' }, A('terreno', 0.3))
+        STAGES.forEach((s, i) => { hoist(tl, L(`[data-stage="${i}"]`), A(s.ch, i ? 0.05 : 0.36), A(s.ch, i === 5 ? 0.98 : 1), 0.009); wipe(tl, q(`[data-stage="${i}"] p`), A(s.ch, i ? 0.08 : 0.4), A(s.ch, i === 5 ? 0.98 : 1), 0.01) })
+        wipe(tl, q('.meter'), A('estrutura', 0.02), A('entrega', 0.96), 0.01)
+        tl.to(q('.sheet'), { yPercent: 101, duration: 0.012, ease: 'power2.in' }, A('aproximacao', 0.02))
+        hoist(tl, L('.cross'), A('aproximacao', 0.14), A('aproximacao', 0.6), 0.013)
+        tl.set(q('.ruler'), { display: 'none' }, A('aproximacao', 0.8)).set(q('.finish'), { display: 'grid' }, A('aproximacao', 0.8))
+        tl.to(q('.sheet'), { yPercent: 0, duration: 0.012, ease: 'power3.out' }, A('obra', 0.08))
+        hoist(tl, L('.fit-a'), A('obra', 0.14), A('interior', 0.42), 0.01)
+        wipe(tl, q('.fit-a p'), A('obra', 0.2), A('interior', 0.42), 0.01)
+        hoist(tl, L('.fit-b'), A('interior', 0.45), null, 0.01)
+        wipe(tl, q('.fit-b p'), A('interior', 0.5), null, 0.01)
         if (flat) (q('.still') as HTMLElement[]).forEach((n, i) => {
           const a = Number(n.dataset.a), b = Number(n.dataset.b)
           if (i) tl.fromTo(n, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.008 }, a)
@@ -81,53 +85,52 @@ export function Journey() {
         })
       }}
     >
-      <div className="hero-copy">
-        <h1>Construindo o que move o futuro.</h1>
+      <div className="hero hero-copy">
+        <h1 className="plate"><Lines of={['Construindo o que', 'move o futuro.']} /></h1>
         <div className="hero-side">
-          <p>Engenharia, tecnologia e precisão transformando projetos em estruturas extraordinárias.</p>
-          <span className="cue" aria-hidden="true"><i />Role para construir</span>
+          <p>Engenharia e construção de galpões, edifícios e obras de infraestrutura.</p>
+          <span className="cue" aria-hidden="true">Role para construir</span>
         </div>
       </div>
 
       <div className="band">
         <div className="band-track">
-          <div className="band-a"><Logo /><p>Projetamos, içamos e montamos as estruturas que <em>sustentam cidades</em>.</p></div>
+          <p className="band-a plate">Projetamos, içamos<br />e montamos o que<br />sustenta cidades.</p>
           <div className="band-b"><BeamSection /><p><b>Perfil I laminado</b>A peça mais simples da obra carrega todas as outras. É por ela que a gente começa.</p></div>
-          <p className="band-c" aria-hidden="true"><span>Estruturas metálicas</span><i>×</i><span className="ol">Concreto</span><i>×</i><span>Infraestrutura</span></p>
+          <dl className="band-c">
+            <div><dd>12,19 m</dd><dt>Comprimento do contêiner em viagem</dt></div>
+            <div><dd>2,90 m</dd><dt>Altura da carga, sem contar a carreta</dt></div>
+            <div><dd>5 eixos</dd><dt>Dividem o peso até o canteiro</dt></div>
+          </dl>
         </div>
       </div>
 
       <div className="way">
-        <h2 className="way-h">Da fábrica ao canteiro, sem desvio.</h2>
-        <p className="way-p">{siteReady || flat ? 'O portão do canteiro está logo à frente.' : 'Preparando o canteiro logo à frente.'}</p>
+        <h2 className="way-h plate"><Lines of={['Da fábrica', 'ao canteiro,', 'sem desvio.']} /></h2>
         <ul className="way-l">
           <li><b>Carga certa</b>Cada peça sai com o lugar dela já definido no projeto.</li>
           <li><b>Rota estudada</b>Altura, peso e raio de giro conferidos antes da partida.</li>
-          <li><b>Chegada no tempo</b>O guindaste só sobe quando a carga está no pátio.</li>
+          <li><b>{siteReady || flat ? 'Portão à frente' : 'Preparando o canteiro'}</b>O guindaste só sobe quando a carga está no pátio.</li>
         </ul>
       </div>
 
-      <div className="stages">
-        {STAGES.map((s, i) => (
-          <div key={s.ch} data-stage={i} className="stage-copy">
-            <p className="stage-n"><span>Etapa</span> {i + 1}<small>/6</small></p>
-            <h2>{s.t}</h2>
-            <p>{s.d}</p>
-          </div>
-        ))}
-      </div>
-      <div className="meter">
-        <p><span ref={alt}>0,0</span><small>m</small></p>
-        <p className="meter-l">Pavimento-tipo <b ref={lvl}>00</b> de 13</p>
-      </div>
-      <ol className="ruler" ref={ruler} aria-label="Etapas da construção">
-        {STAGES.map((s) => { const [a, b] = range(s.ch); return <li key={s.ch}><button type="button" onClick={() => goTo('inicio', lerp(a, b, 0.6))}>{s.t}</button></li> })}
-      </ol>
+      <p className="cross plate"><Lines of={['A fachada está pronta.', 'A obra continua por dentro.']} /></p>
 
-      <p className="cross">A fachada está pronta.<br />A obra continua por dentro.</p>
-      <div className="fit">
-        <div className="fit-t"><h2 className="fit-a">Do concreto à entrega.</h2><h2 className="fit-b">Pronto para uso.</h2></div>
-        <ul ref={list}>{FINISH.map((f) => <li key={f}>{f}</li>)}</ul>
+      <div className="sheet">
+        <ol className="ruler" ref={ruler} aria-label="Etapas da construção">
+          {STAGES.map((s) => { const [a, b] = range(s.ch); return <li key={s.ch}><button type="button" onClick={() => goTo('inicio', lerp(a, b, 0.6))}>{s.t}</button></li> })}
+        </ol>
+        <ul className="ruler finish" ref={list}>{FINISH.map((f) => <li key={f}><span>{f}</span></li>)}</ul>
+        <div className="sheet-in">
+          <div className="sheet-t">
+            {STAGES.map((s, i) => (
+              <div key={s.ch} data-stage={i}><h2 className="plate"><Lines of={[s.t]} /></h2><p>{s.d}</p></div>
+            ))}
+            <div className="fit-a"><h2 className="plate"><Lines of={['Do bruto ao acabado']} /></h2><p>O mesmo ambiente, sem corte: do bloco aparente ao mobiliário no lugar.</p></div>
+            <div className="fit-b"><h2 className="plate"><Lines of={['Pronto para uso']} /></h2><p>Seis frentes de acabamento concluídas na ordem em que acontecem na obra.</p></div>
+          </div>
+          <p className="meter"><i>Altura</i><b><span ref={alt}>0,0</span> m</b><span>Pavimento-tipo <span ref={lvl}>00</span> de 13</span></p>
+        </div>
       </div>
     </Pinned>
   )
