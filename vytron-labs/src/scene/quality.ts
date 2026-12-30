@@ -31,6 +31,6 @@ export function detectQuality(): Quality {
   const tier: Tier = forced ?? (!hasWebGL2() ? 'none' : small || touch || weak ? 'lite' : 'high')
   const t = file('textures/'), m = file('models/'), w = file('worlds/')
   return tier === 'high'
-    ? { tier, maxDpr: 2, msaa: 4, shadow: 2048, sparks: 150, assets: { arm: m + 'arm.glb', skin: t + 'skin-color.webp', normal: t + 'skin-normal.webp', orm: t + 'skin-orm.webp', plate: (id) => `${w}${id}.webp` } }
-    : { tier, maxDpr: 1.75, msaa: 4, shadow: 1024, sparks: 70, assets: { arm: m + 'arm-lite.glb', skin: t + 'skin-color-2k.webp', normal: t + 'skin-normal-2k.webp', orm: t + 'skin-orm-1k.webp', plate: (id) => `${w}${id}-m.webp` } }
+    ? { tier, maxDpr: 2, msaa: 4, shadow: 2048, sparks: 84, assets: { arm: m + 'arm.glb', skin: t + 'skin-color.webp', normal: t + 'skin-normal.webp', orm: t + 'skin-orm.webp', plate: (id) => `${w}${id}.webp` } }
+    : { tier, maxDpr: 1.75, msaa: 4, shadow: 1024, sparks: 44, assets: { arm: m + 'arm-lite.glb', skin: t + 'skin-color-2k.webp', normal: t + 'skin-normal-2k.webp', orm: t + 'skin-orm-1k.webp', plate: (id) => `${w}${id}-m.webp` } }
 }

@@ -15,11 +15,12 @@ export const createFog = () =>
       void main(){
         vec2 p = (v - 0.5)*vec2(asp, 1.0);
         float f = fbm(p*2.1 + vec2(t*0.018, -t*0.010) + fbm(p*1.7 - t*0.013)*1.1);
-        float glow = exp(-dot((p - vec2(0.0, 0.03))*vec2(0.85, 1.35), (p - vec2(0.0, 0.03))*vec2(0.85, 1.35))*3.6);
+        vec2 g = (p - vec2(0.0, -0.10))*vec2(0.95, 1.7);
+        float glow = exp(-dot(g, g)*3.4);
         // shaft from the upper left
         vec2 s = p - vec2(-0.5*asp, 0.62); float ang = atan(s.y, s.x);
         float shaft = pow(n(vec2(ang*13.0, t*0.05)), 2.0)*smoothstep(1.7, 0.1, length(s))*smoothstep(-1.45, -0.9, ang)*smoothstep(-0.12, -0.5, ang);
-        vec3 c = deep*(0.45 + 0.7*f) + bright*(pow(f, 1.7)*glow*0.95 + shaft*0.30 + exp(-length(s)*3.2)*0.32);
+        vec3 c = deep*(0.25 + 0.9*f*f*2.0) + bright*(pow(f, 2.2)*glow*1.35 + shaft*0.34 + exp(-length(s)*3.0)*0.30);
         gl_FragColor = vec4(c*k, 1.0);
       }`,
     depthWrite: false,
@@ -56,7 +57,7 @@ export function createSparks(count: number) {
         float life = fract(seed.x + t*(0.018 + 0.035*seed.y));
         vec3 p = vec3((seed.z*2.0 - 1.0)*ext.x + sin(t*0.4 + seed.w*40.0)*0.05, (life*2.1 - 1.05)*ext.y, seed.w*0.9 - 0.45);
         vA = smoothstep(0.0, 0.15, life)*smoothstep(1.0, 0.7, life)*(0.35 + 0.65*seed.y);
-        float s = 1.4 + 3.6*seed.y*seed.y;
+        float s = 1.6 + 3.0*seed.y*seed.y; float far = step(0.90, seed.w); s = mix(s, 13.0 + 16.0*seed.x, far); vA *= mix(0.75, 0.085, far);
         if (seed.z < 0.45) { // these are lent to the landing
           float an = (seed.x*2.0 - 1.0)*2.9; float r = (0.10 + 0.55*seed.y)*pow(max(burst, 0.0), 0.4);
           vec3 d = vec3(base.x + sin(an)*r*1.3, base.y + 0.03 + abs(cos(an))*r*0.34, 0.35 + 0.2*cos(an));

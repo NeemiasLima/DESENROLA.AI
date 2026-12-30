@@ -1,7 +1,8 @@
 import gsap from 'gsap'
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { add } from '../bag'
 import { file } from '../base'
-import { PRODUCTS } from '../products'
+import { money, PRODUCTS } from '../products'
 import { detectQuality } from '../scene/quality'
 import { buildReveal, END, OPEN, START } from '../scene/reveal'
 import type { SceneControls } from '../scene/Stage3D'
@@ -20,7 +21,7 @@ const params = new URLSearchParams(location.search)
 const still = params.has('still') ? Number(params.get('still')) : null
 const first = Math.min(3, Math.max(0, Number(params.get('product') ?? 0) || 0))
 
-export function Hero() {
+export function Hero({ onAdded }: { onAdded: () => void }) {
   const quality = useMemo(detectQuality, [])
   const reduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, [])
   const flat = quality.tier === 'none'
@@ -39,7 +40,7 @@ export function Hero() {
   useEffect(() => {
     if (state !== 'ready' || reduced) return
     const flicker = gsap.timeline({ paused: true })
-    // the touch runs through the range once and comes home
+    // touch: the label cycles through the range once
     ;[1, 2, 3, null].forEach((i, n) => flicker.call(() => { controls.flash = i }, undefined, n * 0.17))
     const t = buildReveal(controls.reveal, {
       touch: () => void flicker.restart(),
@@ -55,7 +56,7 @@ export function Hero() {
     return () => { t.kill(); flicker.kill() }
   }, [state, reduced, controls])
 
-  // Scrolling is never held. If someone scrolls before the opening is over, it simply finishes faster.
+  // scrolling early speeds the opening up instead of blocking the page
   useEffect(() => {
     if (reduced || still !== null) return
     const hurry = () => { if (scrollY > 40 && tl.current && tl.current.progress() < 1) tl.current.timeScale(3.5) }
@@ -112,12 +113,11 @@ export function Hero() {
       <div className="hero__ui">
         <div className="hero__name" key={p.id}>
           <h1><span>Vytron</span> <em>{p.name}</em></h1>
-          <p className="hero__kind">{p.kind}</p>
-          <p>{p.line}</p>
-        </div>
-        <div className="hero__side" key={`${p.id}s`} aria-hidden="true">
-          <strong>{p.code}</strong>
-          <span>Concept edition</span>
+          <p>{p.kind}</p>
+          <div className="hero__buy">
+            <button type="button" className="btn" onClick={() => { add(p.id); onAdded() }}>Add to bag</button>
+            <span>{money(p.price)} <small>demo price</small></span>
+          </div>
         </div>
         <div className="picker">
           <div className="picker__row" role="group" aria-label="Choose a product">
@@ -128,9 +128,8 @@ export function Hero() {
             ))}
           </div>
           <div className="picker__foot">
-            <span>Four products. Fictional range.</span>
             <button type="button" onClick={() => pick((product + 1) % 4)}>Next product</button>
-            {!reduced && state === 'ready' ? <button type="button" onClick={replay}>Replay intro</button> : <span />}
+            {!reduced && state === 'ready' && <button type="button" onClick={replay}>Replay intro</button>}
           </div>
         </div>
       </div>

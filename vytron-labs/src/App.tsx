@@ -1,49 +1,64 @@
+import { useEffect, useState } from 'react'
+import { useBag } from './bag'
 import { file } from './base'
+import { BagDrawer } from './ui/BagDrawer'
 import { Cave } from './ui/Cave'
 import { Hero } from './ui/Hero'
 import { Mark } from './ui/Mark'
+import { Shop } from './ui/Shop'
 
 export default function App() {
+  const [bagOpen, setBagOpen] = useState(false)
+  const { count } = useBag()
+  const openBag = () => setBagOpen(true)
+  const [away, setAway] = useState(false)
+
+  // the header leaves on the way down and returns on the way up
+  useEffect(() => {
+    let last = scrollY
+    const onScroll = () => {
+      const y = scrollY
+      if (Math.abs(y - last) < 6) return
+      setAway(y > last && y > innerHeight * 0.5)
+      last = y
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <>
-      <a className="skip" href="#formula">Skip the opening</a>
-      <header className="top">
-        <a className="logo" href="#top" aria-label="VYTRON LABS, back to the opening">
-          <Mark className="logo__mark" />
-          <span>VYTRON LABS<small>Performance, engineered.</small></span>
-        </a>
+      <a className="skip" href="#shop">Skip to the shop</a>
+      <header className="top" data-away={away}>
+        <a className="logo" href="#top" aria-label="VYTRON LABS, home"><Mark /><span>VYTRON LABS</span></a>
         <nav aria-label="Main">
           <a href="#top">Products</a>
-          <a href="#formula">Formula</a>
+          <a href="#whey">Whey</a>
           <a href="#credits">Credits</a>
         </nav>
-        <a className="top__cta" href="#formula">Explore the formula</a>
+        <div className="top__end">
+          <button type="button" className="link" onClick={openBag} aria-label={`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`}>Bag{count > 0 && <b>{count}</b>}</button>
+          <a className="btn btn--line" href="#shop">Get yours</a>
+        </div>
       </header>
       <main>
-        <Hero />
-        <section id="formula" className="formula" tabIndex={-1}>
-          <img className="formula__ice" src={file('worlds/cave.webp')} alt="" loading="lazy" />
-          <h2>Your daily<br />discipline.</h2>
-          <div className="formula__row">
-            <p>Designed for the work behind every result. VYTRON WHEY is the first tub in a range of four.</p>
-            <dl>
-              <div><dd>VL–01</dd><dt>Line</dt></div>
-              <div><dd>Powder</dd><dt>Format</dt></div>
-              <div><dd>Concept</dd><dt>Status</dt></div>
-            </dl>
-          </div>
-          <p className="formula__note">Fictional product. No nutrition facts are published and none are implied.</p>
+        <Hero onAdded={openBag} />
+        <section id="whey" className="wall">
+          <img src={file('worlds/wall.webp')} alt="" loading="lazy" />
+          <h2>Designed for the work behind every result.</h2>
         </section>
         <Cave />
+        <Shop onAdded={openBag} />
       </main>
       <footer id="credits" className="end">
-        <p className="end__sign">Performance,<br />engineered.</p>
-        <div className="end__credits">
-          <div><h3>Design &amp; development</h3><p>NSL Studio</p></div>
-          <div><h3>In collaboration with</h3><p>Publikkar</p></div>
-          <p className="end__note">VYTRON LABS is a fictional brand, created as a portfolio concept.</p>
-        </div>
+        <p className="end__sign">Performance, engineered.</p>
+        <dl>
+          <div><dt>Design and development</dt><dd>NSL Studio</dd></div>
+          <div><dt>In collaboration with</dt><dd>Publikkar</dd></div>
+        </dl>
+        <p>VYTRON LABS is a fictional brand made as a portfolio piece. Nothing here is for sale.</p>
       </footer>
+      <BagDrawer open={bagOpen} onClose={() => setBagOpen(false)} />
     </>
   )
 }

@@ -24,7 +24,7 @@ export function buildReveal(r: Reveal, on: { touch: () => void; open: () => void
     .to(r, { travel: 1, duration: 0.95, ease: 'power3.out' }, 1.1)
     .to(r, { reach: 1, duration: 1.0, ease: 'power2.inOut' }, 1.1)
     .call(on.touch, undefined, TOUCH)
-    // three contractions rather than one smooth ramp: it reads as effort, not as a slider
+    // grows in three contractions
     .to(r, { muscle: 0.34, duration: 0.5, ease: 'power2.inOut' }, 2.1)
     .to(r, { muscle: 0.68, duration: 0.5, ease: 'power2.inOut' }, 2.62)
     .to(r, { muscle: 1, duration: 0.62, ease: 'power2.inOut' }, 3.12)

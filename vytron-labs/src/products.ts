@@ -1,18 +1,19 @@
 export type Product = {
   id: 'whey' | 'creatine' | 'pulse' | 'hydrate'
-  code: string
   name: string
   kind: string
-  line: string
-  accent: string // interface and rim light
-  fog: [string, string] // deep, bright
+  tub: string
+  price: number // demo price, US dollars
+  accent: string
+  fog: [deep: string, bright: string]
   spark: string
 }
 
-/** Presentation copy only: no doses, no composition, no benefits. The brand is fictional. */
 export const PRODUCTS: Product[] = [
-  { id: 'whey', code: 'VL–01', name: 'Whey', kind: 'Protein formula', line: 'The one the whole range was built around.', accent: '#5f9bff', fog: ['#04102b', '#1d63d8'], spark: '#bcd8ff' },
-  { id: 'creatine', code: 'VL–02', name: 'Creatine', kind: 'Classic formula', line: 'Plain, silver, and nothing to decode.', accent: '#dfe4ec', fog: ['#0b0d12', '#7d8797'], spark: '#ffffff' },
-  { id: 'pulse', code: 'VL–03', name: 'Pulse', kind: 'Pre-workout mix', line: 'For the minute before the first set.', accent: '#ff6a3d', fog: ['#1a0502', '#c8330c'], spark: '#ff8a3a' },
-  { id: 'hydrate', code: 'VL–04', name: 'Hydrate', kind: 'Hydration formula', line: 'For the hour after the last one.', accent: '#2fd9c3', fog: ['#021613', '#0f9b8a'], spark: '#b6fff3' },
+  { id: 'whey', name: 'Whey', kind: 'Whey protein powder', tub: 'Matte black tub, ribbed lid, electric blue band. 148 × 231 mm.', price: 54, accent: '#6ba4ff', fog: ['#030b20', '#1a52b4'], spark: '#a9ccff' },
+  { id: 'creatine', name: 'Creatine', kind: 'Creatine powder', tub: 'Matte black tub, ribbed lid, silver band. 148 × 231 mm.', price: 36, accent: '#ccd3de', fog: ['#090b0f', '#626c7b'], spark: '#e8edf5' },
+  { id: 'pulse', name: 'Pulse', kind: 'Pre-workout powder', tub: 'Matte black tub, ribbed lid, signal orange band. 148 × 231 mm.', price: 42, accent: '#ff7147', fog: ['#140402', '#a42a0a'], spark: '#ff9148' },
+  { id: 'hydrate', name: 'Hydrate', kind: 'Hydration drink mix', tub: 'Matte black tub, ribbed lid, teal band. 148 × 231 mm.', price: 32, accent: '#3ed6c2', fog: ['#02110f', '#0c7a6d'], spark: '#9cf0e4' },
 ]
+
+export const money = (n: number) => `$${n.toFixed(2)}`

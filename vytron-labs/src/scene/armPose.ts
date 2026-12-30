@@ -46,7 +46,7 @@ export function createArmPose(root: Object3D) {
       if (o.swing) bone.quaternion.multiply(q.setFromAxisAngle(Z, MathUtils.degToRad(o.swing * k)))
       bone.quaternion.multiply(q.setFromAxisAngle(X, MathUtils.degToRad(-o.flex * k)))
     }
-    // a held arm is never perfectly still: breath at the shoulder, a trace of tremor at the finger
+    // idle motion: breathing at the shoulder, tremor at the finger, more of it under strain
     const breath = Math.sin(time * 1.15) * 0.22 + Math.sin(time * 0.47 + 1.3) * 0.16
     const strain = Math.sin(Math.PI * r.muscle)
     const tremor = Math.sin(time * 7.3) * 0.05 + Math.sin(time * 4.1 + 0.6) * 0.09 + Math.sin(time * 41) * 0.10 * strain

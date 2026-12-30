@@ -16,7 +16,7 @@ import type { Reveal } from './reveal'
 import { createSkin } from './skin'
 import { grainNormal, lightTent } from './studio'
 
-/** What the interface asks of the scene. GSAP writes the numbers. */
+/** State shared with the interface. GSAP writes, the scene reads. */
 export type SceneControls = {
   reveal: Reveal
   still: boolean
@@ -72,7 +72,7 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
     const scene = new Scene()
     const grain = grainNormal(256, 2.2)
     const tile = (x: number, y: number) => { const c = grain.clone(); c.repeat.set(x, y); c.needsUpdate = true; return c }
-    // two tall softboxes draw the vertical highlights that make a cylinder read as a cylinder
+    // tall softboxes give the tub its vertical highlights
     const env = lightTent(gl, [
       { at: [-6.5, 1.5, 5.0], size: [1.3, 9], color: '#fff6ec', power: 7.5 },
       { at: [7.5, 1.0, 2.0], size: [1.0, 9], color: '#eaf1ff', power: 6.0 },
@@ -134,7 +134,7 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
       m.castShadow = m.receiveShadow = true
       m.frustumCulled = false
       m.renderOrder = 2
-      // depth first, so the arm dissolves as one surface instead of showing its own back
+      // depth prepass, so the fade never shows back faces
       const pre = new SkinnedMesh(m.geometry, veil)
       pre.bind(m.skeleton, m.bindMatrix)
       pre.position.copy(m.position); pre.quaternion.copy(m.quaternion); pre.scale.copy(m.scale)
@@ -147,14 +147,14 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
     let last: Object3D | undefined
     armSrc.scene.traverse((o) => { if (o.name === 'finger2_3') last = o })
     TIP.set(0, 0.0306, 0).applyMatrix4(last!.matrixWorld) // bone tail
-    const arm = new Group() // pivots on the fingertip: the touch never slips while the arm grows behind it
+    const arm = new Group() // pivot at the fingertip, so contact holds while the arm grows
     armSrc.scene.position.copy(TIP).negate()
     arm.add(armSrc.scene)
     scene.add(arm)
 
     // ───────── light
     const spot = (c: string, at: [number, number, number], to: [number, number, number], angle: number, shadow = false) => {
-      const l = new SpotLight(c, 0, 0, angle, 0.9, 0) // no falloff: units stay readable at any framing
+      const l = new SpotLight(c, 0, 0, angle, 0.9, 0) // no distance falloff
       l.position.set(...at); l.target.position.set(...to)
       if (shadow) {
         l.castShadow = true
@@ -262,7 +262,7 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
       w.pose(r, t, controls.still ? 0 : r.travel)
     }
 
-    // ───────── light: warm and hard on black, tinted by the product once the world is there
+    // ───────── light: warm on black, product tint in the environment
     const intro = r.tub * (1 - r.world)
     w.key.intensity = 3.8 * intro
     w.rim.intensity = 5.4 * intro
@@ -286,7 +286,7 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
       v.par.x += (controls.pointer.x - v.par.x) * Math.min(1, dt * 2.5)
       v.par.y += (controls.pointer.y - v.par.y) * Math.min(1, dt * 2.5)
     }
-    const push = r.muscle * (1 - r.lift) * 0.10 // the frame leans in while the arm grows
+    const push = r.muscle * (1 - r.lift) * 0.10 // slight push-in while the arm grows
     cam.position.set(push * 0.4, 0, CAM_Z - push)
     cam.aspect = aspect
     cam.updateProjectionMatrix()

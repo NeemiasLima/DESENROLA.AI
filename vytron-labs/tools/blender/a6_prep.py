@@ -63,14 +63,14 @@ base=tex(SK+'skin_middleage_caucasian_male_bare.jpg').outputs[0]
 nail=ramp(nd('ShaderNodeRGBToBW').outputs[0],.35,.65);rb=nail.node
 bw=[x for x in nt.nodes if x.bl_idname=='ShaderNodeRGBToBW'][0];L(tex(D+'textures/mpfb_fingernails.jpg','Non-Color').outputs[0],bw.inputs[0])
 g=nd('ShaderNodeGamma');L(base,g.inputs[0]);g.inputs[1].default_value=1.18
-c=mix(1.0,g.outputs[0],(.94,.74,.60),'MULTIPLY')                # tan
+c=mix(1.0,mix(1.0,g.outputs[0],(.44,.29,.21),'LIGHTEN'),(.94,.74,.60),'MULTIPLY')
 c=mix(ramp(noise(26,3),.42,.68,0,.42),c,(.42,.130,.075))          # slow blood mottling
 c=mix(ramp(noise(60,4),.45,.72,0,.22),c,(.62,.37,.22))            # sallow patches
 c=mix(ramp(noise(420,3,.6),.40,.70,0,.17),c,(.30,.105,.06))        # fine speckle
 v1=vor(95);fr=math_('MULTIPLY',ramp(v1.outputs['Distance'],.05,.16,1,0),ramp(math_('FRACT',math_('MULTIPLY',v1.outputs['Color'],7.13)),.80,.84))
 c=mix(math_('MULTIPLY',fr,.55),c,(.20,.075,.04))                   # freckles
 c=mix(math_('MULTIPLY',attr('red'),.48),c,(.50,.135,.085))
-c=mix(math_('MULTIPLY',attr('vein'),.32),c,(.20,.165,.17))
+c=mix(math_('MULTIPLY',attr('vein'),.11),c,(.24,.15,.13))
 c=mix(ramp(attr('cav'),.18,.5,.42,0),c,(.21,.065,.035))            # folds hold colour
 nailc=mix(ramp(noise(300,2),.3,.7,0,.3),(.74,.42,.33),(.80,.50,.40))
 c=mix(math_('MULTIPLY',nail,.5),c,nailc)
