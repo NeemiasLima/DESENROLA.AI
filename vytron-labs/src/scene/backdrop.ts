@@ -20,7 +20,7 @@ export const createFog = () =>
         // shaft from the upper left
         vec2 s = p - vec2(-0.5*asp, 0.62); float ang = atan(s.y, s.x);
         float shaft = pow(n(vec2(ang*13.0, t*0.05)), 2.0)*smoothstep(1.7, 0.1, length(s))*smoothstep(-1.45, -0.9, ang)*smoothstep(-0.12, -0.5, ang);
-        vec3 c = deep*(0.25 + 0.9*f*f*2.0) + bright*(pow(f, 2.2)*glow*1.35 + shaft*0.34 + exp(-length(s)*3.0)*0.30);
+        vec3 c = deep*(0.25 + 0.9*f*f*2.0) + bright*(pow(f, 1.9)*glow*1.9 + shaft*0.34 + exp(-length(s)*3.0)*0.30);
         gl_FragColor = vec4(c*k, 1.0);
       }`,
     depthWrite: false,
@@ -57,8 +57,8 @@ export function createSparks(count: number) {
         float life = fract(seed.x + t*(0.018 + 0.035*seed.y));
         vec3 p = vec3((seed.z*2.0 - 1.0)*ext.x + sin(t*0.4 + seed.w*40.0)*0.05, (life*2.1 - 1.05)*ext.y, seed.w*0.9 - 0.45);
         vA = smoothstep(0.0, 0.15, life)*smoothstep(1.0, 0.7, life)*(0.35 + 0.65*seed.y);
-        float s = 1.6 + 3.0*seed.y*seed.y; float far = step(0.90, seed.w); s = mix(s, 13.0 + 16.0*seed.x, far); vA *= mix(0.75, 0.085, far);
-        if (seed.z < 0.45) { // these are lent to the landing
+        float s = 2.2 + 5.2*seed.y*seed.y;
+        if (seed.z < 0.45) { // these are used by the landing dust
           float an = (seed.x*2.0 - 1.0)*2.9; float r = (0.10 + 0.55*seed.y)*pow(max(burst, 0.0), 0.4);
           vec3 d = vec3(base.x + sin(an)*r*1.3, base.y + 0.03 + abs(cos(an))*r*0.34, 0.35 + 0.2*cos(an));
           float on = step(0.001, burst)*(1.0 - smoothstep(0.35, 1.0, burst));
@@ -67,7 +67,7 @@ export function createSparks(count: number) {
         vec4 mv = modelViewMatrix*vec4(p, 1.0);
         gl_PointSize = s*px*(4.0/-mv.z); gl_Position = projectionMatrix*mv;
       }`,
-    fragmentShader: `uniform vec3 tint; uniform float k; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(tint*2.2*smoothstep(0.5, 0.05, d)*vA*k, 1.0); }`,
+    fragmentShader: `uniform vec3 tint; uniform float k; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float core = smoothstep(0.24, 0.06, d); gl_FragColor = vec4((tint*(core*2.4 + smoothstep(0.5, 0.0, d)*0.45) + vec3(core*0.5))*vA*k, 1.0); }`,
     transparent: true, depthWrite: false, blending: AdditiveBlending,
   })
   const pts = new Points(g, m)

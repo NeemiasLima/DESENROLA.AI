@@ -223,7 +223,7 @@ function World({ quality, controls, onReady }: Pick<Props, 'quality' | 'controls
     w.mist.uniforms.tint.value.copy(f.bright.value)
 
     // ───────── tub: tilted on black -> up and spinning -> down on the stone
-    const introH = H * lerp(0.375, 0.20, tall), homeH = plateH * lerp(0.47, 0.315, tall)
+    const introH = H * lerp(0.375, 0.20, tall), homeH = plateH * lerp(0.535, 0.345, tall)
     const stoneY = H / 2 - (STONE.y * plateH + (H - plateH)) + v.par.y * 0.008
     const introX = W * lerp(0.185, 0.27, tall), introY = H * lerp(0.0, 0.03, tall)
     const lift = r.lift, drop = r.drop

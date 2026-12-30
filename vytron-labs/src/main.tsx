@@ -1,6 +1,8 @@
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/archivo/standard.css'
-import '@fontsource-variable/hanken-grotesk/index.css'
+import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/barlow-condensed/latin-800.css'
+import '@fontsource/barlow-semi-condensed/latin-500.css'
+import '@fontsource/barlow-semi-condensed/latin-700.css'
 import './styles.css'
 import App from './App'
 

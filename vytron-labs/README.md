@@ -30,7 +30,7 @@ Replace `public/models/arm.glb` (and `arm-lite.glb`). The scene expects a skinne
 | Arm: skin photograph | MakeHuman system skins, via the `ara3d-data` npm package | CC0 1.0 |
 | Arm: pose, muscle, tendon, vein and crease sculpt, baked maps | made for this project, `tools/blender` | project |
 | Tub, labels, rocks, crystals, ice, environments | made for this project, `tools/blender`, `tools/art` | project |
-| Archivo, Hanken Grotesk | Fontsource | OFL 1.1 |
+| Barlow Condensed, Barlow Semi Condensed, Archivo (wordmark, label) | Fontsource | OFL 1.1 |
 | GSAP | Standard "no charge" licence | gsap.com/standard-license |
 
 ## Rebuilding assets

@@ -17,7 +17,7 @@ await Promise.all([tx(`${src}/b_col.png`,'skin-color.webp',4096,94),tx(`${src}/b
 // Cycles plates: transparent, so the live tub, fog and embers sit inside them
 const plate=async(i,o,w,q)=>{if(!fs.existsSync(`${src}/${i}`))return;await sharp(`${src}/${i}`).resize(w).webp({quality:q,alphaQuality:88,effort:5}).toFile(`public/worlds/${o}`);console.log(o,(fs.statSync(`public/worlds/${o}`).size/1024|0)+'KB')}
 fs.mkdirSync('public/worlds',{recursive:true})
-for(const p of PR){await plate(`w_${p}.png`,`${p}.webp`,1920,84);await plate(`w_${p}.png`,`${p}-m.webp`,1280,80)}
+for(const p of PR){await plate(`w_${p}.png`,`${p}.webp`,1920,84);}
 await plate('w_cave.png','cave.webp',1920,84);await plate('w_wall.png','wall.webp',1920,80);
 if(fs.existsSync(`${src}/w_whey_hero.png`)){const im=sharp(`${src}/w_whey_hero.png`).ensureAlpha().linear([1.3,1.3,1.3,1],[-38,-36,-30,0]);await im.webp({quality:86,alphaQuality:88}).toFile('public/worlds/finale.webp')}
 ;await plate('w_range.png','range.webp',2400,86)

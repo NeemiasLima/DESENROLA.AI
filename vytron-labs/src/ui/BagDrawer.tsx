@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { setQty, useBag } from '../bag'
 import { file } from '../base'
 import { money, PRODUCTS } from '../products'
+import { ArrowUpRight } from './icons'
 import { Qty } from './Qty'
 
 export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -19,12 +20,12 @@ export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => voi
       <div className="bag__in">
         <header>
           <h2 id="bag-title">Your bag</h2>
-          <button type="button" className="link" onClick={onClose}>Close</button>
+          <button type="button" className="cap" onClick={onClose}>Close</button>
         </header>
         {lines.length === 0 ? (
           <div className="bag__empty">
             <p>Nothing here yet.</p>
-            <a className="btn" href="#shop" onClick={onClose}>See all four products</a>
+            <a className="box cap" href="#shop" onClick={onClose}>See the range<ArrowUpRight /></a>
           </div>
         ) : (
           <>
@@ -42,8 +43,8 @@ export function BagDrawer({ open, onClose }: { open: boolean; onClose: () => voi
               ))}
             </ul>
             <footer>
-              <p className="bag__total"><span>Subtotal</span><strong>{money(total)}</strong></p>
-              <p>This is a demo store. Prices are placeholders and there is no checkout.</p>
+              <p className="bag__total"><span className="cap">Subtotal</span><strong>{money(total)}</strong></p>
+              <p>Demo store. Prices are placeholders and there is no checkout.</p>
             </footer>
           </>
         )}

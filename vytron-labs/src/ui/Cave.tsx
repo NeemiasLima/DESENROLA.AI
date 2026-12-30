@@ -101,7 +101,7 @@ export function Cave() {
           {BULL.map((g, i) => g.paths.map((d) => <path key={d} d={d} data-g={i} data-fill={i === 0 || undefined} />))}
         </svg>
         <img className="cave__arch" src={file('worlds/cave.webp')} alt="" loading="lazy" />
-        <h2 className="cave__say">Hold your ground</h2>
+        <h2 className="cave__say"><small className="cap">It was here first</small>Hold<br />your ground.</h2>
         <div className="cave__end">
           <img src={file('worlds/finale.webp')} alt="VYTRON WHEY tub on frozen rock among ice ferns" loading="lazy" />
         </div>

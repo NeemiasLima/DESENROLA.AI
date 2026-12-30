@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.1",
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "@fontsource/barlow-semi-condensed": "^6.0.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
@@ -20,6 +20,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",

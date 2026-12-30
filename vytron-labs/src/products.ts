@@ -1,19 +1,23 @@
 export type Product = {
   id: 'whey' | 'creatine' | 'pulse' | 'hydrate'
+  code: string
   name: string
   kind: string
+  line: [string, string]
   tub: string
   price: number // demo price, US dollars
   accent: string
+  tint: string // headline
   fog: [deep: string, bright: string]
   spark: string
 }
 
 export const PRODUCTS: Product[] = [
-  { id: 'whey', name: 'Whey', kind: 'Whey protein powder', tub: 'Matte black tub, ribbed lid, electric blue band. 148 × 231 mm.', price: 54, accent: '#6ba4ff', fog: ['#030b20', '#1a52b4'], spark: '#a9ccff' },
-  { id: 'creatine', name: 'Creatine', kind: 'Creatine powder', tub: 'Matte black tub, ribbed lid, silver band. 148 × 231 mm.', price: 36, accent: '#ccd3de', fog: ['#090b0f', '#626c7b'], spark: '#e8edf5' },
-  { id: 'pulse', name: 'Pulse', kind: 'Pre-workout powder', tub: 'Matte black tub, ribbed lid, signal orange band. 148 × 231 mm.', price: 42, accent: '#ff7147', fog: ['#140402', '#a42a0a'], spark: '#ff9148' },
-  { id: 'hydrate', name: 'Hydrate', kind: 'Hydration drink mix', tub: 'Matte black tub, ribbed lid, teal band. 148 × 231 mm.', price: 32, accent: '#3ed6c2', fog: ['#02110f', '#0c7a6d'], spark: '#9cf0e4' },
+  { id: 'whey', code: 'VL–01', name: 'Whey', kind: 'Whey protein', line: ['After training.', 'Every training.'], tub: 'Matte black tub, ribbed lid, electric blue band.', price: 54, accent: '#3f8bff', tint: '#a9cbff', fog: ['#040d22', '#2a62b8'], spark: '#bfe0ff' },
+  { id: 'creatine', code: 'VL–02', name: 'Creatine', kind: 'Creatine', line: ['Plain powder.', 'Black tub.'], tub: 'Matte black tub, ribbed lid, silver band.', price: 36, accent: '#c4c9d1', tint: '#cfd5df', fog: ['#0a0c10', '#76808f'], spark: '#ffffff' },
+  { id: 'pulse', code: 'VL–03', name: 'Pulse', kind: 'Pre-workout', line: ['Before the', 'first set.'], tub: 'Matte black tub, ribbed lid, signal orange band.', price: 42, accent: '#ff5a2b', tint: '#ffab91', fog: ['#160502', '#ad3410'], spark: '#ffb066' },
+  { id: 'hydrate', code: 'VL–04', name: 'Hydrate', kind: 'Hydration mix', line: ['Between sets.', 'Between rounds.'], tub: 'Matte black tub, ribbed lid, teal band.', price: 32, accent: '#1fcab4', tint: '#9aefe2', fog: ['#02120f', '#17806f'], spark: '#ffd08a' },
 ]
 
 export const money = (n: number) => `$${n.toFixed(2)}`
+export const two = (n: number) => String(n).padStart(2, '0')

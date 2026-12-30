@@ -1,11 +1,11 @@
 import gsap from 'gsap'
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { add } from '../bag'
 import { file } from '../base'
-import { money, PRODUCTS } from '../products'
+import { money, PRODUCTS, two } from '../products'
 import { detectQuality } from '../scene/quality'
 import { buildReveal, END, OPEN, START } from '../scene/reveal'
 import type { SceneControls } from '../scene/Stage3D'
+import { ArrowDown, ArrowRight, ArrowUpRight, Replay } from './icons'
 
 const Stage3D = lazy(() => import('../scene/Stage3D'))
 
@@ -21,7 +21,7 @@ const params = new URLSearchParams(location.search)
 const still = params.has('still') ? Number(params.get('still')) : null
 const first = Math.min(3, Math.max(0, Number(params.get('product') ?? 0) || 0))
 
-export function Hero({ onAdded }: { onAdded: () => void }) {
+export function Hero() {
   const quality = useMemo(detectQuality, [])
   const reduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, [])
   const flat = quality.tier === 'none'
@@ -52,7 +52,8 @@ export function Hero({ onAdded }: { onAdded: () => void }) {
       const seek = (at: number) => { t.seek(at, true); setOpen(at >= OPEN); controls.redraw?.() }
       seek(still)
       Object.assign(window, { vytronSeek: seek }) // only in ?still mode: scrub the opening from the console or a recorder
-    } else t.play()
+    } else if (scrollY > innerHeight * 0.6) t.progress(1) // arrived further down the page: nothing to introduce
+    else t.play()
     return () => { t.kill(); flicker.kill() }
   }, [state, reduced, controls])
 
@@ -92,7 +93,7 @@ export function Hero({ onAdded }: { onAdded: () => void }) {
 
   const p = PRODUCTS[product]
   return (
-    <section ref={root} id="top" className="hero" data-state={state} data-open={open} style={{ '--accent': p.accent } as CSSProperties}>
+    <section ref={root} id="top" className="hero" data-state={state} data-open={open} style={{ '--accent': p.accent, '--tint': p.tint, '--at': product } as CSSProperties}>
       <div
         className="hero__scene"
         role="img"
@@ -103,7 +104,7 @@ export function Hero({ onAdded }: { onAdded: () => void }) {
         ) : (
           <Guard onFail={fail}>
             <Suspense fallback={null}>
-              <Stage3D quality={quality} controls={controls} active={visible} onReady={() => setState('ready')} onFail={fail} />
+              <Stage3D quality={quality} controls={controls} active={visible || state === 'loading'} onReady={() => setState('ready')} onFail={fail} />
             </Suspense>
           </Guard>
         )}
@@ -111,27 +112,37 @@ export function Hero({ onAdded }: { onAdded: () => void }) {
       <div className="hero__load" role="status">{state === 'loading' && <span>Loading</span>}</div>
 
       <div className="hero__ui">
-        <div className="hero__name" key={p.id}>
-          <h1><span>Vytron</span> <em>{p.name}</em></h1>
-          <p>{p.kind}</p>
-          <div className="hero__buy">
-            <button type="button" className="btn" onClick={() => { add(p.id); onAdded() }}>Add to bag</button>
-            <span>{money(p.price)} <small>demo price</small></span>
-          </div>
+        <p className="hero__range cap">The Vytron range</p>
+        <p className="hero__count cap">01 — 04 / Choose your product</p>
+        <h1 key={p.id} className="in">Vytron<em>{p.name}</em></h1>
+        <div key={`${p.id}-l`} className="hero__line in">
+          <p className="cap">{two(product + 1)} / {p.kind}</p>
+          <p className="hero__say">{p.line[0]}<br />{p.line[1]}</p>
+          <p>{p.kind} powder<br />{money(p.price)}, demo price</p>
         </div>
+        <a key={`${p.id}-r`} className="hero__card in" href="#shop">
+          <span className="cap">{p.code}</span>
+          <strong>Vytron<br />{p.name}</strong>
+          <span className="cap">See it in the shop</span>
+        </a>
+
         <div className="picker">
           <div className="picker__row" role="group" aria-label="Choose a product">
             {PRODUCTS.map((x, i) => (
-              <button key={x.id} type="button" aria-pressed={i === product} onClick={() => pick(i)} style={{ '--dot': x.accent } as CSSProperties}>
-                <i aria-hidden="true" />{x.name}
+              <button key={x.id} type="button" className="cap" aria-pressed={i === product} onClick={() => pick(i)} style={{ '--dot': x.accent } as CSSProperties}>
+                <span className="picker__n">{two(i + 1)}</span><i aria-hidden="true" /><span>{x.name}</span><ArrowUpRight />
               </button>
             ))}
           </div>
           <div className="picker__foot">
-            <button type="button" onClick={() => pick((product + 1) % 4)}>Next product</button>
-            {!reduced && state === 'ready' && <button type="button" onClick={replay}>Replay intro</button>}
+            <span className="cap">Four products. One black tub.</span>
+            {product === 0
+              ? <a className="cap" href="#whey">Explore whey<ArrowDown /></a>
+              : <button type="button" className="cap" onClick={() => pick((product + 1) % 4)}>Next product<ArrowRight /></button>}
+            {!reduced && state === 'ready' ? <button type="button" className="cap" onClick={replay}>Replay intro<Replay /></button> : <span />}
           </div>
         </div>
+        <span className="hero__bar" aria-hidden="true" />
       </div>
     </section>
   )
