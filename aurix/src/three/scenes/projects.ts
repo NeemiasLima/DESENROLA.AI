@@ -14,7 +14,8 @@ export class Projects implements SceneModule {
   scene = new THREE.Scene()
   camera = new THREE.PerspectiveCamera(30, 1.6, 0.1, 1600)
   exposure = 1
-  private sky: Sky
+  stops = [0.12, 0.37, 0.62, 0.87]
+  private air: Sky
   private g: THREE.Group[] = []
   private tower = new Tower()
   private bridge: THREE.Object3D
@@ -26,7 +27,7 @@ export class Projects implements SceneModule {
 
   constructor(gl: THREE.WebGLRenderer) {
     const s = this.scene
-    this.sky = new Sky(s, gl, Math.min(2048, quality.shadow))
+    this.air = new Sky(s, gl, Math.min(2048, quality.shadow))
     for (let i = 0; i < 4; i++) { const q = new THREE.Group(); this.g.push(q); s.add(q) }
     const plain = worldUV(new THREE.MeshStandardMaterial({ map: texture('slab_c'), color: 0x8f9a63, roughness: 1 }), 24)
     this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1300, 1300).rotateX(-Math.PI / 2), plain)
@@ -110,8 +111,8 @@ export class Projects implements SceneModule {
     const cam = this.camera
     cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); cam.aspect = aspect
     cam.fov = Math.min(82, fitFov(c[6], aspect, 16 / 9, 0.5))
-    this.sky.set(hour, tg, ext, time)
-    this.exposure = this.sky.exposure
+    this.air.set(hour, tg, ext, time)
+    this.exposure = this.air.exposure
     ;(this.scene.fog as THREE.Fog).near = 60; (this.scene.fog as THREE.Fog).far = 640
   }
 }

@@ -1,0 +1,4 @@
+// recorte ampliado de um quadro: node dev/shot.mjs <saida.png> <cena> <p> <w> <h> <dpr> <x> <y> <cw> <ch>
+import pw from '/opt/node22/lib/node_modules/playwright/index.js';
+const [o,id,p,w,h,d,x,y,cw,ch]=process.argv.slice(2);const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext({viewport:{width:w*d,height:h*d}});const g=await c.newPage();g.on('pageerror',e=>console.log(e.message));g.on('console',m=>m.type()=='error'&&console.log(m.text().slice(0,300)));await g.goto('http://localhost:5199/dev/scene.html?q=high');await g.waitForFunction('window.ready');console.log(JSON.stringify(await g.evaluate(([a,b])=>window.shot(a,b,{time:3}),[id,p])));await g.screenshot({path:o,clip:{x:x*d,y:y*d,width:cw*d,height:ch*d}});await b.close();

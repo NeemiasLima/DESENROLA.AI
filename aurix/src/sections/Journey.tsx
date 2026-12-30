@@ -9,7 +9,7 @@ import { live, useUI } from '../lib/store'
 import { clamp, lerp, seg } from '../lib/math'
 import { hasWebGL } from '../lib/quality'
 
-const STILL = [['hero', 0, at('manifest', 0.2)], ['manifest', at('manifest', 0.2), at('gate', 0.9)], ['terreno', at('gate', 0.9), at('fundacao', 0.1)], ['fundacao', at('fundacao', 0.1), at('estrutura', 0.1)], ['estrutura', at('estrutura', 0.1), at('equipe', 0)], ['equipe', at('equipe', 0), at('fachada', 0.1)], ['fachada', at('fachada', 0.1), at('fachada', 0.9)], ['entrega', at('fachada', 0.9), at('aproximacao', 0.7)], ['obra', at('aproximacao', 0.7), at('acabamento', 0.25)], ['acabamento', at('acabamento', 0.25), at('acabamento', 0.8)], ['interior', at('acabamento', 0.8), 1.01]] as const
+const STILL = [['hero', 0, at('manifest', 0.2)], ['manifest', at('manifest', 0.2), at('manifest', 0.76)], ['estrada', at('manifest', 0.76), at('gate', 0.9)], ['terreno', at('gate', 0.9), at('fundacao', 0.1)], ['fundacao', at('fundacao', 0.1), at('estrutura', 0.1)], ['estrutura', at('estrutura', 0.1), at('equipe', 0)], ['equipe', at('equipe', 0), at('fachada', 0.1)], ['fachada', at('fachada', 0.1), at('fachada', 0.9)], ['entrega', at('fachada', 0.9), at('aproximacao', 0.7)], ['obra', at('aproximacao', 0.7), at('acabamento', 0.25)], ['acabamento', at('acabamento', 0.25), at('acabamento', 0.8)], ['interior', at('acabamento', 0.8), 1.01]] as const
 
 /** Alternativa composta com renders dos mesmos modelos, para quando não há WebGL. */
 function Stills() {
@@ -51,19 +51,21 @@ export function Journey() {
 
   return (
     <Pinned
-      id="inicio" k="journey" length={TOTAL} label="Prólogo e construção da torre" className="journey"
+      id="inicio" k="journey" length={TOTAL} label="Prólogo e construção da torre" className={flat ? 'journey flat' : 'journey'}
       bg={flat ? <Stills /> : null}
       timeline={(tl, q, root) => {
         const A = (c: Parameters<typeof at>[0], t: number) => at(c, t)
         // hero sai
         tl.fromTo(q('.hero-copy'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60, duration: A('hero', 0.8) - A('hero', 0.15) }, A('hero', 0.15))
-        // manifesto: faixa técnica horizontal
-        const band = q('.band')[0] as HTMLElement
+        // estrada: de perfil, a faixa escura é o palco do texto; de cima, o texto ocupa as margens
         const track = q('.band-track')[0] as HTMLElement
-        tl.fromTo(band, { yPercent: 101 }, { yPercent: 0, duration: 0.018, ease: 'power2.out' }, A('manifest', 0.27))
-        tl.fromTo(track, { x: () => root.offsetWidth * 0.12 }, { x: () => -(track.scrollWidth - root.offsetWidth), duration: A('manifest', 0.99) - A('manifest', 0.27) }, A('manifest', 0.27))
-        tl.fromTo(q('.band [pathLength]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.03, stagger: 0.001 }, A('manifest', 0.36))
-        tl.to(band, { yPercent: 101, duration: 0.012, ease: 'power2.in' }, A('gate', 0.02))
+        tl.fromTo(q('.band'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.004 }, A('manifest', 0.28))
+        tl.fromTo(track, { x: () => root.offsetWidth }, { x: () => -(track.scrollWidth - root.offsetWidth * 0.5), duration: A('manifest', 0.7) - A('manifest', 0.28) }, A('manifest', 0.28))
+        tl.fromTo(q('.band [pathLength]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.012, stagger: 0.0006 }, A('manifest', 0.32))
+        tl.to(q('.band'), { autoAlpha: 0, duration: 0.008 }, A('manifest', 0.665))
+        show(tl, q('.way-h'), A('manifest', 0.83), A('gate', 0.12))
+        show(tl, q('.way-p'), A('manifest', 0.86), A('gate', 0.1))
+        ;(q('.way-l li') as HTMLElement[]).forEach((n, i) => show(tl, n, A('manifest', 0.865 + i * 0.03), A('gate', 0.08 + i * 0.015)))
         // etapas
         STAGES.forEach((s, i) => show(tl, q(`[data-stage="${i}"]`), A(s.ch, i ? 0.06 : 0.3), A(s.ch, 0.97)))
         tl.fromTo(q('.meter'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, A('estrutura', 0.02)).to(q('.meter'), { autoAlpha: 0, duration: 0.01 }, A('entrega', 0.96))
@@ -92,9 +94,17 @@ export function Journey() {
           <div className="band-a"><Logo /><p>Projetamos, içamos e montamos as estruturas que <em>sustentam cidades</em>.</p></div>
           <div className="band-b"><BeamSection /><p><b>Perfil I laminado</b>A peça mais simples da obra carrega todas as outras. É por ela que a gente começa.</p></div>
           <p className="band-c" aria-hidden="true"><span>Estruturas metálicas</span><i>×</i><span className="ol">Concreto</span><i>×</i><span>Infraestrutura</span></p>
-          <ul className="band-d"><li><b>Projetar</b>Modelo, cálculo e compatibilização.</li><li><b>Erguer</b>Fundação, estrutura e fachada.</li><li><b>Entregar</b>Acabamento, comissionamento e uso.</li></ul>
-          <p className="band-e">{siteReady || flat ? 'Portão do canteiro à frente' : 'Preparando o canteiro'}</p>
         </div>
+      </div>
+
+      <div className="way">
+        <h2 className="way-h">Da fábrica ao canteiro, sem desvio.</h2>
+        <p className="way-p">{siteReady || flat ? 'O portão do canteiro está logo à frente.' : 'Preparando o canteiro logo à frente.'}</p>
+        <ul className="way-l">
+          <li><b>Carga certa</b>Cada peça sai com o lugar dela já definido no projeto.</li>
+          <li><b>Rota estudada</b>Altura, peso e raio de giro conferidos antes da partida.</li>
+          <li><b>Chegada no tempo</b>O guindaste só sobe quando a carga está no pátio.</li>
+        </ul>
       </div>
 
       <div className="stages">

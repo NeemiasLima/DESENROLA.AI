@@ -54,6 +54,9 @@ section:focus { outline: none; }
 .open .nav-btn i + i { transform: translateY(4px) rotate(-45deg); }
 .nav-bar { position: fixed; left: 0; top: 0; width: 100%; height: 3px; background: var(--orange); transform: scaleX(var(--sp, 0)); transform-origin: 0 0; pointer-events: none; }
 
+/* sobre a estrada vista de cima, os links ganham uma placa da cor do fundo */
+@media (min-width: 941px) { .nav nav { padding: 0.35rem 0 0.35rem 1.1rem; transition: background 0.3s; } .nav[data-plate] nav { background: #e4e6e6; } }
+
 @media (max-width: 940px) {
   .nav-btn { display: block; z-index: 2; }
   .nav-logo { z-index: 2; }

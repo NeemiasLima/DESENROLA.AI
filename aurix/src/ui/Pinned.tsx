@@ -26,7 +26,7 @@ export function Pinned({ id, k, length, label, bg, children, className = '', vie
     const el = root.current!
     if (view) views.set(id, { id, el: fg.current!, key: k })
     const ctx = gsap.context((self) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: reducedMotion ? true : 0.65, invalidateOnRefresh: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: reducedMotion ? true : 0.4, invalidateOnRefresh: true } })
       tl.to(live, { [k]: 1, duration: 1 }, 0)
       timeline?.(tl, self.selector as gsap.utils.SelectorFunc, el)
       tl.set({}, {}, 1)

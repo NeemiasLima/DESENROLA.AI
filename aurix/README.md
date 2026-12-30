@@ -42,6 +42,22 @@ A duração de cada capítulo da jornada é um número em `src/data/journey.ts`.
 
 Texturas de concreto, solo, asfalto, drywall e madeira são geradas por `scripts/build_textures.py`. HDRIs: Poly Haven (CC0), via `@pmndrs/assets`.
 
+## Caminhão do prólogo
+
+`public/assets/vehicles/semi.glb` é um modelo próprio (cavalo mecânico europeu + carreta porta-contêiner 40' HC), sem marca de fabricante, gerado por código em `scripts/truck/`:
+
+1. `model.py` desenha as chapas da cabine em 2D e as aplica sobre uma superfície curva (Blender como módulo Python, `pip install bpy shapely triangle`).
+2. `bake.py <pasta> tractor|trailer|container|wheels|shadow` calcula cor, sujeira, oclusão e rugosidade em Cycles.
+3. `pack.mjs <pasta> <saida.glb> <sombra.webp>` simplifica (82 mil triângulos), liga as texturas e comprime.
+
+## Desempenho
+
+- Nível escolhido pela placa de vídeo (`src/lib/quality.ts`): alto só em placa dedicada ou Apple Silicon; vídeo integrado usa o médio; celular, o leve. `?q=high|medium|low` força um nível.
+- Orçamento de pixels por quadro, independente do tamanho do monitor; se a taxa cair, a resolução do 3D desce sozinha.
+- Sombras refeitas a cada 2 a 4 quadros; parado, a cena anima a 30 qps.
+- Shaders, texturas, malhas e luz do céu são preparados com a rolagem parada (`stops` de cada cena).
+- `node dev/smooth.mjs <url>` mede o intervalo entre quadros rolando a jornada; `dev/cost.mjs` e `dev/progs.mjs` mostram custo e compilações por momento.
+
 ## Limitações conhecidas
 
 - Testado em Chromium com renderização por software. Fluidez em placa de vídeo e celulares reais ainda precisa ser medida; há ajuste automático de resolução.

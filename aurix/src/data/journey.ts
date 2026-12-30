@@ -1,6 +1,6 @@
 /** Roteiro da jornada: duração de cada capítulo em alturas de tela. */
 export const CHAPTERS = [
-  ['hero', 1.0], ['manifest', 2.6], ['gate', 1.1],
+  ['hero', 1.0], ['manifest', 4.2], ['gate', 1.4],
   ['terreno', 1.2], ['fundacao', 1.2], ['estrutura', 1.7], ['equipe', 1.5], ['fachada', 1.7], ['entrega', 1.1],
   ['aproximacao', 1.5], ['obra', 1.1], ['acabamento', 2.4], ['interior', 1.5],
 ] as const

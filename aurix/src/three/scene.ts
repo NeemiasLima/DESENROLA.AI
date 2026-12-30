@@ -6,6 +6,9 @@ export interface SceneModule {
   camera: THREE.PerspectiveCamera
   exposure: number
   toneMapping?: THREE.ToneMapping
+  /** pontos do progresso usados no aquecimento (cada um cobre uma variação de luz ou material) */
+  stops?: number[]
+  sky?: { warm(): (() => void)[] }
   update(f: Frame): void
 }
 

@@ -24,7 +24,8 @@ export class Site implements SceneModule {
   scene = new THREE.Scene()
   camera = new THREE.PerspectiveCamera(30, 1.6, 0.1, 1600)
   exposure = 1
-  private sky: Sky
+  stops = [at('terreno', 0.5), at('fundacao', 0.5), at('estrutura', 0.71), at('equipe', 0.1), at('equipe', 0.6), at('fachada', 0.21), at('fachada', 0.59), at('fachada', 0.71), at('entrega', 0.7), at('aproximacao', 0.6), at('obra', 0.5), at('acabamento', 0.12), at('acabamento', 0.29), at('acabamento', 0.45), at('acabamento', 0.65), at('acabamento', 0.83), at('interior', 0.1), at('interior', 0.57), at('interior', 0.71)]
+  sky: Sky
   private tower = new Tower()
   private frame = new Structure()
   private room = new Interior()

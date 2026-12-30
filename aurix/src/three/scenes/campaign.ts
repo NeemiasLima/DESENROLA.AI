@@ -37,6 +37,7 @@ abstract class Studio implements SceneModule {
 }
 
 export class Machines extends Studio {
+  stops = [0.15, 0.5, 0.85]
   private loader = new Loader()
   private exc = new Excavator()
   private crane = new Crane()

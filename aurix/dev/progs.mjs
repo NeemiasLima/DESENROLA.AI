@@ -1,0 +1,3 @@
+// onde surgem novos shaders ao longo do progresso: node dev/progs.mjs <cena> <de> <até> <passos>
+import pw from '/opt/node22/lib/node_modules/playwright/index.js';const [id,a,b,n]=process.argv.slice(2);
+const w=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await w.newPage({viewport:{width:200,height:125}});await g.goto('http://localhost:5199/dev/scene.html?q='+(process.env.Q||'low'));await g.waitForFunction('window.ready');console.log((await g.evaluate(x=>window.progs(...x),[id,+a,+b,+n])).join('\n'));await w.close();

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { lerp, clamp } from '../lib/math'
+import { lerp, clamp, rng } from '../lib/math'
+import { quality } from '../lib/quality'
 
 /** Horas do dia da narrativa: 0 amanhecer · 1 dia · 2 fim de tarde · 3 hora azul · 4 noite */
 interface Hour { zen: number; hor: number; glow: number; sun: number; sunI: number; el: number; az: number; hemi: number; sky: number; gnd: number; cloud: number; cloudA: number; env: number; exp: number }
@@ -13,6 +14,34 @@ const H: Hour[] = [
 const ca = new THREE.Color()
 const cb = new THREE.Color()
 
+let noiseTex: THREE.DataTexture | null = null
+/** Ruído fractal periódico pré-calculado: as nuvens custam 3 leituras de textura em vez de 15 oitavas por pixel. */
+function noise() {
+  if (noiseTex) return noiseTex
+  const N = 512
+  const acc = new Float32Array(N * N)
+  const r = rng(77)
+  for (let o = 0, cells = 16, a = 0.5; o < 5; o++, cells *= 2, a *= 0.5) {
+    const g = Float32Array.from({ length: cells * cells }, r)
+    for (let y = 0; y < N; y++) {
+      const v = (y / N) * cells, j = Math.floor(v), fy = v - j, ty = fy * fy * (3 - 2 * fy), r0 = j * cells, r1 = ((j + 1) % cells) * cells
+      for (let x = 0; x < N; x++) {
+        const u = (x / N) * cells, i = Math.floor(u), fx = u - i, tx = fx * fx * (3 - 2 * fx), k = (i + 1) % cells
+        acc[y * N + x] += a * ((g[r0 + i] * (1 - tx) + g[r0 + k] * tx) * (1 - ty) + (g[r1 + i] * (1 - tx) + g[r1 + k] * tx) * ty)
+      }
+    }
+  }
+  const d = new Uint8Array(N * N * 4)
+  for (let i = 0; i < N * N; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = acc[i] * 255; d[i * 4 + 3] = 255 }
+  const t = new THREE.DataTexture(d, N, N)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter
+  t.generateMipmaps = true
+  t.needsUpdate = true
+  return (noiseTex = t)
+}
+
+const STEP = 4 // luzes ambientes por hora da narrativa
 export class Sky {
   dome: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>
   hills: THREE.Group
@@ -30,13 +59,11 @@ export class Sky {
   constructor(private scene: THREE.Scene, private gl: THREE.WebGLRenderer, shadow: number) {
     const mat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { zen: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, cloud: { value: new THREE.Color() }, cloudA: { value: 0.5 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, stars: { value: 0 }, drift: { value: 0 } },
+      uniforms: { zen: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, cloud: { value: new THREE.Color() }, cloudA: { value: 0.5 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, stars: { value: 0 }, tN: { value: noise() }, drift: { value: 0 } },
       vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); gl_Position.z = gl_Position.w * .99999; }',
       fragmentShader: /* glsl */ `
         uniform vec3 zen, hor, glow, cloud, sunDir; uniform float cloudA, stars, drift; varying vec3 d;
-        float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-        float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x), mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x), f.y); }
-        float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*n2(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s; }
+        uniform sampler2D tN; float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
         void main(){
           vec3 v = normalize(d); float y = max(v.y, 0.);
           vec3 c = mix(hor, zen, pow(smoothstep(0., .62, y), .62));
@@ -45,9 +72,9 @@ export class Sky {
           c = mix(c, glow, clamp(pow(s, 5.) * .55 * low + pow(s, 60.) * .35, 0., 1.));
           if (v.y > 0.01) {
             vec2 q = v.xz / (v.y + .16) * 1.25 + vec2(drift, drift * .3);
-            float f = fbm(q + fbm(q * 1.9) * .55);
+            float f = texture2D(tN, (q + texture2D(tN, q * .11875).r * .55) * .0625).r;
             float m = smoothstep(.48, .82, f) * smoothstep(.02, .22, v.y);
-            float shade = smoothstep(.45, .95, fbm(q * 1.3 + 7.));
+            float shade = smoothstep(.45, .95, texture2D(tN, q * .08125 + .4375).r);
             c = mix(c, mix(cloud, mix(zen, hor, .7), shade * .42), m * cloudA);
             float st = step(.9985, h2(floor(v.xz / (v.y + .3) * 260.))) * smoothstep(.15, .5, v.y);
             c += st * stars * .7 * (1. - m);
@@ -151,7 +178,7 @@ export class Sky {
     ;(this.scene.fog as THREE.Fog).color.copy(this.haze)
     this.hillMats.forEach((m) => { m.uniforms.a.value.copy(u.zen.value).multiplyScalar(0.42); m.uniforms.b.value.copy(this.haze) })
     this.scene.environmentIntensity = num('env')
-    const q = Math.round(t * 5) / 5
+    const q = Math.round(t * STEP) / STEP
     if (q !== this.last) {
       this.last = q
       let e = this.envs.get(q)
@@ -160,12 +187,20 @@ export class Sky {
         ;((this.envScene.getObjectByName('g') as THREE.Mesh).material as THREE.MeshBasicMaterial).color.copy(this.hemi.groundColor).multiplyScalar(0.8)
         const tm = this.gl.toneMapping
         this.gl.toneMapping = THREE.NoToneMapping
-        e = pm.fromScene(this.envScene, 0.01).texture
+        e = pm.fromScene(this.envScene, 0.01, 0.1, 100, { size: quality.env }).texture
         this.gl.toneMapping = tm
         pm.dispose()
         this.envs.set(q, e)
       }
       this.scene.environment = e
     }
+  }
+
+  /** Prepara a luz ambiente de cada hora antes da rolagem, uma por quadro. */
+  warm(from = 0, to = 3.75) {
+    const out: (() => void)[] = []
+    const o = new THREE.Vector3()
+    for (let q = from; q <= to + 1e-6; q += 1 / STEP) out.push(() => this.set(q, o, 60, 0))
+    return out
   }
 }

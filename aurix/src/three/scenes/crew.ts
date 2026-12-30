@@ -15,14 +15,14 @@ export class Crew implements SceneModule {
   scene = new THREE.Scene()
   camera = new THREE.PerspectiveCamera(30, 1.6, 0.1, 1600)
   exposure = 1
-  private sky: Sky
+  private air: Sky
   private w: Worker[]
   private crane = new Crane()
   private hoist: THREE.Object3D
 
   constructor(gl: THREE.WebGLRenderer) {
     const s = this.scene
-    this.sky = new Sky(s, gl, Math.min(2048, quality.shadow))
+    this.air = new Sky(s, gl, Math.min(2048, quality.shadow))
     const g = new THREE.Mesh(new THREE.PlaneGeometry(700, 700).rotateX(-Math.PI / 2), worldUV(new THREE.MeshStandardMaterial({ map: texture('soil_c'), normalMap: texture('soil_n'), roughness: 1, color: 0xe8dac6 }), 9))
     g.receiveShadow = true
     s.add(g)
@@ -64,8 +64,8 @@ export class Crew implements SceneModule {
     this.camera.position.set(c0[0], c0[1], c0[2]); this.camera.lookAt(c0[3], c0[4], c0[5])
     this.camera.aspect = aspect
     this.camera.fov = fitFov(c0[6], aspect, 16 / 9, 0.3)
-    this.sky.set(1.86, new THREE.Vector3(0, 1, -2), 20, time)
-    this.exposure = this.sky.exposure
+    this.air.set(1.86, new THREE.Vector3(0, 1, -2), 20, time)
+    this.exposure = this.air.exposure
     ;(this.scene.fog as THREE.Fog).near = 40; (this.scene.fog as THREE.Fog).far = 420
   }
 }
