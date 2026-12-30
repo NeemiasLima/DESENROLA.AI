@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf8"><style>
+@font-face{font-family:A;src:url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root{--bg:#0b0d12;--foil:#d3d8df;--blue:#176bff;--on:#f4f6fa;--ink:#f4f6fa;--dim:#8d95a3;--blk:#07090d}
+/* packed metal/rough pass: R unused, G roughness, B metalness */
+.mr{--on:rgb(0,120,0)!important;--blue:rgb(0,92,120)!important;--bg:rgb(0,132,0);--foil:rgb(0,84,165);--ink:rgb(0,120,0);--dim:rgb(0,100,140);--blk:rgb(0,120,0)}
+*{box-sizing:border-box;margin:0}body{width:4096px;height:1264px;background:var(--bg);position:relative;overflow:hidden;font-family:A;color:var(--ink);font-stretch:125%}
+.a{position:absolute}svg{position:absolute;left:0;top:0}
+.w{white-space:nowrap}
+</style><body>
+<svg viewBox="0 0 4096 1264" width="4096" height="1264">
+ <!-- blue field: its top edge is the arm of the V mark (same 22deg slope) -->
+ <path d="M0 1130 L1130 1130 L1276 964 L2820 964 L2966 1130 L4096 1130 V1264 H0Z" fill="var(--blue)"/>
+ <path d="M0 1114 L1123 1114 L1269 948 L2827 948 L2973 1114 L4096 1114" fill="none" stroke="var(--foil)" stroke-width="5"/>
+ <rect y="22" width="4096" height="4" fill="var(--dim)"/>
+</svg>
+<svg id="mark" class="a" style="left:1918px;top:84px;width:260px;height:150px" viewBox="0 0 260 150"><path d="M0 0H62L118 110L98 150H77Z M260 0H198L128 137L134.600 150H183Z" fill="var(--foil)"/></svg>
+<div class="a w" id="vy" style="left:0;top:268px;font-weight:800;font-size:214px;line-height:1;letter-spacing:-.012em;color:var(--foil)">VYTRON</div>
+<div class="a w" style="left:1560px;top:512px;width:976px;display:flex;justify-content:space-between;font-weight:600;font-size:38px;letter-spacing:.09em;color:var(--dim)"><span>LABS</span><span>PERFORMANCE NUTRITION</span></div>
+<div class="a w" id="wh" style="left:0;top:606px;font-weight:900;font-size:352px;line-height:.86;letter-spacing:-.025em;color:var(--ink)">WHEY</div>
+<div class="a w" style="left:1560px;top:1012px;width:976px;display:flex;justify-content:space-between;font-weight:700;font-size:62px;letter-spacing:.015em;color:var(--on)"><span id="k1">PROTEIN</span><span id="k4">FORMULA</span></div>
+<div class="a w" style="left:1560px;top:1140px;width:976px;display:flex;justify-content:space-between;font-weight:600;font-size:30px;letter-spacing:.08em;color:var(--on)"><span id="k2">VL–01</span><span>POWDER</span><span>CONCEPT EDITION</span></div>
+<div class="a" style="left:3020px;top:150px;width:820px;font-weight:700;font-size:74px;line-height:1.02;letter-spacing:-.01em;color:var(--ink)">PERFORMANCE,<br>ENGINEERED.</div>
+<div class="a" style="left:3020px;top:350px;width:700px;font-weight:450;font-stretch:100%;font-size:37px;line-height:1.38;color:var(--dim)">Designed for the work behind every result. This is a concept product, created as a design study. It carries no nutritional information and makes no claims.</div>
+<div class="a" style="left:330px;top:150px;width:640px;font-weight:700;font-size:52px;line-height:1.1;color:var(--ink)">DEMONSTRATION PACKAGING</div>
+<div class="a" style="left:330px;top:290px;width:600px;font-weight:450;font-stretch:100%;font-size:37px;line-height:1.38;color:var(--dim)">VYTRON LABS is a fictional brand. Not for sale, not for consumption.</div>
+<div class="a w" style="left:330px;top:1176px;font-weight:700;font-size:44px;color:var(--on)">VYTRON LABS</div>
+<div class="a w" style="left:3240px;top:1176px;font-weight:700;font-size:44px;color:var(--on)" ><span id="k3">VYTRON WHEY</span></div>
+<script>
+const P={whey:['WHEY','PROTEIN','VL–01','#176bff','#f4f6fa'],creatine:['CREATINE','CLASSIC','VL–02','#c4c9d1','#0b0d12'],pulse:['PULSE','PRE-WORKOUT','VL–03','#ff4b1f','#0b0d12','MIX'],hydrate:['HYDRATE','HYDRATION','VL–04','#12c4ae','#0b0d12']}[new URLSearchParams(location.search).get('p')||'whey'];
+wh.textContent=P[0];k1.textContent=P[1];k2.textContent=P[2];if(P[5])k4.textContent=P[5];k3.textContent='VYTRON '+P[0];
+document.documentElement.style.setProperty('--blue',P[3]);document.documentElement.style.setProperty('--on',P[4]);
+if(location.hash=='#mr')document.documentElement.classList.add('mr');
+document.fonts.ready.then(()=>{for(const [id,w] of [['vy',976],['wh',984]]){const e=document.getElementById(id);const r=e.getBoundingClientRect().width;e.style.transformOrigin='0 0';const fs=parseFloat(getComputedStyle(e).fontSize)*w/r;e.style.fontSize=fs+'px';e.style.left=(2048-w/2)+'px';if(id=='wh')e.style.top=(606+(352-Math.min(352,fs))*.42)+'px';}
+document.title='ok'})
+</script>
