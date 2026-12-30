@@ -1,0 +1,10 @@
+<!DOCTYPE html><body style="margin:0"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.AgXToneMapping;document.body.append(r.domElement);
+const env=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;const l=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+window.go=async(base,names,rows,yaws,zoom)=>{const hd=await(await fetch(base+'clips.json')).json();const bin=new Int16Array(await(await fetch(base+'clips.bin')).arrayBuffer());
+const gl=await Promise.all(names.map(n=>l.loadAsync(base+n)));r.setScissorTest(true);const C=rows[0].length,W=innerWidth/C,H=innerHeight/rows.length;
+for(let y=0;y<rows.length;y++)for(let x=0;x<C;x++){const [wi,clip,f,yw]=rows[y][x];const g=gl[wi];const c=hd.clips.find(c=>c.name==clip);const n=hd.bones.length;
+ if(c)hd.bones.forEach((b,i)=>{const o=g.scene.getObjectByName(b);const k=c.offset+(Math.floor(f*c.frames)*n+i)*4;o.quaternion.set(bin[k],bin[k+1],bin[k+2],bin[k+3]).normalize();if(b=='Hips'){o.userData.r??=o.position.clone();const q=c.offset+c.frames*n*4+Math.floor(f*c.frames)*3;o.position.copy(o.userData.r).add(new THREE.Vector3(bin[q],bin[q+1],bin[q+2]).multiplyScalar(o.userData.r.y/32767))}});
+ const s=new THREE.Scene();s.background=new THREE.Color(0x9a9ea3);s.environment=env;s.environmentIntensity=.7;const d=new THREE.DirectionalLight(0xfff0dd,3);d.position.set(3,5,4);s.add(d,g.scene);const gr=new THREE.GridHelper(4,8);s.add(gr);g.scene.traverse(o=>o.frustumCulled=false);
+ const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);const a=yw??0;cam.position.set(Math.sin(a)*4.6,1.3,Math.cos(a)*4.6);cam.lookAt(0,1,0);r.setViewport(x*W,innerHeight-(y+1)*H,W,H);r.setScissor(x*W,innerHeight-(y+1)*H,W,H);r.render(s,cam)}};window.ready=1</script></body>

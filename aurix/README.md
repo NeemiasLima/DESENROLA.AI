@@ -1,0 +1,50 @@
+# AURIX, Engenharia & Construção
+
+Site institucional cinematográfico em 3D. Marca **fictícia**, criada para portfólio.
+
+```bash
+npm install
+npm run dev       # desenvolvimento
+npm run build     # verificação de tipos + produção em dist/
+npm run preview
+```
+
+Parâmetros de URL: `?q=high|medium|low` fixa a qualidade gráfica; `?nogl` força a versão sem WebGL.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/data` | Textos, roteiro da jornada (`journey.ts`), geometria da marca, tamanhos dos assets |
+| `src/lib` | Rolagem (Lenis + ScrollTrigger), qualidade, estado, progresso de carregamento |
+| `src/sections`, `src/ui` | Seções, navegação, loader, desenhos técnicos em SVG |
+| `src/three/scenes` | Uma cena por arquivo, carregada sob demanda |
+| `src/three/parts` | Torre, estrutura, interior, máquinas, mobiliário |
+| `scripts` | Pipeline de assets (esqueletos, texturas, otimização, renders) |
+| `dev` | Ferramentas de captura e teste (Playwright) |
+| `assets-originais` | Modelos recebidos, intocados |
+
+A duração de cada capítulo da jornada é um número em `src/data/journey.ts`.
+
+## Auditoria dos modelos
+
+| Modelo | Situação encontrada | Uso |
+|---|---|---|
+| office-tower | Casca com 1.443 peças soltas, 13 pavimentos-tipo de 3,70 m, **sem interior** | Fachada montada peça a peça pelo shader, sem deformar o modelo |
+| tower-crane, excavator, wheel-loader, dump-truck | Hierarquia mecânica real, **sem clipes** | Movidos pelos pivôs originais; os cilindros hidráulicos se realinham a cada quadro |
+| construction-worker-rigged | 24 ossos, clipes `walk` e `run`, 300 mil triângulos, 14 MB, traço estilizado | Simplificado para 30 mil triângulos e 0,9 MB |
+| female-construction-worker, construction-worker-character | Os mais realistas, **sem esqueleto** | Esqueleto e pesos criados em `scripts/build_workers.py` |
+| hammering | Captura de movimento em corpo sem roupa | Movimento transferido para os trabalhadores |
+| concrete-frame-build | Quatro pavimentos com fôrmas e elevador | Cena da equipe |
+| factory-hall, skyscraper-under-construction | Ponte rolante e lança móveis | Projetos Industrial e Structures |
+| raft-foundation, precast-column, steel-beams | Peças técnicas | Engenharia, estoque do canteiro e carga do guindaste |
+| office-floor-shell, open-plan-office-interior | 24 x 16 m com núcleo central; e malha única de baixa definição | **Não usados**: não cabem no vão da fachada. O interior foi modelado na medida exata da torre |
+
+Texturas de concreto, solo, asfalto, drywall e madeira são geradas por `scripts/build_textures.py`. HDRIs: Poly Haven (CC0), via `@pmndrs/assets`.
+
+## Limitações conhecidas
+
+- Testado em Chromium com renderização por software. Fluidez em placa de vídeo e celulares reais ainda precisa ser medida; há ajuste automático de resolução.
+- Os modelos de trabalhadores não têm ossos nos dedos nem expressão facial: as mãos não fecham por completo nas ferramentas.
+- O viaduto (Infra), o mobiliário e o entorno urbano foram modelados em código.
+- O formulário não envia nada: copia o briefing, porque a empresa não existe.

@@ -1,0 +1,10 @@
+// Gera public/renders a partir das próprias cenas 3D (servidor de desenvolvimento em :5199).
+// node scripts/renders.mjs [filtro]
+import pw from '/opt/node22/lib/node_modules/playwright/index.js';import sharp from 'sharp';import fs from 'fs';
+const J=[['hero','prologue','hero:0'],['manifest','prologue','manifest:0.6'],['terreno','site','terreno:0.45'],['fundacao','site','fundacao:0.6'],['estrutura','site','estrutura:0.85'],['equipe','site','equipe:0.7'],['fachada','site','fachada:0.45'],['entrega','site','entrega:0.6'],['obra','site','obra:0.5'],['acabamento','site','acabamento:0.42'],['interior','site',1],['finale','site',3],
+['crew','crew',0.5],['loader','machines',0.2,1600,900,1],['excavator','machines',0.5,1600,900,1],['crane','machines',0.92,1600,900,1],['truck','logistics',0.4,1600,900,1],['raft','node',0.4,1400,900,1],['joint','node',0.98,1400,900,1],
+['svc-industrial','projects',0.215,2000,1000],['svc-comercial','projects',0.42],['svc-structures','projects',0.6],['svc-infra','projects',0.9,2000,1000],['svc-metal','node',0.985,900,1200,0,'#1b1d20'],['svc-projeto','site','equipe:0.9',2100,800]];
+const f=process.argv[2];const jobs=J.filter(j=>!f||new RegExp(f).test(j[0]));fs.mkdirSync('public/renders',{recursive:true});
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const N=3;
+await Promise.all([...Array(N)].map(async(_,k)=>{for(let i=k;i<jobs.length;i+=N){const [n,id,pr,w=1600,h=900,tr,bg]=jobs[i];const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log(n,e.message));await p.goto('http://localhost:5199/dev/scene.html?q=high');await p.waitForFunction('window.ready');if(tr||bg)await p.evaluate(c=>document.body.style.background=c,bg||'transparent');
+await p.evaluate(([a,b,o])=>window.shot(a,b,o),[id,pr,{time:3.4}]);const png=await p.screenshot({omitBackground:!!tr});await sharp(png).webp({quality:82}).toFile(`public/renders/${n}.webp`);await p.close()}}));await b.close();

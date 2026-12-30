@@ -1,0 +1,6 @@
+<!DOCTYPE html><body style="margin:0;background:#777"><script type="module">
+import '/node_modules/@fontsource-variable/archivo/wdth.css';
+import * as THREE from 'three';import {initLoaders} from '/src/three/assets.ts';import {createScene} from '/src/three/registry.ts';import {at} from '/src/data/journey.ts';
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;document.body.append(r.domElement);initLoaders(r);
+const M={};window.shot=async(id,p,o={})=>{await document.fonts.load('600 40px "Archivo Variable"');const m=M[id]??=await createScene(id,r);const P=typeof p=='string'?at(...p.split(':').map((x,i)=>i?+x:x)):p;r.setClearColor(0,0);r.clear();const t=performance.now();m.update({p:P,time:o.time??3,dt:.016,aspect:innerWidth/innerHeight,gl:r,intro:o.intro??1});m.camera.updateProjectionMatrix();r.toneMapping=m.toneMapping??THREE.ACESFilmicToneMapping;r.toneMappingExposure=m.exposure;r.render(m.scene,m.camera);r.getContext().finish();return {ms:Math.round(performance.now()-t),calls:r.info.render.calls,tris:r.info.render.triangles}};window.ready=1;
+</script></body>

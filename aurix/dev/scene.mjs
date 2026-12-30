@@ -1,0 +1,7 @@
+// node dev/scene.mjs <saida.jpg> <cols> <w> <h> cena@p[@time[@intro]] ...
+import pw from '/opt/node22/lib/node_modules/playwright/index.js';import {execFileSync} from 'child_process';import fs from 'fs';import os from 'os';import path from 'path';
+const [out,cols,w,h,...jobs]=process.argv.slice(2);const N=Math.min(3,jobs.length);const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sc-'));
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all([...Array(N)].map(async(_,k)=>{const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall|favicon|404/.test(m.text())&&console.log(m.text().slice(0,600)));await p.goto('http://localhost:5199/dev/scene.html');await p.waitForFunction('window.ready',null,{timeout:12000});
+for(let i=k;i<jobs.length;i+=N){const [id,pr,t,I]=jobs[i].split('@');try{const r=await p.evaluate(([a,b,o])=>window.shot(a,b,o),[id,isNaN(+pr)?pr:+pr,{time:t?+t:3,intro:I?+I:1}]);console.log(jobs[i],JSON.stringify(r))}catch(e){console.log(jobs[i],e.message.slice(0,500))}await p.screenshot({path:`${tmp}/${String(i).padStart(2,'0')}.png`})}}));
+await b.close();execFileSync('montage',[...fs.readdirSync(tmp).sort().map(f=>tmp+'/'+f),'-tile',cols+'x','-geometry','+3+3','-quality','88',out]);

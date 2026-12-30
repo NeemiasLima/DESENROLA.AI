@@ -1,0 +1,2 @@
+// Gera src/data/assets.json com o tamanho real de cada arquivo (base do progresso de carregamento).
+import fs from 'fs';import path from 'path';const o={};const w=d=>{for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):o[path.relative('public/assets',p)]=fs.statSync(p).size}};w('public/assets');fs.writeFileSync('src/data/assets.json',JSON.stringify(o,null,1));console.log(Object.keys(o).length,'arquivos')

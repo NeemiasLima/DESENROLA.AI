@@ -1,0 +1,13 @@
+<!DOCTYPE html><body style="margin:0;background:#888"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {KTX2Loader} from 'three/examples/jsm/loaders/KTX2Loader.js';import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
+const pm=new THREE.PMREMGenerator(r);const env=pm.fromScene(new RoomEnvironment()).texture;
+const k=new KTX2Loader().setTranscoderPath('/basis/').detectSupport(r);const l=new GLTFLoader().setKTX2Loader(k).setMeshoptDecoder(MeshoptDecoder);
+window.THREE=THREE;
+window.show=async(u,views,opt={})=>{const g=await l.loadAsync(u);const s=new THREE.Scene();s.background=new THREE.Color(0xb8bcc0);s.environment=env;const d=new THREE.DirectionalLight(0xffffff,2.5);d.position.set(3,5,4);s.add(d);s.add(g.scene);g.scene.updateMatrixWorld(true);
+ if(opt.anim!=null){const m=new THREE.AnimationMixer(g.scene);m.clipAction(g.animations[opt.anim]).play();m.setTime(opt.t||0);g.scene.updateMatrixWorld(true)}
+ const b=new THREE.Box3().setFromObject(g.scene,true);const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());const R=z.length()/2;
+ const n=views.length;r.setScissorTest(true);views.forEach((v,i)=>{const w=innerWidth/n;const cam=new THREE.PerspectiveCamera(v.fov||35,w/innerHeight,.01,2000);const dir=new THREE.Vector3(...v.d).normalize();const t=v.t?new THREE.Vector3(...v.t):c;const asp=Math.min(1,w/innerHeight);cam.position.copy(t).addScaledVector(dir,v.dist||R/Math.sin((v.fov||35)*Math.PI/360)/asp*.9);cam.lookAt(t);r.setViewport(i*w,0,w,innerHeight);r.setScissor(i*w,0,w,innerHeight);r.render(s,cam)});
+ return {min:b.min.toArray().map(x=>+x.toFixed(2)),max:b.max.toArray().map(x=>+x.toFixed(2)),anims:g.animations.map(a=>a.name)}};
+window.ready=1;
+</script></body>

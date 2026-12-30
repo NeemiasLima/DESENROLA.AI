@@ -1,0 +1,3 @@
+import pw from '/opt/node22/lib/node_modules/playwright/index.js';
+const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1800,height:+process.argv[5]||1300}});p.on('pageerror',e=>console.log(e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await p.goto('http://localhost:5199/dev/workers.html');await p.waitForFunction('window.ready');await p.evaluate(([a,b,c])=>window.go(a,b,c),[process.argv[2],JSON.parse(process.argv[3]),JSON.parse(process.argv[4])]);await p.screenshot({path:process.argv[6]});await b.close();
