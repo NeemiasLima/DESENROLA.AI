@@ -12,7 +12,7 @@ export const GROUPS = {
   ],
   site: [
     'buildings/office-tower.glb', 'workers/engineer.glb', 'workers/operator.glb', 'workers/foreman.glb', 'workers/clips.json', 'workers/clips.bin',
-    'machinery/excavator.glb', 'machinery/wheel-loader.glb', 'vehicles/dump-truck.glb', 'environments/warehouse.exr', 'structures/steel-beams.glb', 'structures/precast-column.glb', 'environments/dawn.exr',
+    'machinery/excavator.glb', 'machinery/wheel-loader.glb', 'vehicles/dump-truck.glb', 'structures/steel-beams.glb', 'structures/precast-column.glb', 'environments/dawn.exr',
     'textures/slab_c.webp', 'textures/slab_n.webp', 'textures/slab_r.webp', 'textures/soil_c.webp', 'textures/soil_n.webp', 'textures/soil_r.webp',
     'textures/asphalt_c.webp', 'textures/drywall_c.webp', 'textures/oak_c.webp', 'textures/ply_c.webp', 'textures/leaves.webp',
   ],

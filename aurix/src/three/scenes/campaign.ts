@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { hdri } from '../assets'
-import { Crane, Excavator, Loader, Truck } from '../parts/machines'
+import { Crane, Excavator, Loader } from '../parts/machines'
+import { Rig } from '../parts/rig'
 import { quality } from '../../lib/quality'
 import { clamp, lerp, outCubic, seg, smooth, sseg, track } from '../../lib/math'
 import { fitFov, type Frame, type SceneModule } from '../scene'
@@ -14,7 +15,7 @@ abstract class Studio implements SceneModule {
   protected key = new THREE.DirectionalLight(0xffffff, 3.2)
   protected fill = new THREE.DirectionalLight(0xffffff, 0.8)
   protected floor: THREE.Mesh
-  constructor(env: 'studio' | 'warehouse', envI: number, shadow: number) {
+  constructor(env: 'studio', envI: number, shadow: number) {
     const s = this.scene
     s.environment = hdri(env)
     s.environmentIntensity = envI
@@ -82,34 +83,43 @@ export class Machines extends Studio {
   }
 }
 
+/** A carreta do prólogo no estúdio: frente, perfil, rodado e três quartos. Ela aponta para +x e é vista pelo lado do motorista. */
 export class Logistics extends Studio {
-  private truck = new Truck()
+  stops = [0.1, 0.42, 0.64, 0.95]
+  private rig: Rig
+  private lamps: (k: number) => void
   private rim = new THREE.DirectionalLight(0xffffff, 3)
-  private spot = new THREE.SpotLight(0xff6a2a, 260, 30, 0.8, 0.9, 1.6)
-  constructor(_: THREE.WebGLRenderer) {
-    super('warehouse', 0.75, 0.75)
-    this.scene.add(this.truck.root, this.rim, this.spot, this.spot.target)
+  constructor(gl: THREE.WebGLRenderer) {
+    super('studio', 0.4, 0)
+    this.rig = new Rig(gl)
+    this.rig.paint()
+    this.lamps = this.rig.lamps()
+    this.key.castShadow = false // sombra de contato já vem calculada com o modelo
+    this.floor.visible = false
+    this.scene.add(this.rig.root, this.rim, this.rim.target)
   }
   update({ p, time, aspect }: Frame) {
-    const roll = lerp(0, 9, sseg(p, 0, 0.5))
-    const z = -5 + sseg(p, 0, 0.22) * 5
-    this.truck.root.position.set(0, 0, z)
-    this.truck.pose(sseg(p, 0.7, 0.93), roll, sseg(p, 0.1, 0.25) * (1 - sseg(p, 0.28, 0.42)) * 0.34)
-    this.key.position.set(8, 9, 8); this.key.intensity = 3.4
-    this.fill.position.set(-8, 3, 4); this.fill.intensity = 0.5
-    this.rim.position.set(-7, 7, -10); this.rim.intensity = 3.4
-    this.spot.position.set(-6, 3.5, -6); this.spot.target.position.set(0, 1.5, 0)
+    const x = -9 * (1 - outCubic(seg(p, 0, 0.24))) + Math.sin(time * 0.5) * 0.002
+    this.rig.root.position.x = x
+    this.rig.roll(x)
+    this.lamps(lerp(0.15, 2.4, sseg(p, 0.02, 0.12)))
+    this.rig.light(lerp(0.55, 0.85, sseg(p, 0.1, 0.36)))
+    this.key.position.set(9, 10, -14); this.key.target.position.set(-6, 1.5, 0); this.key.intensity = 2
+    this.fill.position.set(14, 3, 2); this.fill.target.position.set(0, 1.5, 0); this.fill.intensity = 0.7
+    this.rim.position.set(-16, 9, 12); this.rim.target.position.set(-4, 2, 0); this.rim.intensity = 2.6
+    const n = clamp((1.5 - aspect) / 1)
     const c = track(p, [
-      [0, -1.2, 1.15, 13.2, -1.75, 1.95, 0, 26],
-      [0.17, 0.2, 0.95, 12.6, -1.8, 1.95, 0, 26],
-      [0.36, 15.8, 1.5, 1.2, 0, 2.3, 0.1, 27],
-      [0.46, 15.5, 1.4, -0.4, 0, 2.3, -0.1, 27],
-      [0.6, 5.0, 0.72, 3.9, 0.6, 1.1, 2.6, 25],
-      [0.68, 4.9, 0.8, 2.6, 0.6, 1.15, 1.6, 26],
-      [0.88, 13.5, 2.5, -13, 0.7, 3.0, -0.4, 29],
-      [1, 14.5, 2.0, -12, 0.7, 3.1, -0.3, 29],
+      [0, 17, 1.25, -1.6, 0, 2.05, lerp(2.3, 0, n), 24],
+      [0.2, 13.5, 1.05, -1.9, 0, 2.05, lerp(2.2, 0, n), 24],
+      [0.36, -6.9, 1.7, -27, -7.6, 2.3, 0, 27],
+      [0.47, -8.1, 1.6, -27, -7.8, 2.3, 0, 27],
+      [0.59, -0.2, 0.85, -6.3, -1.55, 0.98, -1.1, 26],
+      [0.65, -0.7, 0.85, -6.2, -1.75, 0.98, -1.1, 26],
+      [0.73, -4.9, 0.8, -6.1, -4.9, 0.95, -1.1, 27],
+      [0.9, 9.6, 1.5, -11.8, lerp(-0.4, -3.8, n), 2.4, lerp(2.2, 0, n), 30],
+      [1, 10.6, 1.35, -11.2, lerp(-0.4, -3.8, n), 2.4, lerp(2.2, 0, n), 30],
     ])
     c[1] += Math.sin(time * 0.3) * 0.02
-    this.shot(c, aspect, track(p, [[0, 0.2], [0.17, 0.3], [0.36, 0.95], [0.5, 0.9], [0.62, 0.15], [0.88, 0.85], [1, 0.85]])[0])
+    this.shot(c, aspect, track(p, [[0, 0.25], [0.2, 0.25], [0.36, 0.62], [0.5, 0.62], [0.62, 0.15], [0.72, 0.15], [0.9, 0.6], [1, 0.6]])[0])
   }
 }

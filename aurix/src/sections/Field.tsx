@@ -72,8 +72,8 @@ export function Logistics() {
         tl.fromTo(q('.l-road'), { '--x': '0px' }, { '--x': '-1400px', duration: 0.5, ease: 'power1.inOut' }, 0)
       }}>
       <h2 className="l1">Precisão em cada movimento.</h2>
-      <div className="l2"><h3>Frota com a mesma cor da obra</h3><p>Caçamba grafite, cabine laranja, marca aplicada na chapa. O caminhão é parte do canteiro antes mesmo de chegar.</p></div>
-      <div className="l3"><h3>Seis rodas, chassi articulado</h3><p>Pneu fora de estrada, direção por cilindros e estrutura exposta: o que trabalha fica à vista.</p></div>
+      <div className="l2"><h3>Carreta porta-contêiner</h3><p>Cavalo mecânico de dois eixos e semirreboque de três. A estrutura viaja fechada no contêiner e só é aberta no canteiro.</p></div>
+      <div className="l3"><h3>Cinco eixos, doze pneus</h3><p>Rodado duplo na tração, pneu largo simples no semirreboque. O peso se divide antes de tocar o asfalto.</p></div>
       <h2 className="l4">Eficiência em cada etapa.</h2>
     </Pinned>
   )

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { model, texture } from '../assets'
-import { boxGeo, merged } from './kit'
+import { boxGeo, glyphGeo, merged } from './kit'
+import { GLYPHS, LOGO_W } from '../../data/logo'
 import { mats } from '../materials'
 
 /** eixos (x, bitola) do conjunto; x = 0 é o para-choque dianteiro e o caminhão aponta para +x */
@@ -61,6 +62,27 @@ export class Rig {
     this.roll(0)
   }
 
+  /** marca pintada nos dois lados do contêiner (no prólogo ela chega pelo letreiro) */
+  paint(width = 7.5) {
+    const h = (width / LOGO_W) * 100
+    const ink: THREE.BufferGeometry[] = []
+    const hot: THREE.BufferGeometry[] = []
+    for (const side of [1, -1]) for (const g of GLYPHS) g.solids.forEach((o, i) => {
+      const k = glyphGeo(g, i, h, 0.02).translate((g.x + g.w / 2 - LOGO_W / 2) * (width / LOGO_W), BOX.H / 2 + 0.03, BOX.W / 2 + 0.004)
+      if (side < 0) k.rotateY(Math.PI)
+      ;(o.accent ? hot : ink).push(k)
+    })
+    this.cargo.add(merged(ink, new THREE.MeshStandardMaterial({ color: 0x08090a, roughness: 0.9 })), merged(hot, new THREE.MeshStandardMaterial({ color: 0xc22c00, roughness: 1 })))
+    this.cargo.position.set(BOX.x, BOX.y, 0)
+    this.root.add(this.cargo)
+  }
+  /** faróis e guias de luz com brilho próprio, sem afetar as outras cenas */
+  lamps() {
+    const m = this.root.getObjectByName('tractor_light') as THREE.Mesh
+    const mat = (m.material = (m.material as THREE.MeshStandardMaterial).clone())
+    return (k: number) => { mat.emissiveIntensity = k }
+  }
+
   /** claridade do estúdio refletida na lataria (0 noite → 1 dia) */
   light(k: number) { for (const { m, k: b } of this.glossy) m.envMapIntensity = b * k }
 
@@ -84,7 +106,9 @@ export class Rig {
 const FLIP = new THREE.Matrix4().makeRotationY(Math.PI)
 
 /** Estúdio de fotografia automotiva: ciclorama claro, piso escuro e duas caixas de luz longas. */
+let studioTex: THREE.Texture | null = null
 function studio(gl: THREE.WebGLRenderer) {
+  if (studioTex) return studioTex
   const sc = new THREE.Scene()
   sc.add(new THREE.Mesh(new THREE.SphereGeometry(20, 48, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -103,7 +127,7 @@ function studio(gl: THREE.WebGLRenderer) {
   const t = pm.fromScene(sc, 0, 0.1, 50, { size: 256 }).texture
   gl.toneMapping = tm
   pm.dispose()
-  return t
+  return (studioTex = t)
 }
 
 /** Espalhador (spreader) que prende o contêiner pelos quatro cantos; origem no topo do contêiner. */
