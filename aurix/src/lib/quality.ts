@@ -1,4 +1,4 @@
-export type Tier = 'high' | 'medium' | 'low'
+export type Tier = 'high' | 'medium' | 'mobile' | 'low'
 
 export interface Quality {
   tier: Tier
@@ -31,26 +31,28 @@ const probe = (() => {
 })()
 export const hasWebGL = !!probe
 
-/** Só placas dedicadas (ou Apple Silicon) recebem o nível alto; vídeo integrado fica no médio e celulares no leve. */
+/** Placa dedicada ou Apple Silicon: alto. Vídeo integrado: médio. Celular e tablet: nitidez total em tela pequena. O leve é só para pouca memória. */
 const detect = (): Tier => {
   const q = params.get('q')
-  if (q === 'high' || q === 'medium' || q === 'low') return q
+  if (q === 'high' || q === 'medium' || q === 'mobile' || q === 'low') return q
   const gpu = probe?.name ?? ''
   const coarse = matchMedia('(pointer: coarse)').matches
   const cores = navigator.hardwareConcurrency || 4
   const mem = (navigator as { deviceMemory?: number }).deviceMemory ?? 8
-  if (coarse || cores <= 4 || mem <= 4 || /swiftshader|llvmpipe|software|basic render/i.test(gpu)) return 'low'
+  if (mem <= 3 || cores <= 2 || /swiftshader|llvmpipe|software|basic render/i.test(gpu)) return 'low'
+  if (coarse) return 'mobile'
   if (/nvidia|geforce|quadro|radeon (rx|pro)|apple m\d|\barc\b/i.test(gpu)) return 'high'
   return 'medium'
 }
 
 const PRESETS: Record<Tier, Quality> = {
-  high: { tier: 'high', dpr: 1.5, pixels: 3.2e6, shadow: 2048, shadowEvery: 2, tex: 2048, env: 128, trees: 46, city: 90 },
-  medium: { tier: 'medium', dpr: 1.25, pixels: 1.5e6, shadow: 1536, shadowEvery: 3, tex: 1024, env: 128, trees: 34, city: 60 },
-  low: { tier: 'low', dpr: 1.5, pixels: 0.8e6, shadow: 1024, shadowEvery: 4, tex: 512, env: 64, trees: 18, city: 36 },
+  high: { tier: 'high', dpr: 2, pixels: 6e6, shadow: 4096, shadowEvery: 2, tex: 2048, env: 256, trees: 46, city: 90 },
+  medium: { tier: 'medium', dpr: 1.5, pixels: 2.8e6, shadow: 2048, shadowEvery: 3, tex: 2048, env: 128, trees: 40, city: 72 },
+  mobile: { tier: 'mobile', dpr: 2.5, pixels: 1.9e6, shadow: 2048, shadowEvery: 3, tex: 1024, env: 128, trees: 30, city: 54 },
+  low: { tier: 'low', dpr: 2, pixels: 1.2e6, shadow: 1024, shadowEvery: 4, tex: 512, env: 64, trees: 18, city: 36 },
 }
 
 export const quality = PRESETS[detect()]
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-/** densidade de desenho para a janela atual, dentro do orçamento de pixels */
+/** densidade máxima para a janela atual: a da própria tela, até o teto do nível */
 export const budgetDpr = (w: number, h: number) => Math.min(devicePixelRatio, quality.dpr, Math.sqrt(quality.pixels / Math.max(1, w * h)))

@@ -6,6 +6,7 @@ import { budgetDpr, quality, reducedMotion } from '../lib/quality'
 import { getUI, live, setUI, views, type View } from '../lib/store'
 import { initLoaders, loadGroup } from './assets'
 import type { SceneModule } from './scene'
+import { clamp } from '../lib/math'
 import { at, CHAPTERS, local, range, type Chapter } from '../data/journey'
 import { createScene, type SceneId } from './registry'
 
@@ -36,12 +37,16 @@ function progressOf(v: View) {
 }
 
 function Director() {
-  const { gl, size, setDpr } = useThree()
+  const { gl, size } = useThree()
   const mods = useRef(new Map<SceneId, SceneModule>())
   const failed = useRef(new Set<SceneId>())
   const pending = useRef(new Set<SceneId>())
   const clock = useRef(0)
-  const scale = useRef(1)
+  const pinned = new URLSearchParams(location.search).has('q') // qualidade fixada na URL: sem ajuste automático
+  /** fração da resolução que cada cena sustenta em movimento, medida no aquecimento */
+  const speed = useRef(new Map<SceneId, number>())
+  const drop = useRef(1)
+  const lite = useRef(false)
 
   useMemo(() => initLoaders(gl), [gl])
 
@@ -104,6 +109,8 @@ function Director() {
         gl.shadowMap.needsUpdate = true
         gl.render(m.scene, m.camera)
       })
+      // mede o quadro em resolução total, com a tela parada: define quanto esta cena pode custar em movimento
+      if (!pinned) list.push(() => { pose((m.stops ?? [0.5])[Math.floor((m.stops?.length ?? 1) / 2)]); speed.current.set(id, clamp(Math.sqrt(11 / Math.max(1, bench(gl, m))), 0.62, 1)) })
       list.push(() => { warmed.current.add(id) })
       if (id === 'prologue') jobs.current.unshift(...list)
       else jobs.current.push(...list)
@@ -129,7 +136,13 @@ function Director() {
     sig.current = now
     const loading = !getUI().entered
     if (!loading && still.current > 2 && frame.current & 1) return
-    if (jobs.current.length && (loading || still.current > 12 || (frame.current % 8 === 0 && dt < 0.019))) { const j = jobs.current.shift()!; try { j() } catch (e) { console.error(e) } }
+    if (jobs.current.length && (loading || still.current > 16 || (frame.current % 8 === 0 && dt < 0.019))) { const j = jobs.current.shift()!; try { j() } catch (e) { console.error(e) } }
+    // nitidez total parado; em movimento, a fração que o aparelho sustenta nas cenas à vista
+    const full = budgetDpr(w, h)
+    let k = drop.current
+    if (still.current < 14) { for (const v of views.values()) { const r = v.el.getBoundingClientRect(); if (r.bottom > 1 && r.top < h - 1) k = Math.min(k, (speed.current.get(sceneFor(v)) ?? 1) * drop.current) } } else k = 1
+    const ratio = k > 0.96 ? full : full * k
+    if (Math.abs(gl.getPixelRatio() - ratio) > 0.02) gl.setPixelRatio(ratio)
     gl.setScissorTest(false)
     gl.setClearColor(0x000000, 0)
     gl.clear(true, true, true)
@@ -160,20 +173,33 @@ function Director() {
     gl.setScissorTest(false)
   }, 1)
 
-  const pinned = new URLSearchParams(location.search).has('q') // qualidade fixada na URL: sem ajuste automático
-  const lite = useRef(false)
-  const before = useRef(0)
-  const locked = useRef(pinned)
-  // se o quadro não acompanha a tela, reduz a resolução; se reduzir não ajudou, o limite não é a placa: volta e para
+  const last = useRef(0)
+  // reserva: se ainda assim a rolagem não acompanha a tela, reduz mais um passo; se não ajudou, desfaz
   const slower = (fps: number) => {
-    if (locked.current) return
-    if (before.current && fps < before.current * 1.06) { scale.current = Math.min(1, scale.current / 0.8); locked.current = true; lite.current = true }
-    else if (scale.current > 0.6) { before.current = fps; scale.current *= 0.8 }
-    else { lite.current = true; locked.current = true }
-    setDpr(budgetDpr(size.width, size.height) * scale.current)
+    if (pinned || still.current > 2 || !getUI().entered) return
+    if (last.current && fps < last.current * 1.05) { drop.current = Math.min(1, drop.current / 0.85); lite.current = true; last.current = Infinity }
+    else if (drop.current > 0.7) { last.current = fps; drop.current *= 0.85 }
+    else lite.current = true
   }
-  useEffect(() => { setDpr(budgetDpr(size.width, size.height) * scale.current) }, [size.width, size.height, setDpr])
   return <PerformanceMonitor ms={250} iterations={8} threshold={0.7} bounds={(hz) => (hz > 90 ? [48, 200] : [44, 200])} onDecline={(a) => slower(a.fps)} />
+}
+
+/** tempo real de um quadro (ms): força a placa a terminar antes de parar o relógio */
+function bench(gl: THREE.WebGLRenderer, m: SceneModule) {
+  const px = new Uint8Array(4)
+  const c = gl.getContext()
+  const s = gl.getSize(new THREE.Vector2())
+  gl.setScissorTest(false)
+  gl.setViewport(0, 0, s.x, s.y)
+  gl.toneMapping = m.toneMapping ?? THREE.ACESFilmicToneMapping
+  let t = 0
+  for (let i = 0; i < 3; i++) {
+    const a = performance.now()
+    gl.render(m.scene, m.camera)
+    c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px)
+    if (i) t += performance.now() - a
+  }
+  return t / 2
 }
 
 export default function Stage() {

@@ -61,8 +61,8 @@ Texturas de concreto, solo, asfalto, drywall e madeira são geradas por `scripts
 
 ## Desempenho
 
-- Nível escolhido pela placa de vídeo (`src/lib/quality.ts`): alto só em placa dedicada ou Apple Silicon; vídeo integrado usa o médio; celular, o leve. `?q=high|medium|low` força um nível.
-- Orçamento de pixels por quadro, independente do tamanho do monitor; se a taxa cair, a resolução do 3D desce sozinha.
+- Nível escolhido pelo aparelho (`src/lib/quality.ts`): alto em placa dedicada ou Apple Silicon, médio em vídeo integrado, celular em telas de toque e leve só com pouca memória. `?q=high|medium|mobile|low` força um nível.
+- Parado, o 3D é desenhado na densidade da própria tela. Rolando, cada cena usa a fração que o aparelho sustenta, medida uma vez com a tela parada (`bench` em `Stage.tsx`, piso de 62%).
 - Sombras refeitas a cada 2 a 4 quadros; parado, a cena anima a 30 qps.
 - Shaders, texturas, malhas e luz do céu são preparados com a rolagem parada (`stops` de cada cena).
 - `node dev/smooth.mjs <url>` mede o intervalo entre quadros rolando a jornada; `dev/cost.mjs` e `dev/progs.mjs` mostram custo e compilações por momento.

@@ -47,9 +47,10 @@ async function shrink(b: ImageBitmap, max: number) {
   b.close()
   return r
 }
-/** No nível leve, corta pela metade as texturas grandes dos modelos (1/4 da memória de vídeo). */
+/** Celular: só atlas sem compressão acima de 1024 (prédios vistos de longe) são reduzidos. Leve: metade de tudo. */
 async function fit(root: THREE.Object3D) {
-  if (quality.tier !== 'low') return
+  const weak = quality.tier === 'low'
+  if (!weak && quality.tier !== 'mobile') return
   const seen = new Set<unknown>()
   const work: Promise<void>[] = []
   root.traverse((o) => [(o as THREE.Mesh).material ?? []].flat().forEach((m) => Object.values(m as object).forEach((v) => {
@@ -57,14 +58,14 @@ async function fit(root: THREE.Object3D) {
     if (!t?.isTexture || seen.has(t.source)) return
     seen.add(t.source)
     const c = t as THREE.CompressedTexture
-    if (c.isCompressedTexture && c.mipmaps && c.mipmaps.length > 3 && c.mipmaps[0].width > 512) { c.mipmaps = c.mipmaps.slice(1); c.image = { width: c.mipmaps[0].width, height: c.mipmaps[0].height } as never; c.needsUpdate = true }
-    else if (t.image instanceof ImageBitmap) work.push(shrink(t.image, Math.max(512, t.image.width / 2)).then((b) => { t.image = b; t.needsUpdate = true }))
+    if (weak && c.isCompressedTexture && c.mipmaps && c.mipmaps.length > 3 && c.mipmaps[0].width > 512) { c.mipmaps = c.mipmaps.slice(1); c.image = { width: c.mipmaps[0].width, height: c.mipmaps[0].height } as never; c.needsUpdate = true }
+    else if (t.image instanceof ImageBitmap && (weak || t.image.width > 1024)) work.push(shrink(t.image, Math.max(512, t.image.width / 2)).then((b) => { t.image = b; t.needsUpdate = true }))
   })))
   await Promise.all(work)
 }
 
 async function parse(path: string, buf: ArrayBuffer): Promise<unknown> {
-  if (path.endsWith('.glb')) { const g = await gltf.parseAsync(buf, ''); await fit(g.scene); return g }
+  if (path.endsWith('.glb')) { const g = await gltf.parseAsync(buf, ''); if (!path.includes('semi') || quality.tier === 'low') await fit(g.scene); return g }
   if (path.endsWith('.json')) return JSON.parse(new TextDecoder().decode(buf))
   if (path.endsWith('.exr')) {
     const d = new EXRLoader().parse(buf) as unknown as { data: Uint16Array; width: number; height: number; format: THREE.PixelFormat; type: THREE.TextureDataType }
